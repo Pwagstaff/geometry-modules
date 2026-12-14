@@ -438,6 +438,12 @@ mark.hl:has(.fr){display:inline-block;padding:4px 6px;vertical-align:middle;line
 .kwrap{flex-wrap:nowrap;gap:24px}.kseq .krow{flex-wrap:wrap;gap:6px;max-width:300px}.kseq .ky{width:42px;height:42px;font-size:16px}
 .mcalc{width:200px;flex:none}
 @media(max-width:600px){.kwrap{flex-wrap:wrap}}
+
+.tl{stroke:var(--pre);stroke-width:1.5;stroke-dasharray:4 4}
+.th{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 4}
+.ut2{fill:none;stroke:var(--me);stroke-width:1.5;stroke-dasharray:5 4;opacity:.7}
+.tri-static{display:none}
+@media(prefers-reduced-motion:reduce){.tri-anim{display:none}.tri-static{display:inline}}
 </style>
 <header class="top band"><div class="wrap"><div class="hd"><div><h1>Unit 0: Getting ready</h1><p class="sub" id="sub">Start here</p></div></div>
 <div class="bar" aria-hidden="true"><i id="pgb" style="width:0"></i></div><div class="secrow"><div class="secs" id="secs"></div><div class="pgt" id="pgt"></div></div></div></header>
@@ -509,7 +515,7 @@ const strip=o=>`<ol class="ostrip">${ORDER.map((t,i)=>`<li class="${i===o?'on':i
 function stepperHTML(exs){return`<div class="nl st"><div class="nlhd"><div class="nlx" role="group" aria-label="Choose an example">${exs.length>1?exs.map((e,i)=>`<button type="button" data-sx="${i}" aria-pressed="${i===0}">${fx(e.t)}</button>`).join(''):`<span class="stt">${fx(exs[0].t)}</span>`}</div><button type="button" class="nlplay" id="stp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>Play</button></div>
  <div class="stv" id="stv" aria-hidden="true"></div><div class="stc"><button type="button" class="stnav" id="stb" aria-label="Previous step">‹</button><span class="stdots" id="std"></span><button type="button" class="stnav" id="stn" aria-label="Next step">›</button></div><p class="stcap" id="stcap" aria-live="polite"></p></div>`}
 function stAlt(v){const parts=[];
- v.querySelectorAll('.stx').forEach(e=>{const c=e.cloneNode(true);c.querySelectorAll('.xc').forEach(x=>{x.textContent=' ('+x.textContent.trim()+', canceled) '});c.querySelectorAll('.frc').forEach(m=>m.replaceWith(' '+m.children[0].textContent.trim()+' over '+m.children[2].textContent.trim()+' '));c.querySelectorAll('.fr').forEach(f=>{f.textContent=' ('+f.children[0].textContent.trim()+') over ('+f.children[2].textContent.trim()+') '});c.querySelectorAll('mark').forEach(m=>{m.textContent=' [highlighted: '+m.textContent.trim()+'] '});parts.push(c.textContent.replace(/\s+/g,' ').trim())});
+ v.querySelectorAll('.stx').forEach(e=>{const c=e.cloneNode(true);c.querySelectorAll('[aria-hidden="true"]').forEach(x=>x.remove());c.querySelectorAll('.xc').forEach(x=>{x.textContent=' ('+x.textContent.trim()+', canceled) '});c.querySelectorAll('.frc').forEach(m=>m.replaceWith(' '+m.children[0].textContent.trim()+' over '+m.children[2].textContent.trim()+' '));c.querySelectorAll('.fr').forEach(f=>{f.textContent=' ('+f.children[0].textContent.trim()+') over ('+f.children[2].textContent.trim()+') '});c.querySelectorAll('mark').forEach(m=>{m.textContent=' [highlighted: '+m.textContent.trim()+'] '});parts.push(c.textContent.replace(/\s+/g,' ').trim())});
  const on=v.querySelector('.ostrip li.on');if(on)parts.push('Now: '+on.textContent);
  v.querySelectorAll('.digs').forEach(d=>parts.push('Digits '+[...d.querySelectorAll('.dg,.dpt')].map(g=>g.classList.contains('dpt')?'point':g.querySelector('b').textContent+(g.classList.contains('t')?' (rounding place)':'')+(g.classList.contains('n')?' (next digit)':'')).join(', ')));
  v.querySelectorAll('svg[aria-label]').forEach(x=>parts.push(x.getAttribute('aria-label')));
@@ -557,6 +563,16 @@ const MC=[['Clear','fn ck'],[BKS,'fn','⌫'],['(','op'],[')','op'],['÷','op'],[
 const miniCalc=(key,disp)=>`<div class="mcalc" aria-hidden="true"><div class="mcd">${esc(disp)||'&nbsp;'}</div><div class="mck">${MC.map(k=>`<span class="${k[1]||''}${(k[2]||k[0])===key?' on':''}">${k[0]}</span>`).join('')}</div></div>`;
 const keyRow=(keys,on,disp)=>`<div class="kwrap"><div class="kseq"><p class="ksl">Press, in order:</p><div class="krow">${keys.map((k,i)=>`<span class="ky${i===on?' on':''}${i<on?' dn':''}${k==='π'?' pi':''}">${k}</span>`).join('')}</div></div>${miniCalc(on>=0?keys[on]:'',disp)}</div>`;
 
+function slideTri(ax,anim){const s=34,x0=40,y0=20,w=5,h=3,X=v=>x0+v*s,yb=y0+h*s,yt=y0;let g='';
+ for(let r=0;r<h;r++)for(let c=0;c<w;c++)g+=`<rect x="${X(c)}" y="${y0+r*s}" width="${s}" height="${s}" class="ue"/>`;
+ g+=`<line x1="${X(0)}" y1="${yt}" x2="${X(w)}" y2="${yt}" class="tl"/>`;
+ const tri=a=>`${X(0)},${yb} ${X(w)},${yb} ${X(a)},${yt}`;
+ if(anim){const vals=[0,2.5,5,2.5,0].map(tri).join(';'),hx=[0,2.5,5,2.5,0].map(X).join(';');
+  g+=`<g class="tri-anim"><polygon points="${tri(0)}" class="ut"><animate attributeName="points" values="${vals}" dur="5s" repeatCount="indefinite"/></polygon><line x1="${X(0)}" y1="${yt}" x2="${X(0)}" y2="${yb}" class="th"><animate attributeName="x1" values="${hx}" dur="5s" repeatCount="indefinite"/><animate attributeName="x2" values="${hx}" dur="5s" repeatCount="indefinite"/></line></g>`;
+  g+=`<g class="tri-static">${[0,2.5,5].map((a,i)=>`<polygon points="${tri(a)}" class="${i===1?'ut':'ut2'}"/>`).join('')}<line x1="${X(2.5)}" y1="${yt}" x2="${X(2.5)}" y2="${yb}" class="th"/></g>`}
+ else g+=`<polygon points="${tri(ax)}" class="ut"/><line x1="${X(ax)}" y1="${yt}" x2="${X(ax)}" y2="${yb}" class="th"/>`;
+ g+=`<text x="${X(w/2)}" y="${yb+22}" text-anchor="middle" class="dl2">base 5</text><text x="${X(w)+10}" y="${y0+h*s/2+5}" class="dl2">height 3</text>`;
+ return svgW(x0+w*s+80,yb+32,g,anim?'Triangles with base 5 and height 3 whose top point slides along the top edge. Each has area 7.5':'A triangle with base 5 and height 3, top point in the middle')}
 const VIS={
  ord:[{t:'3 + 2 · 5²',s:[{h:EX('3 + 2 · 5²')+strip(-1),c:'Start with the whole problem. Check the order list from the top: no parentheses here.'},{h:EX(`3 + 2 · ${MK('5²')}`)+strip(1),c:'Exponents first: <span class="m">5² = 5 · 5 = 25</span>.'},{h:EX(`3 + ${MK('2 · 25')}`)+strip(2),c:'Multiply next: <span class="m">2 · 25 = 50</span>.'},{h:EX(MK('3 + 50'))+strip(3),c:'Add last: <span class="m">3 + 50 = 53</span>.'},{h:EX(RS('53'))+strip(4),c:'Done: <span class="m">3 + 2 · 5² = 53</span>.'}]},
   {t:'(8 − 3)² · 2',s:[{h:EX('(8 − 3)² · 2')+strip(-1),c:'This one has parentheses, so they come first.'},{h:EX(`(${MK('8 − 3')})² · 2`)+strip(0),c:'Parentheses: <span class="m">8 − 3 = 5</span>.'},{h:EX(`${MK('5²')} · 2`)+strip(1),c:'Exponent: <span class="m">5² = 25</span>.'},{h:EX(MK('25 · 2'))+strip(2),c:'Multiply: <span class="m">25 · 2 = 50</span>.'},{h:EX(RS('50'))+strip(4),c:'Done: <span class="m">(8 − 3)² · 2 = 50</span>.'}]},
@@ -590,7 +606,9 @@ const VIS={
   {t:'y = −2',s:[{h:gridPts({lines:[{v:false,k:-2}],label:'Horizontal line y = −2'}),c:'This line lies flat, side to side.'},{h:gridPts({lines:[{v:false,k:-2}],pts:[[-4,-2,'(−4, −2)','pm'],[1,-2,'(1, −2)','pm'],[5,-2,'','pm']],label:'Points on y = −2'}),c:'Every point on it has <b>y = −2</b>. So it\'s the line <span class="m">y = −2</span>.'}]}],
  rule:[{t:'(x + 3, y − 2) on (1, 4)',s:[{h:EX('(x, y) → (x + 3, y − 2)')+gridPts({pts:[[1,4,'(1, 4)','pp']],label:'Point (1, 4)'}),c:'Start with the point <span class="m">(1, 4)</span>.'},{h:EX(`(x, y) → (${MK('x + 3')}, y − 2)`)+gridPts({pts:[[1,4,'','pp'],[4,4,'','pw']],arrows:[[[1,4],[4,4]]],label:'3 right'}),c:'<span class="m">x + 3</span>: add 3 to x. Move <b>3 right</b>: 1 + 3 = 4.'},{h:EX(`(x, y) → (x + 3, ${MK('y − 2')})`)+gridPts({pts:[[1,4,'','pp'],[4,2,'(4, 2)','pm']],arrows:[[[1,4],[4,4]],[[4,4],[4,2]]],label:'then 2 down to (4, 2)'}),c:'<span class="m">y − 2</span>: subtract 2 from y. Move <b>2 down</b>: 4 − 2 = 2. So (1, 4) → (4, 2).'}]}],
  area:[{t:'Rectangle 5 by 3',s:[{h:rectGrid(5,3,'out'),c:'A rectangle 5 units long and 3 units tall.'},{h:rectGrid(5,3,'fill'),c:'Area counts the unit squares inside: 3 rows of 5.'},{h:rectGrid(5,3,'fill')+EX(`A = 5 · 3 = ${RS('15')}`),c:'Multiplying is faster than counting: <span class="m">15</span> square units.'}]},
-  {t:'Triangle 5 by 3',s:[{h:rectGrid(5,3,'fill'),c:'Start with the rectangle around the triangle: 15 square units.'},{h:rectGrid(5,3,'tri'),c:'The diagonal cuts the rectangle into two matching triangles.'},{h:rectGrid(5,3,'tri')+EX(`A = 1/2 · 5 · 3 = ${RS('7.5')}`),c:'So the triangle is half: <span class="m">7.5</span> square units.'}]}],
+  {t:'Triangle 5 by 3',s:[{h:rectGrid(5,3,'fill'),c:'Start with the rectangle around the triangle: 15 square units.'},{h:rectGrid(5,3,'tri'),c:'The diagonal cuts the rectangle into two matching triangles.'},{h:rectGrid(5,3,'tri')+EX(`A = 1/2 · 5 · 3 = ${RS('7.5')}`),c:'So the triangle is half: <span class="m">7.5</span> square units.'},
+   {h:slideTri(2.5,false)+EX(`A = 1/2 · 5 · 3 = ${RS('7.5')}`),c:'Now move the top point to the middle. The base is still 5 and the height, the dashed line, is still 3.'},
+   {h:slideTri(0,true)+EX(`A = 1/2 · 5 · 3 = ${RS('7.5')}`),c:'Slide the top point anywhere along the top edge. The base stays 5 and the height stays 3, so the area is always <span class="m">1/2 · 5 · 3 = 7.5</span>. It works for any triangle, not just right triangles.'}]}],
  circ:[{t:'Diameter 10',s:[{h:circSvg('d'),c:'The diameter goes all the way across, through the center: 10.'},{h:circSvg('r'),c:'The radius goes from the center to the edge. It\'s half: <span class="m">10 ÷ 2 = 5</span>.'},{h:circSvg('a')+EX(`A = π · 5² ≈ ${RS('78.5')}`),c:'Area uses the radius: <span class="m">π · 5² ≈ 78.5</span>.'}]}],
  units:[{t:'cm, cm², cm³',s:[{h:unitSvg(0),c:'<b>Length</b> measures along one direction: plain units like cm.'},{h:unitSvg(1),c:'<b>Area</b> covers a flat surface with squares: cm², read "square centimeters".'},{h:unitSvg(2),c:'<b>Volume</b> fills a space with cubes: cm³, read "cubic centimeters".'}]}]
 };
