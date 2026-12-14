@@ -1,0 +1,580 @@
+<title>Unit 0: Getting ready</title>
+<meta name="claude:search" content="Unit 0 of a self-paced geometry course. Students learn how the proficiency modules and grading work, then take a short pretest on prerequisite math skills, skip what they know, and practice the rest with lessons and feedback. Finishing gives a personal unlock code for the unit modules.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&text=%CF%80&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a calm, encouraging self-paced module for students who are catching up
+   IDEA engineering graph paper as the workbench, one step at a time like a guided lesson deck
+   PICTURE the live coordinate grid: animations in lessons, the student's own problem in checks and explanations
+   COLOUR white ground, near-black ink, cobalt strip and pre-image, deep coral for the student's work, graphite targets, green for correct
+   TYPE Space Grotesk 600 display + Atkinson Hyperlegible Next text
+   LAYOUT laptop: title strip with progress, grid left, prompt and controls right; phone: prompt, grid, controls; welcome and summaries as a single column page */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#15181d,#e8ecf1);--muted:light-dark(#566070,#9aa5b2);--paper:light-dark(#f3f9fc,#121a22);--line:light-dark(#728fa1,#587083);--axis:light-dark(#15181d,#dbe3ec);--brand:light-dark(#1e40d8,#18298a);--pre:light-dark(#2049e0,#86a2ff);--me:light-dark(#c4380e,#ff8257);--tgt:light-dark(#3d434c,#c3ccd6);--ok:light-dark(#087a40,#43d58d);--bad:light-dark(#c4223b,#ff7083);--mir:light-dark(#b0107c,#ff6fd1);--panel:light-dark(#f4f6f9,#161c24);--edge:light-dark(#d3d9e1,#2b3440);--field:light-dark(#767f8c,#8a94a3);--onc:light-dark(#fff,#0e1116);--sA:light-dark(#0f766e,#2dd4bf);--sB:light-dark(#6d28d9,#b69cff);--sC:light-dark(#a14f00,#f5b544);--sD:light-dark(#0369a1,#5cc8ff);--sE:light-dark(#3f6a0a,#a3d65c);--sc:var(--pre)}
+[data-sec=A]{--sc:var(--sA)}[data-sec=B]{--sc:var(--sB)}[data-sec=C]{--sc:var(--sC)}[data-sec=D]{--sc:var(--sD)}[data-sec=E]{--sc:var(--sE)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 'Atkinson Hyperlegible Next',Verdana,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(18px,3vw,32px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--brand);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 20px);padding-bottom:18px}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 24px}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(24px,3vw,32px)}
+h2{font-size:clamp(24px,2.5vw,30px);margin-top:8px}
+h2:focus,h3:focus{outline:none}
+h3{font-size:20px;margin-top:22px}
+.sub{margin:6px 0 0;opacity:.9;font-size:16px}
+.pgt{font-size:15px;font-weight:700;white-space:nowrap}
+.bar{height:6px;background:rgba(255,255,255,.25);border-radius:3px;margin-top:16px;overflow:hidden}
+.secrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 18px}
+.secrow .pgt{font-size:14px;margin-top:8px;opacity:.95}
+.pm{flex:0 1 330px;min-width:240px}
+.pmt{font-size:15px}
+.pmt b{font:600 24px 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.02em}
+.pmbar{position:relative;height:12px;background:rgba(255,255,255,.22);border-radius:6px;margin-top:6px}
+.pmf{position:absolute;left:0;top:0;bottom:0;background:#fff;border-radius:6px;transition:width .4s}
+.pme{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.6) 0 4px,rgba(255,255,255,.18) 4px 8px);border-radius:0 6px 6px 0}
+.pml{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;background:#ffe066;border-radius:2px}
+.pms{font-size:14px;margin-top:6px}
+.plan{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.plan li{padding:12px 16px;background:var(--panel);border-radius:10px}
+.page .plan{padding:0}
+.plan li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:8px}
+@media(prefers-reduced-motion:reduce){.pmf{transition:none}}
+.bar i{display:block;height:100%;background:#fff;border-radius:4px;transition:width .3s}
+.secs{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:14px;opacity:.95}
+.secs span.on{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.secs span.dn::before{content:'✓ '}
+button{font:inherit}
+.btn,.btn2{font-size:16px;min-height:44px;padding:0 18px;border-radius:10px;cursor:pointer;border:2px solid var(--pre);font-weight:700}
+.btn{background:var(--pre);color:var(--onc)}
+.btn2{background:transparent;color:var(--pre)}
+.btn:disabled,.btn2:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.btn2:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.seg button:focus-visible,.rbtn:focus-visible{outline:3px solid var(--me);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid var(--edge)}
+.nav .sp{margin-right:auto;color:var(--muted);font-size:15px}
+.demo{background:color-mix(in srgb,var(--mir) 9%,var(--bg));border-left:5px solid var(--mir);padding:10px 14px;border-radius:8px;margin-bottom:18px;font-size:15px}
+.page{max-width:760px}
+.page p{margin:12px 0 0;overflow-wrap:anywhere}
+td{overflow-wrap:anywhere}
+.page ul{margin:10px 0 0;padding-left:22px}
+.page li{margin:6px 0}
+.page label{display:block;font-weight:700;margin-top:18px}
+.page input{width:100%;max-width:420px}
+.stage{display:grid;gap:18px;grid-template-areas:"pq" "left" "pc"}
+@media(min-width:820px){.stage{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"left pq" "left pc";column-gap:clamp(24px,4vw,56px);align-items:start}}
+.pq{grid-area:pq}.pc{grid-area:pc}.left{grid-area:left;display:grid;gap:12px;justify-items:center}
+.fig{position:relative;aspect-ratio:1/1;width:100%;max-width:680px;border-radius:14px;overflow:hidden;background:var(--paper);border:1px solid var(--edge);touch-action:manipulation}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;user-select:none}
+.player{display:flex;align-items:center;gap:10px;width:100%;max-width:680px}
+.player input{flex:1;accent-color:var(--me);min-height:44px}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--muted);width:100%;max-width:680px}
+.key span{display:flex;align-items:center;gap:6px}
+.key i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.meta{color:var(--muted);font-size:15px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tag{background:color-mix(in srgb,var(--pre) 12%,transparent);color:var(--pre);font-weight:700;padding:3px 10px;border-radius:6px}
+.tag.chk{background:var(--me);color:var(--onc)}
+.tag.exp{background:color-mix(in srgb,var(--mir) 12%,transparent);color:var(--mir)}
+.lead{font-size:19px;margin:12px 0 0;max-width:62ch}
+.prompt{font-size:clamp(19px,1.9vw,22px);line-height:1.4;margin:12px 0 0}
+.m{white-space:nowrap;font-weight:700}
+.rule{display:inline-block;margin-top:14px;padding:8px 14px;border-radius:9px;background:var(--panel);font-weight:700;font-size:19px}
+.review{margin-top:14px;padding:10px 14px;border-radius:9px;background:var(--panel);font-size:16px}
+.review .btn{margin-left:8px}
+.link{background:none;border:0;color:var(--pre);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0;font:inherit;font-weight:700}
+.link:focus-visible{outline:3px solid var(--me);outline-offset:2px}
+.verdict{margin-top:4px}
+.hint,.note{color:var(--muted);font-size:15px;margin:10px 0 0}
+.need{color:var(--ink);font-weight:600;font-size:15px;margin:10px 0 0}.need:empty{display:none}
+input,select,textarea{font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1.5px solid var(--field);border-radius:8px;min-height:44px;padding:0 10px}
+textarea{width:100%;min-height:140px;padding:10px 12px;line-height:1.5;resize:vertical}
+input:disabled,select:disabled{opacity:.85;background:var(--panel)}
+.coord{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:20px;font-weight:700;margin-top:14px}
+.coord .par{font-size:28px;font-weight:400}
+.coord input{width:4.6em;text-align:center}
+.coord input.wide{width:7em}
+.plotinfo{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.plotinfo span{margin-right:auto;font-size:18px}
+.typept{display:flex;gap:8px;margin-top:10px}
+.typept input{width:8em}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opt{display:flex;gap:12px;align-items:center;padding:10px 14px;border:1.5px solid var(--field);border-radius:10px;cursor:pointer;min-height:52px}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.ol{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--field);font-weight:700}
+.opt:has(input:checked){border-color:var(--me);background:color-mix(in srgb,var(--me) 8%,transparent)}
+.opt:has(input:checked) .ol{background:var(--me);border-color:var(--me);color:var(--onc)}
+.opt:has(input:focus-visible){outline:3px solid var(--me);outline-offset:2px}
+.opt.right,.opt.right:has(input:checked){border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.opt.right:has(input:checked) .ol{background:var(--ok);border-color:var(--ok)}
+.mk{font-size:14px;margin-left:6px}
+.opt.right .mk{color:var(--ok)}
+.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0 0;display:grid;gap:6px}
+.steps li{counter-increment:s;display:flex;align-items:center;gap:10px;padding:6px 8px 6px 12px;background:var(--panel);border-radius:9px;min-height:46px}
+.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--me);color:var(--onc);display:grid;place-items:center;font-weight:700;font-size:14px}
+.steps li span{flex:1}
+.steps li.empty{color:var(--muted)}
+.steps li.empty::before{display:none}
+.x{border:0;background:none;color:var(--muted);font-size:24px;width:40px;height:40px;cursor:pointer;border-radius:8px}
+.x:hover{background:var(--edge)}
+.add{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.add select{flex:1 1 220px}
+.add .pr{display:flex;align-items:center;gap:6px;font-weight:700}
+.add .pr input{width:3.6em;text-align:center}
+.ctl{display:grid;gap:12px;padding:16px;border:1.5px solid var(--edge);border-radius:12px;margin-bottom:12px}
+.sl{font-size:15px;color:var(--muted);font-weight:700}
+.sld{display:grid;grid-template-columns:7em minmax(0,1fr) 2.6em;align-items:center;gap:10px;font-weight:700}
+.sld input[type=range]{accent-color:var(--me);min-height:40px;border:0;padding:0}
+.sld output{font-variant-numeric:tabular-nums;text-align:right}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.seg button{min-height:42px;padding:0 14px;border-radius:9px;border:1.5px solid var(--field);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--me);border-color:var(--me);color:var(--onc)}
+.excard{border:1.5px solid var(--edge);border-left:6px solid;border-radius:10px;padding:12px 16px;margin-top:12px}
+.excard.s0{border-left-color:var(--bad)}.excard.s1{border-left-color:var(--me)}.excard.s2{border-left-color:var(--ok)}
+.excard .sc{font-weight:700;font-size:15px}
+.excard.s0 .sc{color:var(--bad)}.excard.s1 .sc{color:var(--me)}.excard.s2 .sc{color:var(--ok)}
+.excard q{display:block;font-size:18px;margin-top:4px;quotes:'“' '”'}
+.excard p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.probcard{background:var(--panel);border-radius:10px;padding:14px 16px;margin-top:12px;font-size:18px}
+.checklist{counter-reset:c;list-style:none;padding:0!important}
+.checklist li{counter-increment:c;position:relative;padding-left:36px;min-height:28px}
+.page label.opt{display:flex;font-weight:400;margin-top:0}
+.checklist li::before{content:counter(c);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--pre);color:var(--onc);display:grid;place-items:center;font-weight:700;font-size:14px}
+.remind{margin-top:12px;padding:10px 14px;border-radius:9px;background:var(--panel);font-size:15px}
+.remind summary{font-weight:700}
+.hit{font-weight:700}
+.hit.ok{color:var(--ok)}
+.hit.no{color:var(--muted)}
+.fb{margin-top:16px;padding:14px 16px;border-radius:10px;border-left:5px solid}
+.fb.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,transparent)}
+.fb.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent)}
+.fb.try{border-color:var(--me);background:color-mix(in srgb,var(--me) 7%,transparent)}
+.fb p{margin:6px 0 0}
+.tries{font-size:15px;color:var(--muted);margin-top:10px}
+.rec{margin-top:16px;padding:16px;border-radius:12px;background:var(--panel)}
+.rbtn{display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:700;min-height:52px;padding:0 22px;border-radius:26px;border:0;background:var(--me);color:var(--onc);cursor:pointer}
+.rbtn i{width:14px;height:14px;border-radius:50%;background:var(--onc)}
+.rbtn.stop i{border-radius:2px}
+.rtime{font-variant-numeric:tabular-nums;font-weight:700;margin-left:10px}
+.rec audio{width:100%;margin-top:10px}
+.or{display:block;font-weight:700;margin-top:18px}
+table{border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
+th{text-align:left;color:var(--muted);font-weight:700;font-size:14px;padding:6px 14px 6px 0;border-bottom:2px solid var(--edge)}
+td{padding:7px 14px 7px 0;border-bottom:1px solid var(--edge);vertical-align:top}
+td.after{color:var(--me);font-weight:700}
+table:not(.done) td.after span{visibility:hidden}
+table:not(.done) td.after::after{content:'?';color:var(--muted)}
+tr.focus td{background:color-mix(in srgb,var(--me) 9%,transparent)}
+.scroll{overflow-x:auto;margin-top:14px}
+.big{font:600 clamp(48px,7vw,72px)/1 'Space Grotesk',system-ui,sans-serif;margin:14px 0 6px;letter-spacing:-.03em}
+.big span{font-size:22px;color:var(--muted);letter-spacing:0}
+.brow{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr) max-content;gap:12px;align-items:center;margin-top:10px;font-size:15px}
+.track{height:14px;background:var(--panel);border-radius:7px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--pre);border-radius:7px}
+.status{font-weight:700;margin-top:14px}
+.status.ok{color:var(--ok)}
+.status.wait{color:var(--muted)}
+.status.bad{color:var(--bad)}
+.code{font:600 26px/1.2 'Space Grotesk',system-ui,sans-serif;letter-spacing:.05em;color:var(--pre);background:var(--paper);border:1.5px dashed var(--pre);border-radius:10px;padding:10px 16px;display:inline-block;margin-top:8px}
+details{margin-top:22px;border:1.5px solid var(--edge);border-radius:10px;padding:10px 14px}
+summary{cursor:pointer;font-weight:700}
+.small{font-size:15px;color:var(--muted)}
+.score{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+svg text{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.tk{fill:var(--muted);font-family:'Atkinson Hyperlegible Next',Verdana,sans-serif}
+.lb{font:700 15px 'Atkinson Hyperlegible Next',Verdana,sans-serif}
+.sm{font:700 13px 'Atkinson Hyperlegible Next',Verdana,sans-serif}
+.nm{font:600 20px 'Space Grotesk',system-ui,sans-serif}
+.axl{font:italic 700 18px 'Atkinson Hyperlegible Next',Verdana,sans-serif;fill:var(--ink)}
+@media(max-width:600px){.top .secs{display:none}.top h1{font-size:22px}.pm{flex-basis:100%;min-width:0}.pmt b{font-size:20px}.secrow .pgt{margin-top:6px}.brow{grid-template-columns:minmax(0,1fr) max-content}.brow .track{grid-column:1/-1;grid-row:2}.lead{font-size:18px}}
+
+.ic{width:1em;height:1em;flex:none;vertical-align:-.15em}
+.tag.sec{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--sc) 12%,transparent);color:var(--sc)}
+main[data-sec] .stage,main[data-sec] .page{border-top:5px solid var(--sc);padding-top:18px}
+.secs span{display:inline-flex;align-items:center;gap:5px;padding:2px 9px 2px 7px;border-radius:999px}
+.secs span.on{background:var(--bg);color:var(--sc);text-decoration:none}
+.introhd{display:flex;gap:18px;align-items:center;margin-top:12px}
+.introhd h2{margin:0}
+.tile{width:76px;height:76px;border-radius:18px;background:var(--sc);color:var(--onc);display:grid;place-items:center;flex:none;position:relative}
+.tile .ic{width:44px;height:44px}
+.cel{display:flex;gap:18px;align-items:center}
+.cel .tile{width:88px;height:88px}
+.cel .badge{position:absolute;right:-10px;bottom:-10px;width:40px;height:40px;border-radius:50%;background:var(--ok);color:var(--onc);display:grid;place-items:center;box-shadow:0 0 0 4px var(--bg)}
+.cel .badge svg{width:24px;height:24px}
+.cel .badge path{stroke-dasharray:30;stroke-dashoffset:0}
+.page .strip{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 4px;padding:0;list-style:none}
+.strip li{display:flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;border-radius:999px;font-size:15px;border:1.5px solid var(--edge);color:var(--muted)}
+.strip li.dn{border-color:transparent;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);font-weight:700}
+.strip li.now{background:var(--c);color:var(--onc)}
+.who{display:flex;gap:14px;align-items:center;margin-top:12px}
+.who h2{margin:0}
+.av{width:64px;height:64px;flex:none;border-radius:50%}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+@keyframes draw{from{stroke-dashoffset:30}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:no-preference){.cel .tile{animation:pop .5s ease-out both}.cel .badge{animation:pop .4s .35s ease-out both}.cel .badge path{animation:draw .45s .6s ease-out both}.strip li.now{animation:pop .5s .5s ease-out both}}
+math{font-family:inherit;math-style:normal;font-size:1.05em;font-weight:inherit}
+math *{font-weight:inherit}
+mfrac{padding-inline:1px}
+main.band{padding-bottom:96px}
+.calcb{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 18px 0 14px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.calcb svg{width:22px;height:22px;position:static}
+.calcb:focus-visible,.ckeys button:focus-visible,.cx:focus-visible{outline:3px solid var(--me);outline-offset:2px}
+.calc{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:31;width:min(320px,calc(100vw - 32px));background:var(--bg);border:1px solid var(--edge);border-radius:16px;padding:12px 14px 14px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.chd{display:flex;justify-content:space-between;align-items:center}
+.cx{min-width:44px;min-height:44px;border:0;background:none;font-size:28px;line-height:1;color:var(--ink);cursor:pointer}
+.cin{width:100%;font:600 20px 'Atkinson Hyperlegible Next',Verdana,sans-serif;padding:10px;border:1px solid var(--field);border-radius:10px;text-align:right;background:var(--bg);color:var(--ink)}
+.cout{min-height:34px;text-align:right;font:600 24px 'Space Grotesk',system-ui,sans-serif;margin:6px 2px}
+.ckeys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.ckeys button{min-height:46px;border-radius:10px;border:1px solid var(--edge);background:var(--panel);color:var(--ink);font-weight:700;font-size:17px;cursor:pointer}
+.ckeys button.op,.ckeys button.fn{background:color-mix(in srgb,var(--pre) 11%,var(--bg));color:var(--pre)}
+.ckeys button.eq{background:var(--pre);color:var(--onc);border-color:var(--pre)}
+.ckeys button.pi{font-family:'Noto Sans','Segoe UI','Helvetica Neue',Arial,sans-serif;font-size:21px}
+.pi{font-family:'Noto Sans','Segoe UI','Helvetica Neue',Arial,sans-serif;font-style:normal}
+.fmb{right:calc(max(16px,env(safe-area-inset-right,0px)) + 158px)}
+.fm{width:max-content;max-width:calc(100vw - 32px);max-height:min(72vh,640px);overflow-y:auto}
+.fmt{margin:6px 0 4px}
+.fmt button{font-size:14px}
+.fml{list-style:none;margin:0;padding:0}
+.fmr{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--edge)}
+.fic{width:64px;height:48px;flex:none;position:static}
+.fmn{font-weight:700;font-size:14px;color:var(--muted)}
+.fmf{margin:2px 0 0;font-weight:700;font-size:16px;line-height:1.6}
+@media(max-width:420px){.calcb{padding:0 14px 0 12px;font-size:15px}.fmb{right:calc(16px + 146px)}}
+.chd{cursor:grab;touch-action:none;user-select:none;margin:-4px -6px 4px;padding:4px 6px;border-radius:10px}
+.chd:hover{background:var(--panel)}
+.dragging .chd{cursor:grabbing}
+.dragging{box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.cbt{display:flex;align-items:center}
+.cmv{min-width:44px;min-height:44px;border:0;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center}
+.cmv svg{width:20px;height:20px;position:static}
+.cmv:focus-visible{outline:3px solid var(--me);outline-offset:2px}
+.fmf{white-space:nowrap}
+@media(max-width:560px){.fmf{white-space:normal}}
+.cnote{margin:8px 2px 0;font-size:13px;color:var(--muted)}
+.cfr{width:100%;margin-top:6px;min-height:44px;border-radius:10px;border:1px solid var(--pre);background:var(--bg);color:var(--pre);font-weight:700;font-size:16px;cursor:pointer}
+.cfr:focus-visible{outline:3px solid var(--me);outline-offset:2px}
+.fmd{font-size:14px;color:var(--muted);margin-top:2px;white-space:normal;max-width:34em}
+.workbox{margin-top:16px;padding:12px 14px;border:1.5px dashed var(--field);border-radius:12px}
+.workbox label{display:block;font-size:15px}
+.workbox input{width:100%;margin-top:8px;font-size:18px}
+.wkst{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.tag.wtag{background:color-mix(in srgb,var(--ok) 12%,var(--bg));color:var(--ink);border:1px solid var(--ok)}
+
+.pvbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 14px;margin-bottom:16px;border:1.5px dashed var(--mir);border-radius:10px;background:color-mix(in srgb,var(--mir) 6%,var(--bg));font-size:15px}
+.pvbar label{flex:1 1 260px}
+.pvbar select{flex:1 1 280px;max-width:100%}
+
+.fm{display:flex;flex-direction:column;overflow:hidden}
+.fm>.chd,.fm>.fmt{flex:none}
+.fmc{overflow-y:auto;min-height:0;flex:1 1 auto;margin-right:-8px;padding-right:8px}
+.facts{list-style:none;padding:0!important;display:grid;gap:10px;margin-top:18px!important}
+.facts li{padding:12px 16px;border-left:5px solid var(--pre);background:var(--panel);border-radius:8px;margin:0!important}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:8px}
+.two h3{margin-top:12px}
+.callout{margin-top:22px;padding:14px 18px;border-radius:12px;background:color-mix(in srgb,var(--ok) 10%,var(--bg));border-left:5px solid var(--ok)}
+.qcard{margin-top:16px;padding:14px 16px;border:1.5px solid var(--edge);border-radius:12px}
+.qcard.good{border-color:var(--ok)}.qcard.miss{border-color:var(--me)}
+.qcard .prompt{margin-top:0}
+.fbl{font-weight:700;margin:10px 0 0}.qcard.good .fbl{color:var(--ok)}.qcard.miss .fbl{color:var(--me)}
+.why{margin:6px 0 0;color:var(--ink)}
+.fig0{max-width:340px;margin-top:10px}
+.fig0 svg,.pg svg{width:100%;height:auto;display:block}
+.pg{max-width:340px;margin-top:10px;cursor:crosshair}
+.g0{background:var(--paper);border:1px solid var(--edge);border-radius:10px}
+.g0 .gl{stroke:var(--line);stroke-width:.6;opacity:.55}.g0 .ax{stroke:var(--axis);stroke-width:1.6}
+.g0 .tk{font:11px 'Atkinson Hyperlegible Next',Verdana,sans-serif;fill:var(--muted);stroke:none}
+.g0 .axl{font:italic 700 14px 'Atkinson Hyperlegible Next',Verdana,sans-serif;fill:var(--ink);stroke:none}
+.g0 .ml{stroke:var(--mir);stroke-width:3}
+.g0 .pp{fill:var(--pre)}.g0 .pm{fill:var(--me)}.g0 .pw{fill:var(--me);opacity:.55}.g0 .pk{fill:none;stroke:var(--ok);stroke-width:3}
+.g0 .pl{font:700 13px 'Atkinson Hyperlegible Next',Verdana,sans-serif;fill:var(--pre);paint-order:stroke;stroke:var(--paper);stroke-width:4px}
+.g0 .arr{stroke:var(--me);stroke-width:2.5;stroke-dasharray:5 4}
+.sf .sh{fill:color-mix(in srgb,var(--pre) 12%,var(--bg));stroke:var(--pre);stroke-width:2.5}
+.sf .hl{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4}.sf .hl2{stroke:var(--me);stroke-width:2.5}.sf .dot{fill:var(--ink)}
+.sf .dl{font:700 15px 'Atkinson Hyperlegible Next',Verdana,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.lesson{display:grid;gap:20px;margin-top:12px}
+.lesson ol,.lesson ul{padding-left:22px}.lesson li{margin:6px 0}
+@media(min-width:760px){.lesson:has(.side){grid-template-columns:320px minmax(0,1fr)}}
+.tip{padding:10px 14px;background:var(--panel);border-radius:9px;font-size:16px}
+.qk{border:1.5px solid var(--edge);border-radius:12px;padding:12px 16px;margin:16px 0 0}
+.qk legend{font-weight:700;padding:0 6px}
+.codebox{margin-top:16px;padding:16px 18px;border-radius:12px;background:var(--panel)}
+.codebox p{margin:0}
+a.btn.as{display:inline-flex;align-items:center;text-decoration:none}
+.page .plan li span{color:var(--ink)}
+.pvbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 14px;margin-bottom:16px;border:1.5px dashed var(--mir);border-radius:10px;background:color-mix(in srgb,var(--mir) 6%,var(--bg));font-size:15px}
+.pvbar label{flex:1 1 260px}.pvbar select{flex:1 1 280px;max-width:100%}
+
+.numin{margin-top:10px}.numin input{width:9em;text-align:right;font-size:18px}
+.qcard .coord{margin-top:10px}
+</style>
+<header class="top band"><div class="wrap"><div class="hd"><div><h1>Unit 0: Getting ready</h1><p class="sub" id="sub">Start here</p></div></div>
+<div class="bar" aria-hidden="true"><i id="pgb" style="width:0"></i></div><div class="secrow"><div class="secs" id="secs"></div><div class="pgt" id="pgt"></div></div></div></header>
+<main class="band" id="main"><div class="wrap"><section id="page" class="page"></section><div id="live" class="sr" aria-live="polite"></div></div></main>
+<button id="calcb" class="calcb" aria-expanded="false" aria-controls="calc" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>Calculator</button>
+<section id="calc" class="calc" aria-label="Calculator" hidden><div class="chd" title="Drag to move"><b>Calculator</b><span class="cbt"><button type="button" class="cmv" id="calcmv" aria-label="Move the calculator to another corner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></button><button type="button" class="cx" id="calcx" aria-label="Close calculator">×</button></span></div><input id="cin" class="cin" aria-label="Calculator entry" autocomplete="off" spellcheck="false"><div id="cout" class="cout" aria-live="polite"></div><div class="ckeys" id="ckeys"></div><button type="button" class="cfr" id="cfr">Fraction ↔ decimal</button><p class="cnote">Your calculator work on each problem is saved for your teacher.</p></section>
+<button id="fmb" class="calcb fmb" aria-expanded="false" aria-controls="fm" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></svg>Rules</button>
+<section id="fm" class="calc fm" aria-label="Transformation rules" hidden><div class="chd" title="Drag to move"><b>Transformation rules</b><span class="cbt"><button type="button" class="cmv" id="fmmv" aria-label="Move the rules sheet to another corner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></button><button type="button" class="cx" id="fmx" aria-label="Close transformation rules">×</button></span></div><div id="fmc" class="fmc"></div></section>
+<script>
+{
+/* ===== Settings: paste your Google Apps Script web app URL between the quotes ===== */
+const CONFIG={endpoint:'https://script.google.com/macros/s/AKfycbyZ6epRlr-F3AzU7qvg8S4hs7hnb2yA2wvHlF6VpmZ3bed31VKrL5C-b4ghBvQlwilXCA/exec',unit:'Unit 0',key:'u0mod-2026'};
+const PREVIEW=location.hash==='#preview';if(PREVIEW)CONFIG.endpoint='';
+
+const $=s=>document.querySelector(s);
+document.documentElement.lang='en';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain=h=>String(h).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+const MF=(a,b)=>`<math><mfrac><mn>${a}</mn><mn>${b}</mn></mfrac></math>`;
+const fx=h=>String(h).replace(/(^|[^\w.\/<"=])(\d+)\/(\d+)(?![\w\/"])/g,(_,p,a,b)=>p+MF(a,b)).replace(/π/g,'<span class="pi">π</span>');
+const sayTx=h=>plain(h).replace(/−/g,'minus ').replace(/(\d+)\/(\d+)/g,'$1 over $2 ').replace(/→/g,' maps to ');
+let liveT=0;const say=m=>{const l=$('#live');l.textContent='';clearTimeout(liveT);liveT=setTimeout(()=>{l.textContent=sayTx(m)},60)};
+const focusH=()=>requestAnimationFrame(()=>{const h=document.querySelector('#page h2');if(h)h.focus()});
+
+/* ===== math helpers ===== */
+function mul(a){a=a>>>0;return()=>{a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296}}
+const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
+const pick=(r,a)=>a[Math.floor(r()*a.length)];
+const nz=(r,a,b)=>{let v;do v=ri(r,a,b);while(v===0);return v};
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const fm=n=>n<0?'−'+(-n):String(n);
+const pn=n=>n<0?`(${fm(n)})`:String(n);
+const nf=(x,d=2)=>fm(+(+x).toFixed(d));
+const num=s=>{const t=String(s??'').trim().replace(/[−–]/g,'-').replace(/,/g,'').replace(/\s/g,'');if(/^-?\d*\.?\d+$/.test(t))return+t;const m=/^(-?\d+)\/(\d+)$/.exec(t);return m&&+m[2]?+m[1]/+m[2]:NaN};
+const P=(x,y)=>`(${fm(x)}, ${fm(y)})`;
+
+/* ===== small drawings ===== */
+function grid(o){const R=o.R||6,W=300,s=W/(2*R+2),c=v=>s*(v+R+1),cy=v=>s*(R+1-v);let h=`<svg viewBox="0 0 ${W} ${W}" class="g0" role="img" aria-label="${esc(o.label||'Coordinate grid')}">`;
+ for(let i=-R;i<=R;i++){h+=`<line x1="${c(i)}" y1="${cy(-R)}" x2="${c(i)}" y2="${cy(R)}" class="gl"/><line x1="${c(-R)}" y1="${cy(i)}" x2="${c(R)}" y2="${cy(i)}" class="gl"/>`}
+ h+=`<line x1="${c(-R)}" y1="${cy(0)}" x2="${c(R)}" y2="${cy(0)}" class="ax"/><line x1="${c(0)}" y1="${cy(-R)}" x2="${c(0)}" y2="${cy(R)}" class="ax"/>`;
+ for(let i=-R;i<=R;i+=2)if(i){h+=`<text x="${c(i)}" y="${cy(0)+14}" class="tk" text-anchor="middle">${fm(i)}</text><text x="${c(0)-6}" y="${cy(i)+4}" class="tk" text-anchor="end">${fm(i)}</text>`}
+ h+=`<text x="${c(R)+4}" y="${cy(0)-6}" class="axl">x</text><text x="${c(0)+6}" y="${cy(R)-2}" class="axl">y</text>`;
+ (o.lines||[]).forEach(l=>{h+=l.v?`<line x1="${c(l.k)}" y1="${cy(-R)}" x2="${c(l.k)}" y2="${cy(R)}" class="ml"/>`:`<line x1="${c(-R)}" y1="${cy(l.k)}" x2="${c(R)}" y2="${cy(l.k)}" class="ml"/>`});
+ (o.pts||[]).forEach(p=>{h+=`<circle cx="${c(p[0])}" cy="${cy(p[1])}" r="6" class="${p[3]||'pp'}"/>`+(p[2]?`<text x="${c(p[0])+9}" y="${cy(p[1])-8}" class="pl">${esc(p[2])}</text>`:'')});
+ if(o.arrow){const[a,b]=o.arrow;h+=`<line x1="${c(a[0])}" y1="${cy(a[1])}" x2="${c(b[0])}" y2="${cy(b[1])}" class="arr"/>`}
+ return h+'</svg>'}
+const gridPx=(R,px,py,rect)=>{const W=rect.width,s=W/(2*R+2);return[Math.round(px/s-R-1),Math.round(R+1-py/s)]};
+function shapeFig(o){const W=320,H=200;let h=`<svg viewBox="0 0 ${W} ${H}" class="sf" role="img" aria-label="${esc(o.label)}">`;
+ if(o.t==='rect'){h+=`<rect x="60" y="40" width="200" height="110" class="sh"/><text x="160" y="172" class="dl" text-anchor="middle">${o.a}</text><text x="270" y="100" class="dl">${o.b}</text>`}
+ else if(o.t==='tri'){h+=`<polygon points="40,160 280,160 190,30" class="sh"/><line x1="190" y1="30" x2="190" y2="160" class="hl"/><path d="M190 148h12v12" class="hl" fill="none"/><text x="160" y="184" class="dl" text-anchor="middle">${o.a}</text><text x="198" y="105" class="dl">${o.b}</text>`}
+ else if(o.t==='circ'){h+=`<circle cx="160" cy="100" r="80" class="sh"/><circle cx="160" cy="100" r="3" class="dot"/>`+(o.d?`<line x1="80" y1="100" x2="240" y2="100" class="hl2"/><text x="160" y="92" class="dl" text-anchor="middle">${o.d}</text>`:`<line x1="160" y1="100" x2="240" y2="100" class="hl2"/><text x="200" y="92" class="dl" text-anchor="middle">${o.r}</text>`)}
+ return h+'</svg>'}
+
+/* ===== skills: each one has a generator, a lesson and a test-out check ===== */
+const SECS=[{id:'A',title:'Numbers'},{id:'B',title:'Formulas and equations'},{id:'C',title:'The coordinate plane'},{id:'D',title:'Shapes'}];
+const N=(o)=>({kind:'num',tol:1e-9,...o});
+const SKILLS=[
+{id:'neg',sec:'A',title:'Adding and subtracting negatives',for:'Moving points, translation rules and reflections',
+ gen(r){let a,b;do{a=nz(r,-12,12);b=nz(r,-12,12)}while(a>0&&b>0);const op=pick(r,['+','−']),v=op==='+'?a+b:a-b;return N({html:`What is <span class="m">${fm(a)} ${op} ${pn(b)}</span>?`,ans:v,why:op==='+'?`${fm(a)} + ${pn(b)} = ${fm(v)}. ${b<0?'Adding a negative is the same as subtracting.':''}`:`${fm(a)} − ${pn(b)} = ${fm(v)}. ${b<0?'Subtracting a negative is the same as adding: two minus signs make a plus.':''}`})},
+ lesson:`<p>Think of a number line. Adding a positive number moves right. Adding a negative number moves left.</p><ul><li><b>Adding a negative is subtracting:</b> <span class="m">5 + (−8) = 5 − 8 = −3</span></li><li><b>Subtracting a negative is adding:</b> <span class="m">−4 − (−6) = −4 + 6 = 2</span></li><li><b>Two negatives added get more negative:</b> <span class="m">−3 + (−5) = −8</span></li></ul><p class="tip">Check with the calculator: use the − key for both subtracting and negative numbers.</p>`},
+{id:'ord',sec:'A',title:'Order of operations and exponents',for:'Every area and volume formula',
+ gen(r){const t=ri(r,0,2);let h,v,w;if(t===0){const a=ri(r,2,9),b=ri(r,2,5),c=ri(r,2,4);v=a+b*c*c;h=`${a} + ${b} · ${c}²`;w=`Exponent first: ${c}² = ${c*c}. Then multiply: ${b} · ${c*c} = ${b*c*c}. Then add: ${a} + ${b*c*c} = ${v}.`}
+  else if(t===1){const a=ri(r,4,9),b=ri(r,1,a-1),c=ri(r,2,5);v=(a-b)**2*c;h=`(${a} − ${b})² · ${c}`;w=`Parentheses first: ${a} − ${b} = ${a-b}. Then the exponent: ${a-b}² = ${(a-b)**2}. Then multiply: ${(a-b)**2} · ${c} = ${v}.`}
+  else{const a=ri(r,2,4),b=ri(r,2,3),c=ri(r,1,20);v=a*b**3-c;h=`${a} · ${b}³ − ${c}`;w=`Exponent first: ${b}³ = ${b}·${b}·${b} = ${b**3}. Multiply: ${a} · ${b**3} = ${a*b**3}. Subtract: ${a*b**3} − ${c} = ${v}.`}
+  return N({html:`What is <span class="m">${h}</span>?`,ans:v,why:w})},
+ lesson:`<p>Work in this order:</p><ol><li><b>Parentheses</b></li><li><b>Exponents:</b> <span class="m">4² = 4 · 4 = 16</span> and <span class="m">2³ = 2 · 2 · 2 = 8</span></li><li><b>Multiply and divide</b>, left to right</li><li><b>Add and subtract</b>, left to right</li></ol><p><b>Example:</b> <span class="m">3 + 2 · 5²</span> → exponent: <span class="m">5² = 25</span> → multiply: <span class="m">2 · 25 = 50</span> → add: <span class="m">3 + 50 = 53</span>.</p><p class="tip">A common mistake is squaring after multiplying. In <span class="m">2 · 5²</span>, only the 5 is squared.</p>`},
+{id:'rnd',sec:'A',title:'Rounding',for:'Answers with π, like circle area and volume',
+ gen(r){const d=pick(r,[0,1,1,2]),v=ri(r,100,9999)/1000*pick(r,[1,10,10]),x=+v.toFixed(3),f=10**d,a=Math.round(x*f+1e-9)/f,nm=['the nearest whole number','the nearest tenth','the nearest hundredth'][d];
+  const dig=String(x.toFixed(3)).replace('.','');return N({html:`Round <span class="m">${x.toFixed(3)}</span> to ${nm}.`,ans:a,why:`Look at the digit just after the place you are rounding to. 5 or more rounds up; 4 or less stays. ${x.toFixed(3)} rounds to ${a.toFixed(d)}.`,exact:a.toFixed(d)})},
+ lesson:`<p>Find the place you're rounding to, then look at <b>the next digit to the right</b>:</p><ul><li><b>5 or more:</b> round up. <span class="m">12.47</span> to the nearest tenth → <span class="m">12.5</span></li><li><b>4 or less:</b> keep it. <span class="m">12.43</span> → <span class="m">12.4</span></li></ul><p>Places: in <span class="m">3.<u>1</u><u>4</u>6</span>, the 1 is the <b>tenths</b> place and the 4 is the <b>hundredths</b> place.</p><p class="tip">Round only at the end. Keep all the digits on the calculator until the final answer.</p>`},
+{id:'frac',sec:'A',title:'Fractions',for:'Scale factors, ½ in triangle area, ⅓ in cone volume',
+ gen(r){if(r()<.5){const q=pick(r,[2,3,4,5,6]),p=ri(r,1,q*2);if(gcd(p,q)!==1)return this.gen(r);const k=ri(r,2,5);return{kind:'frac',html:`Write <span class="m">${p*k}/${q*k}</span> in simplest form.`,ans:[p,q],why:`Divide the top and bottom by ${k}: ${p*k} ÷ ${k} = ${p} and ${q*k} ÷ ${k} = ${q}. So ${p*k}/${q*k} = ${q===1?p:p+'/'+q}.`,hint:'Type it like 3/4.'}}
+  const n=pick(r,[2,3,4]),m=n*ri(r,2,9);return N({html:`What is <span class="m">1/${n} · ${m}</span>?`,ans:m/n,why:`Multiplying by 1/${n} is the same as dividing by ${n}: ${m} ÷ ${n} = ${m/n}.`})},
+ lesson:`<p><b>Simplest form:</b> divide the top and bottom by the biggest number that goes into both. <span class="m">12/16</span>: both divide by 4, so <span class="m">12/16 = 3/4</span>.</p><p><b>Multiplying by a unit fraction</b> like 1/2 or 1/3 is the same as dividing: <span class="m">1/3 · 27 = 27 ÷ 3 = 9</span>.</p><p class="tip">The calculator's Fraction ↔ decimal button turns 0.75 into 3/4 for you.</p>`},
+{id:'sub',sec:'B',title:'Using a formula',for:'Area, volume, surface area and density',
+ gen(r){const t=ri(r,0,3);if(t===0){const b=ri(r,3,14),h=ri(r,2,12);return N({html:`The area of a triangle is <span class="m">A = 1/2 · b · h</span>. Find A when <span class="m">b = ${b}</span> and <span class="m">h = ${h}</span>.`,ans:b*h/2,why:`Replace each letter with its number: A = 1/2 · ${b} · ${h} = 1/2 · ${b*h} = ${nf(b*h/2)}.`})}
+  if(t===1){const l=ri(r,2,10),w=ri(r,2,8),h=ri(r,2,9);return N({html:`The volume of a box is <span class="m">V = l · w · h</span>. Find V when <span class="m">l = ${l}</span>, <span class="m">w = ${w}</span> and <span class="m">h = ${h}</span>.`,ans:l*w*h,why:`V = ${l} · ${w} · ${h} = ${l*w*h}.`})}
+  if(t===2){const l=ri(r,3,15),w=ri(r,2,10);return N({html:`The perimeter of a rectangle is <span class="m">P = 2l + 2w</span>. Find P when <span class="m">l = ${l}</span> and <span class="m">w = ${w}</span>.`,ans:2*l+2*w,why:`P = 2 · ${l} + 2 · ${w} = ${2*l} + ${2*w} = ${2*l+2*w}.`})}
+  const V=ri(r,2,10),d=ri(r,2,9);return N({html:`Density is <span class="m">d = m/V</span>. Find d when <span class="m">m = ${V*d}</span> grams and <span class="m">V = ${V}</span> cm³.`,ans:d,why:`d = ${V*d} ÷ ${V} = ${d} grams per cm³.`})},
+ lesson:`<p>A formula is a recipe. Each letter stands for a number.</p><ol><li><b>Write the formula.</b> <span class="m">A = 1/2 · b · h</span></li><li><b>Replace each letter</b> with its number, using parentheses if it helps: <span class="m">A = 1/2 · (10) · (6)</span></li><li><b>Work it out</b> with the order of operations: <span class="m">1/2 · 60 = 30</span></li></ol><p class="tip">Letters right next to each other multiply: <span class="m">lwh</span> means <span class="m">l · w · h</span>, and <span class="m">πr²</span> means <span class="m">π · r²</span>.</p>`},
+{id:'pi',sec:'B',title:'π and the calculator',for:'Circles, cylinders, cones and spheres',
+ gen(r){const t=r()<.5,x=ri(r,2,12);if(t){const a=Math.PI*x*x;return N({html:`Use <span class="m">A = πr²</span> to find the area of a circle with <span class="m">r = ${x}</span>. Round to the nearest tenth.`,ans:+a.toFixed(1),tol:.051,why:`Square the radius first: ${x}² = ${x*x}. Then multiply by π: π · ${x*x} ≈ ${a.toFixed(4)} ≈ ${a.toFixed(1)}. On the calculator: π × ${x}² =`})}
+  const c=2*Math.PI*x;return N({html:`Use <span class="m">C = 2πr</span> to find the distance around a circle with <span class="m">r = ${x}</span>. Round to the nearest tenth.`,ans:+c.toFixed(1),tol:.051,why:`C = 2 · π · ${x} ≈ ${c.toFixed(4)} ≈ ${c.toFixed(1)}. On the calculator: 2 × π × ${x} =`})},
+ lesson:`<p>π (pi) is about 3.14159. Use the <b>π key</b> on the calculator instead of typing 3.14, so your answer is more exact.</p><p><b>Example:</b> <span class="m">A = πr²</span> with <span class="m">r = 5</span>. Type <span class="m">π × 5²</span> and press =. You get 78.5398…, which rounds to <b>78.5</b>.</p><p class="tip">Open the calculator with the Calculator button in the corner. Your calculator work is saved for your teacher, which counts as showing your work.</p>`},
+{id:'eq',sec:'B',title:'Solving two-step equations',for:'Finding a missing length or a missing scale factor',
+ gen(r){const x=nz(r,-9,12),a=ri(r,2,9),b=nz(r,-15,15),c=a*x+b,bs=b<0?`− ${-b}`:`+ ${b}`;return N({html:`Solve for x: <span class="m">${a}x ${bs} = ${fm(c)}</span>`,ans:x,why:`Undo the ${b<0?'subtraction':'addition'} first: ${b<0?'add':'subtract'} ${Math.abs(b)} on both sides to get ${a}x = ${fm(a*x)}. Then divide both sides by ${a}: x = ${fm(x)}.`})},
+ lesson:`<p>To get x alone, undo what was done to it, in reverse order.</p><p><b>Example:</b> <span class="m">3x + 5 = 26</span></p><ol><li><b>Undo the + 5:</b> subtract 5 from both sides. <span class="m">3x = 21</span></li><li><b>Undo the times 3:</b> divide both sides by 3. <span class="m">x = 7</span></li><li><b>Check:</b> <span class="m">3 · 7 + 5 = 26</span> ✓</li></ol><p class="tip">Whatever you do to one side, do to the other side too.</p>`},
+{id:'plot',sec:'C',title:'Plotting points',for:'Every graph in Unit 2',
+ gen(r){const x=nz(r,-5,5),y=nz(r,-5,5);return{kind:'plot',html:`Plot the point <span class="m">${P(x,y)}</span>. Click the grid, or type the coordinates.`,ans:[x,y],why:`Start at the origin. Move ${Math.abs(x)} ${x>0?'right':'left'} (x first), then ${Math.abs(y)} ${y>0?'up':'down'}.`}},
+ fig:()=>grid({pts:[[3,-2,'(3, −2)']],arrow:[[0,0],[3,0]],label:'Point (3, −2): 3 right, 2 down from the origin'}),
+ lesson:`<p>A point is written <span class="m">(x, y)</span>.</p><ul><li><b>x comes first:</b> how far right (+) or left (−) from the origin.</li><li><b>y comes second:</b> how far up (+) or down (−).</li></ul><p><b>Example:</b> <span class="m">(3, −2)</span> is 3 right, then 2 down.</p><p class="tip">Remember "run before you jump": across first, then up or down.</p>`},
+{id:'line',sec:'C',title:'Vertical and horizontal lines',for:'Reflecting over lines like x = 3 or y = −1',
+ gen(r){const v=r()<.5,k=nz(r,-5,5),opts=[`x = ${fm(k)}`,`y = ${fm(k)}`,`x = ${fm(-k)}`,`y = ${fm(-k)}`],ans=v?0:1;return{kind:'mc',html:'What is the equation of the purple line?',opts,ans,fig:grid({lines:[{v,k}],label:`A ${v?'vertical':'horizontal'} line`}),why:v?`It is vertical, and every point on it has x = ${fm(k)}. So it is the line x = ${fm(k)}.`:`It is horizontal, and every point on it has y = ${fm(k)}. So it is the line y = ${fm(k)}.`}},
+ fig:()=>grid({lines:[{v:true,k:3},{v:false,k:-2}],label:'The vertical line x = 3 and the horizontal line y = −2'}),
+ lesson:`<ul><li><b>x = 3 is a vertical line</b> (up and down). Every point on it has an x-coordinate of 3, like (3, 0), (3, 5) and (3, −4).</li><li><b>y = −2 is a horizontal line</b> (side to side). Every point on it has a y-coordinate of −2.</li></ul><p class="tip">It feels backward at first: "x = " lines stand up, "y = " lines lie down. Check one point on the line to be sure.</p>`},
+{id:'rule',sec:'C',title:'Reading a rule',for:'Translation rules like (x, y) → (x + 3, y − 2)',
+ gen(r){const x=nz(r,-6,6),y=nz(r,-6,6),a=nz(r,-5,5),b=nz(r,-5,5),sa=a<0?`− ${-a}`:`+ ${a}`,sb=b<0?`− ${-b}`:`+ ${b}`;return{kind:'pt',html:`Use the rule <span class="m">(x, y) → (x ${sa}, y ${sb})</span> on the point <span class="m">${P(x,y)}</span>. Where does it go?`,ans:[x+a,y+b],why:`Put ${fm(x)} in for x and ${fm(y)} in for y: (${fm(x)} ${sa}, ${fm(y)} ${sb}) = ${P(x+a,y+b)}.`}},
+ lesson:`<p>A rule tells you what happens to x and to y.</p><p><b>Example:</b> <span class="m">(x, y) → (x + 3, y − 2)</span> on the point <span class="m">(1, 4)</span>:</p><ul><li>x: <span class="m">1 + 3 = 4</span></li><li>y: <span class="m">4 − 2 = 2</span></li></ul><p>So <span class="m">(1, 4) → (4, 2)</span>. On a grid that's 3 right and 2 down.</p><p class="tip">x + means right, x − means left, y + means up, y − means down.</p>`},
+{id:'area',sec:'D',title:'Area of rectangles and triangles',for:'Composite shapes and surface area',
+ gen(r){if(r()<.5){const a=ri(r,3,15),b=ri(r,2,12),u=pick(r,['cm','in','ft']);return N({html:`Find the area of the rectangle.`,fig:shapeFig({t:'rect',a:`${a} ${u}`,b:`${b} ${u}`,label:`Rectangle ${a} by ${b} ${u}`}),ans:a*b,unit:u+'²',why:`A = length · width = ${a} · ${b} = ${a*b} ${u}².`})}
+  const b=ri(r,4,16),h=ri(r,3,12),u=pick(r,['cm','in','m']);return N({html:`Find the area of the triangle. The dashed line is its height.`,fig:shapeFig({t:'tri',a:`${b} ${u}`,b:`${h} ${u}`,label:`Triangle with base ${b} and height ${h} ${u}`}),ans:b*h/2,unit:u+'²',why:`A = 1/2 · b · h = 1/2 · ${b} · ${h} = ${nf(b*h/2)} ${u}².`})},
+ fig:()=>shapeFig({t:'tri',a:'10 cm',b:'6 cm',label:'Triangle with base 10 cm and height 6 cm'}),
+ lesson:`<ul><li><b>Rectangle:</b> <span class="m">A = length · width</span></li><li><b>Triangle:</b> <span class="m">A = 1/2 · base · height</span>. A triangle is half of a rectangle with the same base and height.</li></ul><p><b>Example:</b> base 10 cm, height 6 cm: <span class="m">1/2 · 10 · 6 = 30</span> cm².</p><p class="tip">The height makes a right angle with the base. It is not the slanted side.</p>`},
+{id:'circ',sec:'D',title:'Radius and diameter',for:'Every circle, cylinder, cone and sphere problem',
+ gen(r){const rad=ri(r,2,15);if(r()<.5)return N({html:`A circle has a diameter of <span class="m">${rad*2}</span> inches. What is its radius?`,fig:shapeFig({d:`d = ${rad*2} in`,t:'circ',label:`Circle with diameter ${rad*2} inches`}),ans:rad,unit:'in',why:`The radius is half the diameter: ${rad*2} ÷ 2 = ${rad} inches.`});
+  const a=Math.PI*rad*rad;return N({html:`A circle has a diameter of <span class="m">${rad*2}</span> cm. Find its area using <span class="m">A = πr²</span>. Round to the nearest tenth.`,fig:shapeFig({d:`d = ${rad*2} cm`,t:'circ',label:`Circle with diameter ${rad*2} cm`}),ans:+a.toFixed(1),tol:.051,unit:'cm²',why:`First the radius: ${rad*2} ÷ 2 = ${rad}. Then A = π · ${rad}² = π · ${rad*rad} ≈ ${a.toFixed(1)} cm².`})},
+ fig:()=>shapeFig({t:'circ',d:'d = 10',label:'Circle with diameter 10'}),
+ lesson:`<ul><li><b>Diameter:</b> all the way across the circle, through the center.</li><li><b>Radius:</b> from the center to the edge. It's half the diameter: <span class="m">r = d/2</span>.</li></ul><p><b>Example:</b> diameter 10, so radius 5, and the area is <span class="m">π · 5² ≈ 78.5</span>.</p><p class="tip">Formulas use the radius. If a problem gives the diameter, cut it in half first.</p>`},
+{id:'units',sec:'D',title:'Square and cubic units',for:'Labeling area and volume answers',
+ gen(r){const t=pick(r,[['the area of a floor','ft²',['ft','ft²','ft³']],['the volume of a fish tank','in³',['in','in²','in³']],['the distance around a garden','m',['m','m²','m³']],['the amount of paint to cover a wall','m²',['m','m²','m³']],['how much water fills a pool','ft³',['ft','ft²','ft³']]]);return{kind:'mc',html:`Which unit fits <b>${t[0]}</b>?`,opts:t[2],ans:t[2].indexOf(t[1]),why:/²/.test(t[1])?'Covering a flat surface is area, measured in square units.':/³/.test(t[1])?'Filling up a space is volume, measured in cubic units.':'A distance or length uses plain units.'}},
+ lesson:`<ul><li><b>Length</b> (distance, perimeter): plain units like cm or ft.</li><li><b>Area</b> (covering a flat surface): square units like cm² or ft². You multiply two lengths.</li><li><b>Volume</b> (filling a space): cubic units like cm³ or ft³. You multiply three lengths.</li></ul><p class="tip">Ask yourself: am I measuring along it, covering it, or filling it?</p>`}
+];
+const SK=Object.fromEntries(SKILLS.map((s,i)=>[s.id,{...s,ix:i}]));
+
+/* ===== steps ===== */
+const STEPS=[{type:'welcome'},{type:'about'},{type:'expect'},{type:'quick'}];
+SECS.forEach(sec=>{STEPS.push({type:'intro',sec:sec.id});SKILLS.filter(k=>k.sec===sec.id).forEach(k=>{STEPS.push({type:'pre',sec:sec.id,sk:k.id,id:'pre-'+k.id},{type:'learn',sec:sec.id,sk:k.id,id:'learn-'+k.id},{type:'prac',sec:sec.id,sk:k.id,id:'prac-'+k.id})});STEPS.push({type:'done',sec:sec.id})});
+STEPS.push({type:'finish'});
+
+/* ===== state ===== */
+const SKEY='u0mod-v1'+(PREVIEW?'-preview':'');
+const fresh=()=>({name:'',email:'',seed:0,start:0,step:0,attempt:'',res:{},quick:{},sent:{},send:{},code:'',calc:{}});
+let S=fresh();try{const v=JSON.parse(localStorage.getItem(SKEY)||'null');if(v&&v.res)S=Object.assign(fresh(),v)}catch(e){}
+const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}};
+if(PREVIEW&&!S.seed){S.name='Teacher preview';S.email='preview@example.org';S.seed=crypto.getRandomValues(new Uint32Array(1))[0];S.start=Date.now();S.attempt='PREVIEW'}
+const cur=()=>STEPS[S.step];
+const R=id=>S.res[id]||(S.res[id]={pre:['',''],preOk:null,prac:[],right:0,n:0,shown:false});
+const item=(id,slot)=>{const k=SK[id];return k.gen(mul(S.seed+k.ix*7919+slot*104729))};
+const skipped=s=>(s.type==='learn'||s.type==='prac')&&S.res[s.sk]&&S.res[s.sk].preOk===true;
+
+/* ===== answer widgets ===== */
+function widget(it,key,val,dis){const d=dis?' disabled':'';
+ if(it.kind==='num')return`<div class="numin"><label class="sr" for="${key}">Your answer</label><input id="${key}" inputmode="decimal" autocomplete="off" value="${esc(val)}"${d}>${it.unit?`<span>${esc(it.unit)}</span>`:''}</div>`;
+ if(it.kind==='frac')return`<div class="numin"><label class="sr" for="${key}">Your answer as a fraction</label><input id="${key}" autocomplete="off" placeholder="like 3/4" value="${esc(val)}"${d}></div>`;
+ if(it.kind==='mc')return`<div class="opts" role="radiogroup" aria-label="Choices">${it.opts.map((o,i)=>`<label class="opt"><input type="radio" name="${key}" value="${i}"${String(val)===String(i)?' checked':''}${d}><span class="ol">${'ABCD'[i]}</span><span>${fx(esc(o))}</span></label>`).join('')}</div>`;
+ const v=val||{};return`<div class="coord"><span class="par">(</span><label class="sr" for="${key}x">x</label><input id="${key}x" inputmode="numeric" value="${esc(v.x??'')}"${d}><span>,</span><label class="sr" for="${key}y">y</label><input id="${key}y" inputmode="numeric" value="${esc(v.y??'')}"${d}><span class="par">)</span></div>`}
+function readW(it,key){if(it.kind==='mc'){const c=document.querySelector(`input[name="${key}"]:checked`);return c?c.value:''}if(it.kind==='pt'||it.kind==='plot')return{x:($('#'+key+'x')||{}).value||'',y:($('#'+key+'y')||{}).value||''};return($('#'+key)||{}).value||''}
+function answered(it,v){if(it.kind==='mc')return v!=='';if(it.kind==='pt'||it.kind==='plot')return String(v.x).trim()!==''&&String(v.y).trim()!=='';return String(v).trim()!==''}
+function grade(it,v){if(it.kind==='mc')return+v===it.ans;if(it.kind==='pt'||it.kind==='plot')return num(v.x)===it.ans[0]&&num(v.y)===it.ans[1];
+ if(it.kind==='frac'){const m=/^\s*(-?\d+)\s*(?:\/\s*(\d+))?\s*$/.exec(String(v).replace(/[−–]/g,'-'));if(!m)return false;const p=+m[1],q=m[2]?+m[2]:1;return p===it.ans[0]&&q===it.ans[1]}
+ const n=num(v);return Number.isFinite(n)&&Math.abs(n-it.ans)<=it.tol+1e-9}
+const ansText=it=>it.kind==='mc'?it.opts[it.ans]:it.kind==='frac'?(it.ans[1]===1?String(it.ans[0]):it.ans.join('/')):(it.kind==='pt'||it.kind==='plot')?P(it.ans[0],it.ans[1]):nf(it.ans)+(it.unit?' '+it.unit:'');
+const valText=(it,v)=>it.kind==='mc'?(v===''?'':it.opts[+v]):(it.kind==='pt'||it.kind==='plot')?`(${v.x}, ${v.y})`:String(v);
+function plotGrid(it,key,v,dis){const x=num(v&&v.x),y=num(v&&v.y),pts=Number.isFinite(x)&&Number.isFinite(y)?[[x,y,'',dis&&!grade(it,v)?'pw':'pm']]:[];if(dis&&!grade(it,v))pts.push([it.ans[0],it.ans[1],'','pk']);return`<div class="pg" data-plot="${key}">${grid({pts,label:'Coordinate grid. Click to place your point.'})}</div>`}
+
+/* ===== rendering ===== */
+const secT=id=>(SECS.find(s=>s.id===id)||{}).title||'';
+function header(){const s=cur(),vis=STEPS.filter(x=>!skipped(x)),i=vis.indexOf(s),pct=Math.round(Math.max(0,i)/(vis.length-1)*100);$('#pgb').style.width=pct+'%';
+ $('#secs').innerHTML=SECS.map(x=>`<span class="${s.sec===x.id?'on':''} ${S.sent[x.id]?'dn':''}">${x.title}</span>`).join('');
+ const done=SKILLS.filter(k=>{const r=S.res[k.id];return r&&(r.preOk===true||r.right>=2)}).length;$('#pgt').textContent=S.seed?`${done} of ${SKILLS.length} skills ready`:'';
+ $('#calcb').hidden=!S.seed||s.type==='welcome';if($('#calcb').hidden)$('#calc').hidden=true}
+function nav(nextOk,label){return`<div class="nav">${S.step>1?'<button class="btn2" data-act="back">Back</button>':''}<span class="sp"></span><button class="btn" id="nextb" data-act="next"${nextOk?'':' disabled'}>${label||'Next'}</button></div>`}
+function page(h){$('#page').innerHTML=h;header();focusH();window.scrollTo(0,0)}
+function render(){const s=cur();({welcome:rWelcome,about:rAbout,expect:rExpect,quick:rQuick,intro:rIntro,pre:rPre,learn:rLearn,prac:rPrac,done:rDone,finish:rFinish})[s.type](s)}
+function rWelcome(){page(`<h2 tabindex="-1">Start here</h2><p class="lead">Unit 0 gets you ready for the geometry proficiency modules. It explains how they work, then checks the math skills you'll need. Skip what you already know, and practice the rest.</p>
+ <ul class="plan"><li><b>About 10 min</b><span>How proficiency works and what your teacher expects</span></li><li><b>13 skills</b><span>Two quick questions each. Get both right and you skip that skill.</span></li><li><b>Not graded</b><span>Finishing Unit 0 unlocks the unit modules.</span></li></ul>
+ <form id="wf"><label for="wn">Your first and last name</label><input id="wn" autocomplete="name" value="${esc(S.name)}" required><label for="we">Your school email</label><input id="we" type="email" autocomplete="email" value="${esc(S.email)}" required><p class="note" id="wmsg"></p><div class="btns"><button class="btn" type="submit">${S.seed?'Continue':'Start'}</button></div></form>`);
+ $('#wf').addEventListener('submit',e=>{e.preventDefault();const n=$('#wn').value.trim(),em=$('#we').value.trim().toLowerCase();if(n.split(/\s+/).length<2){$('#wmsg').textContent='Please type your first and last name.';return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$('#wmsg').textContent='Please type your full school email.';return}
+  if(!S.seed||S.email!==em){const seed=crypto.getRandomValues(new Uint32Array(1))[0];S=fresh();Object.assign(S,{name:n,email:em,seed,start:Date.now(),attempt:'U0-'+seed.toString(36).toUpperCase().padStart(7,'0')})}else S.name=n;save();go(S.step>0?S.step:1)})}
+function rAbout(){page(`<h2 tabindex="-1">How proficiency modules work</h2>
+ <p class="lead">Each unit of geometry has a proficiency module. It's another way to show you've learned the unit, at your own pace.</p>
+ <ul class="facts"><li><b>Passing a unit module earns 60% for that unit.</b> It replaces all of that unit's assignments, quizzes and DBAs.</li><li><b>You choose the units.</b> Do just one, or all four.</li><li><b>60% is the most this path can earn.</b> It's a passing grade, but it can lower your GPA and may matter for college admissions. If you're aiming higher, talk with your teacher.</li><li><b>No grade is final until your teacher reviews your work.</b> Your teacher may ask for a quick meeting to talk through one of your answers.</li><li><b>Deadline:</b> you can finish modules up until the end of the semester.</li><li><b>Unit 0 comes first.</b> Finishing it unlocks the unit modules.</li></ul>`+nav(true))}
+function rExpect(){page(`<h2 tabindex="-1">What your teacher looks for</h2>
+ <div class="two"><div><h3>Explanations</h3><p>Each section ends with a question about your thinking. Answer by voice or by typing, in English or your own language.</p><ul><li>Say what you did.</li><li>Use the numbers from your own problem.</li><li>Say why it works.</li></ul></div>
+ <div><h3>Show your work</h3><p>Problems marked <b>Show your work</b> need the on-screen calculator or your typed setup, like <span class="m">${fx('π × 3² × 10')}</span>. A correct answer with no work earns ½ point.</p></div></div>
+ <div class="callout"><b>Your own work always scores higher.</b> Answers copied from AI or a friend don't use your numbers or your thinking, and they're easy to spot. Your teacher would rather read a short answer in your own words than a perfect one that isn't yours.</div>`+nav(true))}
+const QK=[{q:'What do you earn for passing one unit\'s proficiency module?',o:['100% for the whole class','60% for that unit','Nothing until all four are done'],a:1,w:'Passing a unit module earns 60% for that unit, replacing its assignments, quizzes and DBAs.'},
+ {q:'When is your grade on a module final?',o:['As soon as you finish','After your teacher reviews your work','When the semester starts'],a:1,w:'Your teacher reviews every module before the grade is final, and may ask to meet about an answer.'},
+ {q:'On a "Show your work" problem, what earns full credit?',o:['A correct answer, plus calculator work or a typed setup','Any correct answer','A long explanation'],a:0,w:'Use the calculator or type your setup. A correct answer with no work earns ½ point.'}];
+function rQuick(){const done=QK.every((q,i)=>S.quick[i]===q.a);page(`<h2 tabindex="-1">Quick check</h2><p class="lead">Three questions to make sure the important parts are clear. Get all three to continue.</p>`+QK.map((q,i)=>`<fieldset class="qk"><legend>${i+1}. ${esc(q.q)}</legend><div class="opts">${q.o.map((o,j)=>`<label class="opt${S.quick[i]===q.a&&j===q.a?' right':''}"><input type="radio" name="qk${i}" value="${j}"${S.quick[i]===j?' checked':''}><span class="ol">${'ABC'[j]}</span><span>${esc(o)}</span></label>`).join('')}</div><p class="note" id="qf${i}">${S.quick[i]===q.a?'✓ '+esc(q.w):S.quick[i]!=null?'Not quite. Try another answer.':''}</p></fieldset>`).join('')+nav(done));
+ QK.forEach((q,i)=>document.querySelectorAll(`input[name="qk${i}"]`).forEach(r=>r.addEventListener('change',()=>{S.quick[i]=+r.value;save();const ok=+r.value===q.a;$('#qf'+i).textContent=ok?'✓ '+q.w:'Not quite. Try another answer.';say(ok?'Correct. '+q.w:'Not quite. Try another answer.');$('#nextb').disabled=!QK.every((q,k)=>S.quick[k]===q.a)})))}
+function rIntro(s){const ks=SKILLS.filter(k=>k.sec===s.sec),ix=SECS.findIndex(x=>x.id===s.sec);page(`<p class="meta">Part ${ix+1} of ${SECS.length}</p><h2 tabindex="-1">${secT(s.sec)}</h2><p class="lead">For each skill you'll get two quick questions. Get both right and you skip ahead. If not, you'll see a short lesson and practice until you get two right.</p><ul class="plan">${ks.map(k=>`<li><b>${esc(k.title)}</b><span>Used for: ${fx(esc(k.for))}</span></li>`).join('')}</ul>`+nav(true))}
+function figOf(it){return it.fig?`<div class="fig0">${it.fig}</div>`:''}
+function rPre(s){const k=SK[s.sk],r=R(s.sk),its=[item(s.sk,0),item(s.sk,1)],chk=r.preOk!==null;
+ page(`<p class="meta"><span class="tag sec">${secT(s.sec)}</span> Skill ${k.ix+1} of ${SKILLS.length}</p><h2 tabindex="-1">${esc(k.title)}</h2><p class="lead">Two quick questions. Both right and you can skip this skill.</p>`+
+ its.map((it,i)=>{const key=`p${i}`,v=r.pre[i],ok=chk&&grade(it,v);return`<div class="qcard${chk?(ok?' good':' miss'):''}"><p class="prompt"><b>${i+1}.</b> ${fx(it.html)}</p>${figOf(it)}${it.kind==='plot'?plotGrid(it,key,v,chk):''}${widget(it,key,v,chk)}${chk?`<p class="fbl">${ok?'✓ Correct':'✗ Answer: '+fx(esc(ansText(it)))}</p>${ok?'':`<p class="why">${fx(it.why)}</p>`}`:''}</div>`}).join('')+
+ (chk?`<div class="fb ${r.preOk?'ok':'try'}"><b>${r.preOk?'You already know this one. Skipping ahead.':'Let\'s review this skill, then practice.'}</b></div>`:`<div class="btns"><button class="btn" id="chk" data-act="pcheck">Check my answers</button></div><p class="need" id="need"></p>`)+nav(chk));
+ bindPlots(its)}
+function bindPlots(its){document.querySelectorAll('[data-plot]').forEach(d=>{const key=d.dataset.plot,ix=+key.slice(1)||0;const svg=d.querySelector('svg');if($('#'+key+'x')&&$('#'+key+'x').disabled)return;svg.addEventListener('click',e=>{const b=svg.getBoundingClientRect(),[x,y]=gridPx(6,(e.clientX-b.left)*300/b.width,(e.clientY-b.top)*300/b.height,{width:300});if(Math.abs(x)>6||Math.abs(y)>6)return;$('#'+key+'x').value=x;$('#'+key+'y').value=y;redrawPlot(d,x,y);say(`Point placed at ${P(x,y)}`)});
+ [key+'x',key+'y'].forEach(id=>$('#'+id).addEventListener('input',()=>{const x=num($('#'+key+'x').value),y=num($('#'+key+'y').value);if(Number.isFinite(x)&&Number.isFinite(y))redrawPlot(d,x,y)}))})}
+function redrawPlot(d,x,y){d.innerHTML=grid({pts:[[x,y,'','pm']],label:`Your point is at ${P(x,y)}`});bindAgain(d)}
+function bindAgain(d){const key=d.dataset.plot,svg=d.querySelector('svg');svg.addEventListener('click',e=>{const b=svg.getBoundingClientRect(),[x,y]=gridPx(6,(e.clientX-b.left)*300/b.width,(e.clientY-b.top)*300/b.height,{width:300});if(Math.abs(x)>6||Math.abs(y)>6)return;$('#'+key+'x').value=x;$('#'+key+'y').value=y;redrawPlot(d,x,y);say(`Point placed at ${P(x,y)}`)})}
+function preCheck(){const s=cur(),r=R(s.sk),its=[item(s.sk,0),item(s.sk,1)],vals=its.map((it,i)=>readW(it,'p'+i));if(!its.every((it,i)=>answered(it,vals[i]))){$('#need').textContent='Answer both questions first.';say('Answer both questions first.');return}
+ r.pre=vals;const oks=its.map((it,i)=>grade(it,vals[i]));r.preOk=oks.every(Boolean);r.preRes=oks;r.preT=Date.now();save();render();say(r.preOk?'Both correct. You already know this one.':`${oks.filter(Boolean).length} of 2 correct. Next you'll see a short lesson.`)}
+function rLearn(s){const k=SK[s.sk];page(`<p class="meta"><span class="tag sec">${secT(s.sec)}</span> Lesson</p><h2 tabindex="-1">${esc(k.title)}</h2><div class="lesson">${k.fig?`<div class="fig0 side">${k.fig()}</div>`:''}<div>${fx(k.lesson)}</div></div>`+nav(true,'Practice'))}
+function rPrac(s){const k=SK[s.sk],r=R(s.sk),it=item(s.sk,10+r.n),key='q',last=r.prac[r.prac.length-1],shown=r.shown,v=shown&&last?last.v:'';
+ page(`<p class="meta"><span class="tag sec">${secT(s.sec)}</span> Practice</p><h2 tabindex="-1">${esc(k.title)}</h2><p class="lead"><b>${r.right} of 2</b> right so far. Get two right to finish this skill.</p><div class="qcard${shown?(last.ok?' good':' miss'):''}"><p class="prompt">${fx(it.html)}</p>${figOf(it)}${it.kind==='plot'?plotGrid(it,key,v,shown):''}${widget(it,key,v,shown)}
+ ${shown?`<p class="fbl">${last.ok?'✓ Correct':'✗ Not this time. Answer: '+fx(esc(ansText(it)))}</p><p class="why">${fx(it.why)}</p>`:''}</div>
+ ${r.right>=2?`<div class="fb ok"><b>Skill ready.</b> Nice work.</div>`:shown?`<div class="btns"><button class="btn" data-act="pnew">Try another one</button> <button class="btn2" data-act="relearn">Review the lesson</button></div>`:`<div class="btns"><button class="btn" data-act="qcheck">Check</button> <button class="btn2" data-act="relearn">Review the lesson</button></div><p class="need" id="need"></p>`}`+nav(r.right>=2));
+ bindPlots([it])}
+function pracCheck(){const s=cur(),r=R(s.sk),it=item(s.sk,10+r.n),v=readW(it,'q');if(!answered(it,v)){$('#need').textContent='Answer first.';return}const ok=grade(it,v);r.prac.push({v,ok,n:r.n,t:Date.now()});if(ok)r.right++;r.shown=true;save();render();say(ok?`Correct. ${r.right} of 2.`:'Not this time. '+plain(it.why))}
+function pracNew(){const r=R(cur().sk);r.n++;r.shown=false;save();render()}
+function rDone(s){const ks=SKILLS.filter(k=>k.sec===s.sec),out=ks.filter(k=>S.res[k.id]&&S.res[k.id].preOk).length;
+ page(`<h2 tabindex="-1">${secT(s.sec)}: done!</h2><p class="lead">${out===ks.length?'You tested out of every skill in this part.':`You tested out of ${out} of ${ks.length} skills and practiced the rest.`}</p><p class="status" id="sst"></p>`+nav(true,SECS[SECS.findIndex(x=>x.id===s.sec)+1]?'Next part':'Finish'));sendSec(s.sec)}
+function sendStatus(sec){const e=$('#sst');if(!e)return;const st=S.send[sec];e.className='status '+(st==='ok'||st==='demo'?'ok':st==='fail'?'bad':'wait');e.innerHTML=st==='ok'?'✓ Sent to your teacher.':st==='demo'?'✓ Saved (preview mode, not sent).':st==='fail'?'Not sent yet. Check your internet, then <button class="link" data-act="resend" data-sec="'+sec+'">try again</button>.':'Sending to your teacher…'}
+function rFinish(){const code=S.code,last=SECS[SECS.length-1].id;const allSent=SECS.every(x=>S.sent[x.id]);
+ page(`<h2 tabindex="-1">You finished Unit 0!</h2><p class="lead">You're ready for the unit modules.</p>${code?`<div class="codebox"><p>Your unlock code</p><p class="code">${esc(code)}</p><p class="note">Save this. ${CONFIG.endpoint?'It was also emailed to '+esc(S.email)+'. ':''}On another computer, enter your email and this code on the modules page to unlock the units.</p></div><div class="btns"><a class="btn as" href="./">Go to the modules page</a></div>`:`<p class="status ${allSent?'wait':'bad'}" id="fst">${allSent?'Getting your unlock code…':'Some of your work hasn\'t reached your teacher yet. <button class="link" data-act="resendall">Try again</button>.'}</p>`}
+ <details><summary>Your skills</summary><ul>${SKILLS.map(k=>{const r=S.res[k.id]||{};return`<li>${esc(k.title)}: ${r.preOk?'tested out':r.right>=2?'practiced':'not finished'}</li>`}).join('')}</ul></details>`+`<div class="nav"><button class="btn2" data-act="back">Back</button></div>`);
+ if(!code&&allSent)sendSec(last,true)}
+
+/* ===== sending ===== */
+function itemsFor(sec){const out=[];let n=0;SKILLS.filter(k=>k.sec===sec).forEach(k=>{const r=S.res[k.id];if(!r)return;
+ [0,1].forEach(i=>{const it=item(k.id,i);n++;out.push({std:k.title,n,prompt:'Pretest: '+plain(it.html),figure:'',correct:ansText(it),attempt1:valText(it,r.pre[i]),attempt2:'',points:r.preRes&&r.preRes[i]?1:0,seconds:'',reviews:0,calc:(S.calc['pre-'+k.id]||[]).join(' | '),work:'',workCheck:'not required'})});
+ r.prac.forEach(p=>{const it=item(k.id,10+p.n);n++;out.push({std:k.title,n,prompt:'Practice: '+plain(it.html),figure:'',correct:ansText(it),attempt1:valText(it,p.v),attempt2:'',points:p.ok?1:0,seconds:'',reviews:0,calc:'',work:'',workCheck:'not required'})})});return out}
+function summary(){const out=SKILLS.filter(k=>S.res[k.id]&&S.res[k.id].preOk).length,pr=SKILLS.filter(k=>S.res[k.id]&&!S.res[k.id].preOk&&S.res[k.id].right>=2).map(k=>k.title);return`Tested out of ${out} of ${SKILLS.length} skills`+(pr.length?`; practiced: ${pr.join(', ')}`:'')}
+async function sendSec(sec,final){final=final||sec===SECS[SECS.length-1].id;if(S.sent[sec]&&!final){sendStatus(sec);return}if(S.send[sec]==='sending')return;
+ const p={key:CONFIG.key,unit:CONFIG.unit,name:S.name,email:S.email,attempt:S.attempt,section:sec,startedAt:S.start,minutes:Math.round((Date.now()-S.start)/60000),outOf:0,items:S.sent[sec]?[]:itemsFor(sec),final:!!final,summary:summary()};
+ S.send[sec]='sending';sendStatus(sec);
+ if(!CONFIG.endpoint){S.send[sec]='demo';S.sent[sec]=true;if(final)S.code='PREVIEW-CODE';save();sendStatus(sec);header();if(final&&cur().type==='finish')render();return}
+ for(let i=0;i<3;i++){try{const r=await fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)});const j=await r.json();if(j.ok!==false){S.send[sec]='ok';S.sent[sec]=true;if(j.code){S.code=j.code;try{localStorage.setItem('geo-unlock',JSON.stringify({email:S.email,code:j.code}))}catch(e){}}save();sendStatus(sec);header();if(cur().type==='finish')render();return}}catch(e){}await new Promise(r=>setTimeout(r,1500))}
+ S.send[sec]='fail';save();sendStatus(sec);if(cur().type==='finish'){const f=$('#fst');if(f){f.className='status bad';f.innerHTML='Your work hasn\'t reached your teacher yet. Check your internet, then <button class="link" data-act="resendall">try again</button>.'}}}
+
+/* ===== navigation ===== */
+function go(i){i=Math.max(0,Math.min(STEPS.length-1,i));S.step=i;save();render()}
+function step(d){let i=S.step+d;while(STEPS[i]&&skipped(STEPS[i]))i+=d;go(i)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(a==='next')step(1);else if(a==='back')step(-1);else if(a==='pcheck')preCheck();else if(a==='qcheck')pracCheck();else if(a==='pnew')pracNew();
+ else if(a==='relearn'){go(S.step-1)}else if(a==='resend'){S.send[b.dataset.sec]='';sendSec(b.dataset.sec)}else if(a==='resendall'){SECS.forEach(x=>{if(!S.sent[x.id]){S.send[x.id]='';sendSec(x.id)}});const l=SECS[SECS.length-1].id;if(S.sent[l]&&!S.code){S.send[l]='';sendSec(l,true)}}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('#page input:not([type=radio]):not(#wn):not(#we)')){e.preventDefault();const b=$('#chk')||document.querySelector('[data-act=qcheck]');if(b)b.click()}});
+if(PREVIEW)$('#sub').textContent='Start here · Teacher preview';
+
+/* ===== teacher preview: jump to any page ===== */
+if(PREVIEW){const lab=s=>({welcome:'Welcome',about:'How proficiency modules work',expect:'What your teacher looks for',quick:'Quick check',intro:'Part intro',done:'Part done',finish:'Finish'})[s.type]||((s.type==='pre'?'Pretest: ':s.type==='learn'?'Lesson: ':'Practice: ')+SK[s.sk].title);
+ const bar=document.createElement('div');bar.className='pvbar';bar.innerHTML=`<label for="pvsel"><b>Teacher preview</b> · Jump to any page. Nothing here is sent.</label><select id="pvsel">${STEPS.map((s,i)=>`<option value="${i}">${i+1}. ${esc((s.sec?secT(s.sec)+' · ':'')+lab(s))}</option>`).join('')}</select>`;
+ document.querySelector('main .wrap').prepend(bar);bar.querySelector('select').addEventListener('change',e=>go(+e.target.value));
+ const r0=render;render=function(){r0();$('#pvsel').value=String(S.step)}}
+if(location.hash==='#qa-test')window.__u0={get S(){return S},item,SK,cur,STEPS,ansText};
+
+/* ===== calculator ===== */
+let calcAns=0,calcLast=null,calcFr=false;
+const CK=[['C','clear','Clear','fn'],['⌫','back','Backspace','fn'],['(','(','Open parenthesis','op'],[')',')','Close parenthesis','op'],['÷','÷','Divide','op'],['7','7'],['8','8'],['9','9'],['π','π','pi','op pi'],['×','×','Times','op'],['4','4'],['5','5'],['6','6'],['x²','²','Squared','op'],['−','−','Minus','op'],['1','1'],['2','2'],['3','3'],['√','√(','Square root','op'],['+','+','Plus','op'],['0','0'],['.','.','Point'],['^','^','Power','op'],['Ans','Ans','Previous answer','op'],['=','eq','Equals','eq']];
+$('#ckeys').innerHTML=CK.map(k=>`<button type="button" data-ck="${k[1]}" class="${k[3]||''}"${k[2]?` aria-label="${k[2]}"`:''}>${k[0]}</button>`).join('');
+function calcEval(src,ans){const s=src.replace(/\s+/g,'').replace(/\*/g,'×').replace(/\//g,'÷').replace(/-/g,'−').replace(/pi/gi,'π').replace(/sqrt/gi,'√');let i=0;const PI=Math.PI;
+ const rest=()=>s.slice(i),starts=()=>/^([\d.π(√]|Ans)/.test(rest());
+ function primary(){const c=s[i];if(c==='('){i++;const v=expr();if(s[i]===')')i++;return v}if(c==='π'){i++;return PI}if(rest().startsWith('Ans')){i+=3;return ans}if(c==='√'){i++;return Math.sqrt(unary())}const m=/^(\d+\.?\d*|\.\d+)/.exec(rest());if(!m)throw 0;i+=m[0].length;return+m[0]}
+ function post(){let v=primary();while(s[i]==='²'){i++;v=v*v}return v}
+ function power(){const b=post();if(s[i]==='^'){i++;return b**unary()}return b}
+ function unary(){if(s[i]==='−'){i++;return-unary()}if(s[i]==='+'){i++;return unary()}return power()}
+ function term(){let v=unary();for(;;){const c=s[i];if(c==='×'){i++;v*=unary()}else if(c==='÷'){i++;v/=unary()}else if(i<s.length&&starts())v*=unary();else return v}}
+ function expr(){let v=term();for(;;){const c=s[i];if(c==='+'){i++;v+=term()}else if(c==='−'){i++;v-=term()}else return v}}
+ const v=expr();if(i<s.length||!Number.isFinite(v))throw 0;return v}
+const fmtC=v=>Math.abs(v)>=1e10||(Math.abs(v)<1e-6&&v!==0)?v.toExponential(6):String(+v.toPrecision(10));
+function toFrac(v){const sg=v<0?'−':'';v=Math.abs(v);if(Math.abs(v-Math.round(v))<1e-9)return null;let h1=1,h0=0,k1=0,k0=1,b=v;for(let n=0;n<25;n++){const a=Math.floor(b);[h1,h0]=[a*h1+h0,h1];[k1,k0]=[a*k1+k0,k1];if(k1>10000)return null;if(Math.abs(v-h1/k1)<1e-9*Math.max(1,v))return sg+h1+'/'+k1;if(b-a<1e-12)break;b=1/(b-a)}return null}
+function calcShow(){const o=$('#cout');if(calcLast==null){o.textContent='';return}if(calcFr){const f=toFrac(calcLast);o.textContent=f?'= '+f:Number.isInteger(calcLast)?'= '+fmtC(calcLast):'= '+fmtC(calcLast)+' (not a simple fraction)'}else o.textContent='= '+fmtC(calcLast)}
+function calcRun(){const inp=$('#cin');if(!inp.value.trim()){calcLast=null;calcShow();return}try{const v=calcEval(inp.value,calcAns);calcAns=v;calcLast=v;calcFr=false;calcShow();const cs=cur(),k=cs&&(cs.id||cs.type+(cs.key||'')+(cs.i??''));if(k){S.calc=S.calc||{};(S.calc[k]=S.calc[k]||[]).push(inp.value.trim()+' = '+fmtC(v));if(S.calc[k].length>30)S.calc[k].shift();save();const ws=$('#wkst');if(ws)ws.textContent=wkStatus(k)}}catch(e){calcLast=null;$('#cout').textContent='Check the entry'}}
+function calcKey(k){const inp=$('#cin');if(k==='clear'){inp.value='';calcLast=null;calcShow();return}if(k==='eq'){calcRun();return}
+ const a=inp.selectionStart??inp.value.length,b=inp.selectionEnd??inp.value.length;if(k==='back'){const p=a===b?Math.max(0,a-1):a;inp.value=inp.value.slice(0,p)+inp.value.slice(b);inp.setSelectionRange(p,p);return}
+ inp.value=inp.value.slice(0,a)+k+inp.value.slice(b);const p=a+k.length;inp.setSelectionRange(p,p)}
+$('#ckeys').addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(b)calcKey(b.dataset.ck)});
+$('#cfr').addEventListener('click',()=>{if(calcLast==null){$('#cout').textContent='Press = first';return}calcFr=!calcFr;calcShow()});
+function calcOpen(on){$('#calc').hidden=!on;$('#calcb').setAttribute('aria-expanded',String(on));if(on){if(!$('#fm').hidden){$('#fm').hidden=true;$('#fmb').setAttribute('aria-expanded','false')}$('#cin').focus()}else if(document.activeElement&&$('#calc').contains(document.activeElement))$('#calcb').focus()}
+$('#calcb').addEventListener('click',()=>calcOpen($('#calc').hidden));
+$('#calcx').addEventListener('click',()=>calcOpen(false));
+$('#calc').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();calcOpen(false)}else if(e.key==='Enter'&&e.target.id==='cin'){e.preventDefault();calcRun()}});
+/* ===== movable panels ===== */
+function placeP(el,x,y){const r=el.getBoundingClientRect();x=Math.max(4,Math.min(innerWidth-r.width-4,x));y=Math.max(4,Math.min(innerHeight-r.height-4,y));el.style.left=x+'px';el.style.top=y+'px';el.style.right='auto';el.style.bottom='auto';el.dataset.moved='1'}
+function makeDrag(el){const h=el.querySelector('.chd');let sx=0,sy=0,ox=0,oy=0,on=false;
+ h.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;on=true;const r=el.getBoundingClientRect();ox=r.left;oy=r.top;sx=e.clientX;sy=e.clientY;h.setPointerCapture(e.pointerId);el.classList.add('dragging');e.preventDefault()});
+ h.addEventListener('pointermove',e=>{if(on)placeP(el,ox+e.clientX-sx,oy+e.clientY-sy)});
+ const end=()=>{on=false;el.classList.remove('dragging')};h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);
+ let corner=0;el.querySelector('.cmv').addEventListener('click',()=>{corner=(corner+1)%4;const r=el.getBoundingClientRect(),m=16,x=corner===1||corner===2?m:innerWidth-r.width-m,y=corner>=2?m:innerHeight-r.height-80;placeP(el,x,y);say(['Moved to bottom right','Moved to bottom left','Moved to top left','Moved to top right'][corner]+'.')})}
+makeDrag($('#calc'));makeDrag($('#fm'));
+addEventListener('resize',()=>['#calc','#fm'].forEach(q=>{const el=$(q);if(el.dataset.moved&&!el.hidden){const r=el.getBoundingClientRect();placeP(el,r.left,r.top)}}));
+
+render();
+}
+</script>

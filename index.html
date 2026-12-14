@@ -7,8 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#15181d,#e8ecf1);--muted:light-dark(#566070,#9aa5b2);--brand:light-dark(#1e40d8,#18298a);--pre:light-dark(#2049e0,#86a2ff);--panel:light-dark(#f4f6f9,#161c24);--edge:light-dark(#d3d9e1,#2b3440);--sA:light-dark(#0f766e,#2dd4bf);--sB:light-dark(#6d28d9,#b69cff);--sC:light-dark(#a14f00,#f5b544);--sD:light-dark(#0369a1,#5cc8ff)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#15181d,#e8ecf1);--muted:light-dark(#566070,#9aa5b2);--brand:light-dark(#1e40d8,#18298a);--pre:light-dark(#2049e0,#86a2ff);--panel:light-dark(#f4f6f9,#161c24);--edge:light-dark(#d3d9e1,#2b3440);--ok:light-dark(#087a40,#43d58d);--bad:light-dark(#c4223b,#ff7083);--s0:light-dark(#3d434c,#c3ccd6);--sA:light-dark(#0f766e,#2dd4bf);--sB:light-dark(#6d28d9,#b69cff);--sC:light-dark(#a14f00,#f5b544);--sD:light-dark(#0369a1,#5cc8ff)}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Atkinson Hyperlegible Next',Verdana,sans-serif}
 .band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:900px;margin:0 auto}
@@ -20,28 +21,68 @@ main{padding-block:32px 48px}
 .list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .card{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px 20px 18px 0;border:1.5px solid var(--edge);border-radius:14px;overflow:hidden}
 .card::before{content:'';align-self:stretch;background:var(--c)}
+.card.first{border-width:2.5px;border-color:var(--ink)}
 .card h2{font-size:22px}
 .card p{margin:4px 0 0;color:var(--muted);font-size:16px}
 .go{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;background:var(--pre);color:light-dark(#fff,#0e1116);font-weight:700;text-decoration:none;white-space:nowrap}
-.go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.soon{font-weight:700;color:var(--muted);white-space:nowrap}
+.go:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.soon,.lock{font-weight:700;color:var(--muted);white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.lock svg{width:18px;height:18px}
+.unlock{margin:0 0 22px;padding:16px 18px;border-radius:14px;background:var(--panel)}
+.unlock h2{font-size:20px}
+.unlock p{margin:6px 0 0;font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:12px}
+.row label{display:grid;gap:4px;font-weight:700;font-size:15px;flex:1 1 220px}
+.row input{font:inherit;font-size:17px;min-height:46px;padding:0 12px;border:1.5px solid light-dark(#767f8c,#8a94a3);border-radius:9px;background:var(--bg);color:var(--ink)}
+.row button,.link{font:inherit;font-weight:700}
+.row button{min-height:46px;padding:0 20px;border-radius:10px;border:0;background:var(--pre);color:light-dark(#fff,#0e1116);cursor:pointer}
+.link{background:none;border:0;color:var(--pre);text-decoration:underline;cursor:pointer;padding:0}
+.msg{font-weight:700;margin-top:8px}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
 .note{margin-top:28px;padding:14px 18px;background:var(--panel);border-radius:12px;font-size:16px}
-@media(max-width:560px){.card{grid-template-columns:8px minmax(0,1fr);padding-right:16px}.card .go,.card .soon{grid-column:2}}
+@media(max-width:560px){.card{grid-template-columns:8px minmax(0,1fr);padding-right:16px}.card .go,.card .soon,.card .lock{grid-column:2}}
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap">
 <h1>Geometry proficiency modules</h1>
-<p>Work through a unit at your own pace: watch short lessons, try problems, and explain your thinking. Your teacher reviews your work before your grade is final.</p>
+<p>Work through a unit at your own pace: watch short lessons, try problems, and explain your thinking. Start with Unit 0. Your teacher reviews your work before your grade is final.</p>
 </div></header>
 <main class="band"><div class="wrap">
-<ul class="list">
-<li class="card" style="--c:var(--sA)"><div><h2>Unit 1: Dimensional Geometry</h2><p>Area, volume, surface area and density</p></div><span class="soon">Coming soon</span></li>
-<li class="card" style="--c:var(--sB)"><div><h2>Unit 2: Transformations</h2><p>Translations, reflections, rotations, dilations and sequences</p></div><a class="go" href="unit2-module.html">Start Unit 2</a></li>
-<li class="card" style="--c:var(--sC)"><div><h2>Unit 3</h2><p>Details to come</p></div><span class="soon">Coming soon</span></li>
-<li class="card" style="--c:var(--sD)"><div><h2>Unit 4</h2><p>Details to come</p></div><span class="soon">Coming soon</span></li>
-</ul>
-<p class="note">Use the link your teacher gave you in Canvas. Your progress saves in this browser, so finish on the same device if you can.</p>
+<section class="unlock" id="unlock" aria-labelledby="ulh">
+ <div id="locked">
+  <h2 id="ulh">Unlock the unit modules</h2>
+  <p>Finish Unit 0 to get your unlock code. Already have one? Enter it here, on any device.</p>
+  <form class="row" id="uf"><label>School email<input id="ue" type="email" autocomplete="email" required></label><label>Unlock code<input id="uc" autocomplete="off" placeholder="ABC-123" required></label><button type="submit">Unlock</button></form>
+  <p class="msg" id="um" role="status"></p>
+ </div>
+ <div id="open" hidden><h2>Unit modules unlocked</h2><p id="uwho"></p><p><button class="link" id="relock">Not you? Lock this device</button></p></div>
+</section>
+<ul class="list" id="list"></ul>
+<p class="note">Use the link your teacher gave you in Canvas. Your progress in each module saves in this browser, so finish a module on the same device if you can.</p>
 </div></main>
+<script>
+{
+const ENDPOINT='https://script.google.com/macros/s/AKfycbyZ6epRlr-F3AzU7qvg8S4hs7hnb2yA2wvHlF6VpmZ3bed31VKrL5C-b4ghBvQlwilXCA/exec';
+const UNITS=[
+ {n:'Unit 0: Getting ready',d:'How the modules work, plus a skills check. Required first.',href:'unit0-module.html',c:'--s0',first:true},
+ {n:'Unit 1: Dimensional Geometry',d:'Area, volume, surface area and density',c:'--sA'},
+ {n:'Unit 2: Transformations',d:'Translations, reflections, rotations, dilations and sequences',href:'unit2-module.html',c:'--sB'},
+ {n:'Unit 3',d:'Details to come',c:'--sC'},
+ {n:'Unit 4',d:'Details to come',c:'--sD'}];
+const $=s=>document.querySelector(s);
+const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+let U=null;try{U=JSON.parse(localStorage.getItem('geo-unlock')||'null')}catch(e){}
+function draw(){const on=!!(U&&U.code);$('#locked').hidden=on;$('#open').hidden=!on;if(on)$('#uwho').textContent='Signed in as '+U.email+'.';
+ $('#list').innerHTML=UNITS.map(u=>{const right=u.first?`<a class="go" href="${u.href}">Start Unit 0</a>`:!u.href?'<span class="soon">Coming soon</span>':on?`<a class="go" href="${u.href}">Start ${u.n.split(':')[0]}</a>`:`<span class="lock">${LOCK}Finish Unit 0</span>`;
+  return`<li class="card${u.first?' first':''}" style="--c:var(${u.c})"><div><h2>${u.n}</h2><p>${u.d}</p></div>${right}</li>`}).join('')}
+$('#uf').addEventListener('submit',async e=>{e.preventDefault();const email=$('#ue').value.trim().toLowerCase(),code=$('#uc').value.trim().toUpperCase(),m=$('#um');m.className='msg';m.textContent='Checking…';
+ try{const r=await fetch(ENDPOINT+'?action=verify&email='+encodeURIComponent(email)+'&code='+encodeURIComponent(code));const j=await r.json();
+  if(j.ok){U={email,code};try{localStorage.setItem('geo-unlock',JSON.stringify(U))}catch(e){}m.className='msg ok';m.textContent='Unlocked!';draw();$('#list .go:not([href^="unit0"])')?.focus()}
+  else{m.className='msg bad';m.textContent='That code doesn\'t match that email. Check both and try again, or ask your teacher.'}}
+ catch(err){m.className='msg bad';m.textContent='Couldn\'t check right now. Check your internet and try again.'}});
+$('#relock').addEventListener('click',()=>{U=null;try{localStorage.removeItem('geo-unlock')}catch(e){}draw();$('#ue').focus()});
+draw();
+}
+</script>
 </body>
 </html>
