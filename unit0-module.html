@@ -673,7 +673,11 @@ const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}};
 if(PREVIEW&&!S.seed){S.name='Teacher preview';S.email='preview@example.org';S.seed=crypto.getRandomValues(new Uint32Array(1))[0];S.start=Date.now();S.attempt='PREVIEW'}
 const cur=()=>STEPS[S.step];
 const R=id=>S.res[id]||(S.res[id]={pre:['',''],preOk:null,prac:[],right:0,n:0,shown:false});
-const item=(id,slot)=>{const k=SK[id];return k.gen(mul(S.seed+k.ix*7919+slot*104729),slot)};
+const itemRaw=(id,slot,salt)=>{const k=SK[id];return k.gen(mul(S.seed+k.ix*7919+slot*104729+salt*15485863),slot)};
+const ICACHE={};
+function item(id,slot){const key=S.seed+'|'+id+'|'+slot;if(ICACHE[key])return ICACHE[key];
+ const avoid=slot===0?[]:slot===1?[item(id,0)]:[item(id,0),item(id,1)].concat(slot>10?[item(id,slot-1)]:[]);const sig=x=>plain(x.html)+'|'+JSON.stringify(x.ans)+'|'+(x.fig||'');const seen=new Set(avoid.map(sig));
+ let it,salt=0;do it=itemRaw(id,slot,salt++);while(seen.has(sig(it))&&salt<40);return ICACHE[key]=it}
 const MOVE_AFTER=4,MAX_MOVED=3;
 const stillL=()=>SKILLS.filter(k=>{const r=S.res[k.id];return r&&r.preOk===false&&r.right<2});
 const skipped=s=>(s.type==='learn'||s.type==='prac')&&S.res[s.sk]&&S.res[s.sk].preOk===true;
