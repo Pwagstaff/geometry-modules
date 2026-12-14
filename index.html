@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Geometry proficiency modules</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#15181d,#e8ecf1);--muted:light-dark(#566070,#9aa5b2);--brand:light-dark(#1e40d8,#18298a);--pre:light-dark(#2049e0,#86a2ff);--panel:light-dark(#f4f6f9,#161c24);--edge:light-dark(#d3d9e1,#2b3440);--sA:light-dark(#0f766e,#2dd4bf);--sB:light-dark(#6d28d9,#b69cff);--sC:light-dark(#a14f00,#f5b544);--sD:light-dark(#0369a1,#5cc8ff)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Atkinson Hyperlegible Next',Verdana,sans-serif}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:900px;margin:0 auto}
+header{background:var(--brand);color:#fff;padding-top:calc(env(safe-area-inset-top,0px) + 36px);padding-bottom:32px}
+h1,h2{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(28px,4vw,40px)}
+header p{margin:10px 0 0;font-size:18px;opacity:.92;max-width:60ch}
+main{padding-block:32px 48px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.card{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px 20px 18px 0;border:1.5px solid var(--edge);border-radius:14px;overflow:hidden}
+.card::before{content:'';align-self:stretch;background:var(--c)}
+.card h2{font-size:22px}
+.card p{margin:4px 0 0;color:var(--muted);font-size:16px}
+.go{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;background:var(--pre);color:light-dark(#fff,#0e1116);font-weight:700;text-decoration:none;white-space:nowrap}
+.go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.soon{font-weight:700;color:var(--muted);white-space:nowrap}
+.note{margin-top:28px;padding:14px 18px;background:var(--panel);border-radius:12px;font-size:16px}
+@media(max-width:560px){.card{grid-template-columns:8px minmax(0,1fr);padding-right:16px}.card .go,.card .soon{grid-column:2}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Geometry proficiency modules</h1>
+<p>Work through a unit at your own pace: watch short lessons, try problems, and explain your thinking. Your teacher reviews your work before your grade is final.</p>
+</div></header>
+<main class="band"><div class="wrap">
+<ul class="list">
+<li class="card" style="--c:var(--sA)"><div><h2>Unit 1: Dimensional Geometry</h2><p>Area, volume, surface area and density</p></div><span class="soon">Coming soon</span></li>
+<li class="card" style="--c:var(--sB)"><div><h2>Unit 2: Transformations</h2><p>Translations, reflections, rotations, dilations and sequences</p></div><a class="go" href="unit2-module.html">Start Unit 2</a></li>
+<li class="card" style="--c:var(--sC)"><div><h2>Unit 3</h2><p>Details to come</p></div><span class="soon">Coming soon</span></li>
+<li class="card" style="--c:var(--sD)"><div><h2>Unit 4</h2><p>Details to come</p></div><span class="soon">Coming soon</span></li>
+</ul>
+<p class="note">Use the link your teacher gave you in Canvas. Your progress saves in this browser, so finish on the same device if you can.</p>
+</div></main>
+</body>
+</html>
