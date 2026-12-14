@@ -406,6 +406,11 @@ mark.hl{background:color-mix(in srgb,var(--me) 16%,transparent);color:inherit;bo
 
 .allm{display:inline-block;margin-bottom:8px;color:#fff;opacity:.9;font-size:14px;font-weight:700;text-decoration:none}.allm:hover{text-decoration:underline}.allm:focus-visible{outline:3px solid #fff;outline-offset:2px}
 a.btn.as{display:inline-flex;align-items:center;text-decoration:none}
+
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 2px}
+.fr>span{padding:0 6px}.fr>span+span{border-top:2.5px solid currentColor}
+.xc{position:relative;display:inline-block;color:var(--muted)}
+.xc::after{content:'';position:absolute;left:-3px;right:-3px;top:50%;border-top:3px solid var(--bad);transform:rotate(-20deg)}
 </style>
 <header class="top band"><div class="wrap"><div class="hd"><div><h1>Unit 0: Getting ready</h1><p class="sub" id="sub">Start here</p></div></div>
 <div class="bar" aria-hidden="true"><i id="pgb" style="width:0"></i></div><div class="secrow"><div class="secs" id="secs"></div><div class="pgt" id="pgt"></div></div></div></header>
@@ -468,6 +473,7 @@ const NLX=[{t:'5 + (−8)',a:5,b:-8,op:'+',c:'Start at 5. Adding −8 means move
  {t:'−3 + (−5)',a:-3,b:-5,op:'+',c:'Start at −3. Adding −5 means move 5 left. You land on −8.'}];
 /* ===== step-by-step visuals for lessons ===== */
 const MK=s=>`<mark class="hl">${s}</mark>`, RS=s=>`<span class="res">${s}</span>`;
+const FR=(t,b)=>`<span class="fr"><span>${t}</span><span>${b}</span></span>`,XC=s=>`<span class="xc">${s}</span>`;
 const EX=s=>`<div class="stx">${fx(s)}</div>`;
 const ORDER=['Parentheses','Exponents','Multiply and divide','Add and subtract'];
 const strip=o=>`<ol class="ostrip">${ORDER.map((t,i)=>`<li class="${i===o?'on':i<o?'dn':''}">${t}</li>`).join('')}</ol>`;
@@ -523,8 +529,21 @@ const VIS={
   {t:'V = l · w · h',s:[{h:EX('V = l · w · h')+`<p class="giv">l = 4, w = 3, h = 5</p>`,c:'Write the formula and what you know.'},{h:EX(`V = ${MK('(4)')} · ${MK('(3)')} · ${MK('(5)')}`),c:'Replace each letter with its number.'},{h:EX(`V = ${MK('12')} · 5`),c:'Multiply left to right: <span class="m">4 · 3 = 12</span>.'},{h:EX(`V = ${RS('60')}`),c:'<span class="m">12 · 5 = 60</span>.'}]},
   {t:'d = m/V',s:[{h:EX('d = m ÷ V')+`<p class="giv">m = 24 g, V = 6 cm³</p>`,c:'Density is mass divided by volume.'},{h:EX(`d = ${MK('24')} ÷ ${MK('6')}`),c:'Replace m and V with their numbers.'},{h:EX(`d = ${RS('4')}`),c:'<span class="m">24 ÷ 6 = 4</span> grams per cm³.'}]}],
  pi:[{t:'π · 5²',s:[{h:keyRow(['π','×','5','x²','='],-1,''),c:'To find <span class="m">π · 5²</span>, press these keys in order.'},{h:keyRow(['π','×','5','x²','='],0,'π'),c:'Press <b>π</b>. Don\'t type 3.14.'},{h:keyRow(['π','×','5','x²','='],1,'π×'),c:'Press <b>×</b>.'},{h:keyRow(['π','×','5','x²','='],2,'π×5'),c:'Type <b>5</b>.'},{h:keyRow(['π','×','5','x²','='],3,'π×5²'),c:'Press <b>x²</b> to square the 5.'},{h:keyRow(['π','×','5','x²','='],4,'78.5398…'),c:'Press <b>=</b>. 78.5398… rounds to <span class="m">78.5</span>.'}]}],
- eq:[{t:'3x + 5 = 26',s:[{h:EX('3x + 5 = 26'),c:'Goal: get x alone. Undo the steps in reverse order.'},{h:EX(`3x + 5 ${MK('− 5')} = 26 ${MK('− 5')}`),c:'Undo the + 5: subtract 5 from <b>both</b> sides.'},{h:EX('3x = 21'),c:'Now x is only being multiplied by 3.'},{h:EX(`${MK('3x ÷ 3')} = ${MK('21 ÷ 3')}`),c:'Undo the × 3: divide both sides by 3.'},{h:EX(`x = ${RS('7')}`),c:'<span class="m">x = 7</span>.'},{h:EX('3 · 7 + 5 = 26 ✓'),c:'Check: put 7 back in. It works.'}]},
-  {t:'4x − 3 = 13',s:[{h:EX('4x − 3 = 13'),c:'Undo the − 3 first.'},{h:EX(`4x − 3 ${MK('+ 3')} = 13 ${MK('+ 3')}`),c:'Add 3 to both sides.'},{h:EX('4x = 16'),c:'Now undo the × 4.'},{h:EX(`${MK('4x ÷ 4')} = ${MK('16 ÷ 4')}`),c:'Divide both sides by 4.'},{h:EX(`x = ${RS('4')}`),c:'<span class="m">x = 4</span>. Check: <span class="m">4 · 4 − 3 = 13</span> ✓'}]}],
+ eq:[{t:'3x + 5 = 26',s:[{h:EX('3x + 5 = 26'),c:'Goal: get x alone. Undo the steps in reverse order: first the + 5, then the × 3.'},
+   {h:EX(`3x + 5 ${MK('− 5')} = 26 ${MK('− 5')}`),c:'Undo the + 5: subtract 5 from <b>both</b> sides.'},
+   {h:EX(`3x ${XC('+ 5')} ${XC('− 5')} = ${MK('26 − 5')}`),c:'On the left, + 5 and − 5 cancel: they make 0. On the right, <span class="m">26 − 5 = 21</span>.'},
+   {h:EX('3x = 21'),c:'Now x is only being multiplied by 3.'},
+   {h:EX(`${FR('3x',MK('3'))} = ${FR('21',MK('3'))}`),c:'Undo the × 3: divide <b>both</b> sides by 3. Write it as a fraction.'},
+   {h:EX(`${FR(XC('3')+'x',XC('3'))} = ${MK(FR('21','3'))}`),c:'On the left, 3 ÷ 3 = 1, so the 3s cancel and leave x. On the right, <span class="m">21 ÷ 3 = 7</span>.'},
+   {h:EX(`x = ${RS('7')}`),c:'<span class="m">x = 7</span>.'},
+   {h:EX('3 · 7 + 5 = 26 ✓'),c:'Check: put 7 back in for x. It works.'}]},
+  {t:'4x − 3 = 13',s:[{h:EX('4x − 3 = 13'),c:'Undo the − 3 first, then the × 4.'},
+   {h:EX(`4x − 3 ${MK('+ 3')} = 13 ${MK('+ 3')}`),c:'Add 3 to <b>both</b> sides.'},
+   {h:EX(`4x ${XC('− 3')} ${XC('+ 3')} = ${MK('13 + 3')}`),c:'On the left, − 3 and + 3 cancel. On the right, <span class="m">13 + 3 = 16</span>.'},
+   {h:EX('4x = 16'),c:'Now undo the × 4.'},
+   {h:EX(`${FR('4x',MK('4'))} = ${FR('16',MK('4'))}`),c:'Divide <b>both</b> sides by 4.'},
+   {h:EX(`${FR(XC('4')+'x',XC('4'))} = ${MK(FR('16','4'))}`),c:'The 4s cancel on the left. On the right, <span class="m">16 ÷ 4 = 4</span>.'},
+   {h:EX(`x = ${RS('4')}`),c:'<span class="m">x = 4</span>. Check: <span class="m">4 · 4 − 3 = 13</span> ✓'}]}],
  plot:[{t:'(3, −2)',s:[{h:gridPts({pts:[[0,0,'start','pp']],label:'Origin'}),c:'Start at the origin, (0, 0).'},{h:gridPts({pts:[[0,0,'','pp'],[3,0,'','pw']],arrows:[[[0,0],[3,0]]],label:'Moved 3 right'}),c:'x = 3: move <b>3 right</b>.'},{h:gridPts({pts:[[0,0,'','pp'],[3,-2,'(3, −2)','pm']],arrows:[[[0,0],[3,0]],[[3,0],[3,-2]]],label:'Then 2 down to (3, −2)'}),c:'y = −2: then move <b>2 down</b>. Plot the point.'}]},
   {t:'(−4, 1)',s:[{h:gridPts({pts:[[0,0,'start','pp']],label:'Origin'}),c:'Start at the origin.'},{h:gridPts({pts:[[0,0,'','pp'],[-4,0,'','pw']],arrows:[[[0,0],[-4,0]]],label:'Moved 4 left'}),c:'x = −4: move <b>4 left</b>.'},{h:gridPts({pts:[[0,0,'','pp'],[-4,1,'(−4, 1)','pm']],arrows:[[[0,0],[-4,0]],[[-4,0],[-4,1]]],label:'Then 1 up to (−4, 1)'}),c:'y = 1: then move <b>1 up</b>.'}]}],
  line:[{t:'x = 3',s:[{h:gridPts({lines:[{v:true,k:3}],label:'Vertical line x = 3'}),c:'This line stands straight up and down.'},{h:gridPts({lines:[{v:true,k:3}],pts:[[3,4,'(3, 4)','pm'],[3,0,'(3, 0)','pm'],[3,-3,'(3, −3)','pm']],label:'Points on x = 3'}),c:'Every point on it has <b>x = 3</b>. That\'s its name: <span class="m">x = 3</span>.'}]},
