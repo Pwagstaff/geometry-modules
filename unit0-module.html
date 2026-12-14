@@ -378,6 +378,22 @@ mark.hl{background:color-mix(in srgb,var(--me) 16%,transparent);color:inherit;bo
 .stx .hm{color:var(--me)}
 
 .sl{list-style:none;padding:0!important;display:grid;gap:8px}.sl li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 12px;background:var(--panel);border-radius:9px;margin:0!important}.btn2.sm{min-height:38px;font-size:15px;padding:0 14px}
+
+.facts2{list-style:none;padding:0!important;margin:10px 0 0!important;display:grid;gap:8px}
+.facts2 li{margin:0!important;border:1.5px solid var(--edge);border-radius:12px;background:var(--bg);overflow:hidden}
+.facts2 li.fo{border-color:var(--pre);box-shadow:0 2px 10px color-mix(in srgb,var(--pre) 15%,transparent)}
+.facts2 li.fl{border-style:dashed;height:46px;display:flex;align-items:center;gap:12px;padding:0 14px;opacity:.55}
+.fb2{height:10px;border-radius:5px;background:var(--panel);flex:1;max-width:60%}
+.fh{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:12px 14px;cursor:pointer}
+.fh:focus-visible{outline:3px solid var(--me);outline-offset:-3px}
+.fn{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--panel);color:var(--muted)}
+.fd .fn{background:color-mix(in srgb,var(--ok) 14%,var(--bg));color:var(--ok)}
+.fo .fn{background:var(--pre);color:var(--onc)}
+.fd .fh b{font-weight:600}
+.fd2{padding:0 14px 14px 54px}.fd2 p{margin:0 0 12px!important}
+.fd2 .btn{min-height:40px}
+.fc{margin-top:14px}
+@media(prefers-reduced-motion:no-preference){.facts2 li.fo .fd2{animation:stin .3s ease-out}}
 </style>
 <header class="top band"><div class="wrap"><div class="hd"><div><h1>Unit 0: Getting ready</h1><p class="sub" id="sub">Start here</p></div></div>
 <div class="bar" aria-hidden="true"><i id="pgb" style="width:0"></i></div><div class="secrow"><div class="secs" id="secs"></div><div class="pgt" id="pgt"></div></div></div></header>
@@ -628,9 +644,17 @@ function rWelcome(){page(`<h2 tabindex="-1">Start here</h2><p class="lead">Unit 
  <form id="wf"><label for="wn">Your first and last name</label><input id="wn" autocomplete="name" value="${esc(S.name)}" required><label for="we">Your school email</label><input id="we" type="email" autocomplete="email" value="${esc(S.email)}" required><p class="note" id="wmsg"></p><div class="btns"><button class="btn" type="submit">${S.seed?'Continue':'Start'}</button></div></form>`);
  $('#wf').addEventListener('submit',e=>{e.preventDefault();const n=$('#wn').value.trim(),em=$('#we').value.trim().toLowerCase();if(n.split(/\s+/).length<2){$('#wmsg').textContent='Please type your first and last name.';return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$('#wmsg').textContent='Please type your full school email.';return}
   if(!S.seed||S.email!==em){const seed=crypto.getRandomValues(new Uint32Array(1))[0];S=fresh();Object.assign(S,{name:n,email:em,seed,start:Date.now(),attempt:'U0-'+seed.toString(36).toUpperCase().padStart(7,'0')})}else S.name=n;save();go(S.step>0?S.step:1)})}
-function rAbout(){page(`<h2 tabindex="-1">How proficiency modules work</h2>
- <p class="lead">Each unit of geometry has a proficiency module. It's another way to show you've learned the unit, at your own pace.</p>
- <ul class="facts"><li><b>Passing a unit module earns 60% for that unit.</b> It replaces all of that unit's assignments, quizzes and DBAs.</li><li><b>You choose the units.</b> Do just one, or all four.</li><li><b>60% is the most this path can earn.</b> It's a passing grade, but it can lower your GPA and may matter for college admissions. If you're aiming higher, talk with your teacher.</li><li><b>No grade is final until your teacher reviews your work.</b> Your teacher may ask for a quick meeting to talk through one of your answers.</li><li><b>Deadline:</b> you can finish modules up until the end of the semester.</li><li><b>Unit 0 comes first.</b> Finishing it unlocks the unit modules. If you're still learning more than 3 of its skills, you'll talk with your teacher first, so you're set up to succeed.</li></ul>`+nav(true))}
+const FACTS=[{t:'Passing a unit module earns 60% for that unit.',d:'It replaces all of that unit\'s assignments, quizzes and DBAs.',i:'60%'},
+ {t:'You choose the units.',d:'Do just one, or all four. Each unit counts on its own.',i:'1–4'},
+ {t:'60% is the most this path can earn.',d:'It\'s a passing grade, but it can lower your GPA and may matter for college admissions. If you\'re aiming higher, talk with your teacher.',i:'max'},
+ {t:'No grade is final until your teacher reviews your work.',d:'Your teacher may ask for a quick meeting to talk through one of your answers.',i:'✓'},
+ {t:'You have until the end of the semester.',d:'Work at your own pace, but plan ahead. Each unit module takes about 60 to 90 minutes.',i:'📅'},
+ {t:'Unit 0 comes first.',d:'Finishing it unlocks the unit modules. If you\'re still learning more than 3 of its skills, you\'ll talk with your teacher first, so you\'re set up to succeed.',i:'0'}];
+function rAbout(){const n=Math.min(FACTS.length,Math.max(1,S.aboutN||1)),all=n>=FACTS.length;S.aboutOpen=S.aboutOpen??n-1;
+ page(`<h2 tabindex="-1">How proficiency modules work</h2><p class="lead">Each unit of geometry has a proficiency module. It's another way to show you've learned the unit, at your own pace. Go through all ${FACTS.length} points.</p>
+ <p class="meta fc" aria-live="polite">${n} of ${FACTS.length} read</p><ol class="facts2">${FACTS.map((f,k)=>k>=n?`<li class="fl" aria-hidden="true"><span class="fn">${k+1}</span><span class="fb2"></span></li>`:
+  `<li class="${k===S.aboutOpen?'fo':'fd'}"><button type="button" class="fh" data-act="fopen" data-k="${k}" aria-expanded="${k===S.aboutOpen}" id="fh${k}"><span class="fn">${k<n-1||all?'✓':k+1}</span><b>${esc(f.t)}</b></button>${k===S.aboutOpen?`<div class="fd2"><p>${esc(f.d)}</p>${k===n-1&&!all?`<button type="button" class="btn" data-act="fnext">Got it</button>`:''}</div>`:''}</li>`).join('')}</ol>`+nav(all));
+ if(S.aboutFocus){const e=$('#fh'+S.aboutOpen);if(e)e.focus();S.aboutFocus=false}}
 function rExpect(){page(`<h2 tabindex="-1">What your teacher looks for</h2>
  <div class="two"><div><h3>Explanations</h3><p>Each section ends with a question about your thinking. Answer by voice or by typing, in English or your own language.</p><ul><li>Say what you did.</li><li>Use the numbers from your own problem.</li><li>Say why it works.</li></ul></div>
  <div><h3>Show your work</h3><p>Problems marked <b>Show your work</b> need the on-screen calculator or your typed setup, like <span class="m">${fx('π × 3² × 10')}</span>. A correct answer with no work earns ½ point.</p></div></div>
@@ -690,7 +714,7 @@ async function sendSec(sec,final){final=final||sec===SECS[SECS.length-1].id;if(S
 function go(i){i=Math.max(0,Math.min(STEPS.length-1,i));S.step=i;save();render()}
 function step(d){let i=S.step+d;while(STEPS[i]&&skipped(STEPS[i]))i+=d;go(i)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
- if(a==='next')step(1);else if(a==='back')step(-1);else if(a==='pcheck')preCheck();else if(a==='qcheck')pracCheck();else if(a==='pnew')pracNew();else if(a==='pmove')pracMove();else if(a==='gopr'){const i=STEPS.findIndex(x=>x.type==='prac'&&x.sk===b.dataset.sk);const r=R(b.dataset.sk);r.shown=false;r.n++;save();go(i)}
+ if(a==='next')step(1);else if(a==='back')step(-1);else if(a==='pcheck')preCheck();else if(a==='qcheck')pracCheck();else if(a==='pnew')pracNew();else if(a==='pmove')pracMove();else if(a==='fnext'){S.aboutN=Math.min(FACTS.length,(S.aboutN||1)+1);S.aboutOpen=S.aboutN-1;S.aboutFocus=true;save();render();say(FACTS[S.aboutOpen].t+' '+FACTS[S.aboutOpen].d)}else if(a==='fopen'){S.aboutOpen=+b.dataset.k;save();render();const e=$('#fh'+S.aboutOpen);if(e)e.focus()}else if(a==='gopr'){const i=STEPS.findIndex(x=>x.type==='prac'&&x.sk===b.dataset.sk);const r=R(b.dataset.sk);r.shown=false;r.n++;save();go(i)}
  else if(a==='relearn'){go(S.step-1)}else if(a==='resend'){S.send[b.dataset.sec]='';sendSec(b.dataset.sec)}else if(a==='resendall'){SECS.forEach(x=>{if(!S.sent[x.id]){S.send[x.id]='';sendSec(x.id)}});const l=SECS[SECS.length-1].id;if(S.sent[l]&&!S.code){S.send[l]='';sendSec(l,true)}}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('#page input:not([type=radio]):not(#wn):not(#we)')){e.preventDefault();const b=$('#chk')||document.querySelector('[data-act=qcheck]');if(b)b.click()}});
 if(PREVIEW)$('#sub').textContent='Start here · Teacher preview';
