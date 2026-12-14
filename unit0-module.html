@@ -467,7 +467,7 @@ function shapeFig(o){const W=320,H=200;let h=`<svg viewBox="0 0 ${W} ${H}" class
  return h+'</svg>'}
 
 /* ===== skills: each one has a generator, a lesson and a test-out check ===== */
-const SECS=[{id:'A',title:'Numbers'},{id:'B',title:'Formulas and equations'},{id:'C',title:'The coordinate plane'},{id:'D',title:'Shapes'}];
+const SECS=[{id:'A',title:'Numbers'},{id:'B',title:'Formulas and equations'},{id:'C',title:'Graphs and shapes'}];
 const N=(o)=>({kind:'num',tol:1e-9,...o});
 const NLX=[{t:'5 + (−8)',a:5,b:-8,op:'+',c:'Start at 5. Adding −8 means move 8 left. You land on −3.'},
  {t:'−4 − (−6)',a:-4,b:-6,op:'−',c:'Start at −4. Subtracting −6 is the same as adding 6, so move 6 right. You land on 2.'},
@@ -605,20 +605,17 @@ const SKILLS=[
  gen(r){const x=nz(r,-5,5),y=nz(r,-5,5);return{kind:'plot',html:`Plot the point <span class="m">${P(x,y)}</span>. Click the grid, or type the coordinates.`,ans:[x,y],why:`Start at the origin. Move ${Math.abs(x)} ${x>0?'right':'left'} (x first), then ${Math.abs(y)} ${y>0?'up':'down'}.`}},
  fig:()=>grid({pts:[[3,-2,'(3, −2)']],arrow:[[0,0],[3,0]],label:'Point (3, −2): 3 right, 2 down from the origin'}),
  lesson:`<p>A point is written <span class="m">(x, y)</span>.</p><ul><li><b>x comes first:</b> how far right (+) or left (−) from the origin.</li><li><b>y comes second:</b> how far up (+) or down (−).</li></ul><p><b>Example:</b> <span class="m">(3, −2)</span> is 3 right, then 2 down.</p><p class="tip">Remember "run before you jump": across first, then up or down.</p>`},
-{id:'rule',sec:'C',title:'Reading a rule',for:'Translation rules like (x, y) → (x + 3, y − 2)',
- gen(r){const x=nz(r,-6,6),y=nz(r,-6,6),a=nz(r,-5,5),b=nz(r,-5,5),sa=a<0?`− ${-a}`:`+ ${a}`,sb=b<0?`− ${-b}`:`+ ${b}`;return{kind:'pt',html:`Use the rule <span class="m">(x, y) → (x ${sa}, y ${sb})</span> on the point <span class="m">${P(x,y)}</span>. Where does it go?`,ans:[x+a,y+b],why:`Put ${fm(x)} in for x and ${fm(y)} in for y: (${fm(x)} ${sa}, ${fm(y)} ${sb}) = ${P(x+a,y+b)}.`}},
- lesson:`<p>A rule tells you what happens to x and to y.</p><p><b>Example:</b> <span class="m">(x, y) → (x + 3, y − 2)</span> on the point <span class="m">(1, 4)</span>:</p><ul><li>x: <span class="m">1 + 3 = 4</span></li><li>y: <span class="m">4 − 2 = 2</span></li></ul><p>So <span class="m">(1, 4) → (4, 2)</span>. On a grid that's 3 right and 2 down.</p><p class="tip">x + means right, x − means left, y + means up, y − means down.</p>`},
-{id:'area',sec:'D',title:'Area of rectangles and triangles',for:'Composite shapes and surface area',
+{id:'area',sec:'C',title:'Area of rectangles and triangles',for:'Composite shapes and surface area',
  gen(r){if(r()<.5){const a=ri(r,3,15),b=ri(r,2,12),u=pick(r,['cm','in','ft']);return N({html:`Find the area of the rectangle.`,fig:shapeFig({t:'rect',a:`${a} ${u}`,b:`${b} ${u}`,label:`Rectangle ${a} by ${b} ${u}`}),ans:a*b,unit:u+'²',why:`A = length · width = ${a} · ${b} = ${a*b} ${u}².`})}
   const b=ri(r,4,16),h=ri(r,3,12),u=pick(r,['cm','in','m']);return N({html:`Find the area of the triangle. The dashed line is its height.`,fig:shapeFig({t:'tri',a:`${b} ${u}`,b:`${h} ${u}`,label:`Triangle with base ${b} and height ${h} ${u}`}),ans:b*h/2,unit:u+'²',why:`A = 1/2 · b · h = 1/2 · ${b} · ${h} = ${nf(b*h/2)} ${u}².`})},
  fig:()=>shapeFig({t:'tri',a:'10 cm',b:'6 cm',label:'Triangle with base 10 cm and height 6 cm'}),
  lesson:`<ul><li><b>Rectangle:</b> <span class="m">A = length · width</span></li><li><b>Triangle:</b> <span class="m">A = 1/2 · base · height</span>. A triangle is half of a rectangle with the same base and height.</li></ul><p><b>Example:</b> base 10 cm, height 6 cm: <span class="m">1/2 · 10 · 6 = 30</span> cm².</p><p class="tip">The height makes a right angle with the base. It is not the slanted side.</p>`},
-{id:'circ',sec:'D',title:'Radius and diameter',for:'Every circle, cylinder, cone and sphere problem',
+{id:'circ',sec:'C',title:'Radius and diameter',for:'Every circle, cylinder, cone and sphere problem',
  gen(r){const rad=ri(r,2,15);if(r()<.5)return N({html:`A circle has a diameter of <span class="m">${rad*2}</span> inches. What is its radius?`,fig:shapeFig({d:`d = ${rad*2} in`,t:'circ',label:`Circle with diameter ${rad*2} inches`}),ans:rad,unit:'in',why:`The radius is half the diameter: ${rad*2} ÷ 2 = ${rad} inches.`});
   const a=Math.PI*rad*rad;return N({html:`A circle has a diameter of <span class="m">${rad*2}</span> cm. Find its area using <span class="m">A = πr²</span>. Round to the nearest tenth.`,fig:shapeFig({d:`d = ${rad*2} cm`,t:'circ',label:`Circle with diameter ${rad*2} cm`}),ans:+a.toFixed(1),tol:.051,unit:'cm²',why:`First the radius: ${rad*2} ÷ 2 = ${rad}. Then A = π · ${rad}² = π · ${rad*rad} ≈ ${a.toFixed(1)} cm².`})},
  fig:()=>shapeFig({t:'circ',d:'d = 10',label:'Circle with diameter 10'}),
  lesson:`<ul><li><b>Diameter:</b> all the way across the circle, through the center.</li><li><b>Radius:</b> from the center to the edge. It's half the diameter: <span class="m">r = d/2</span>.</li></ul><p><b>Example:</b> diameter 10, so radius 5, and the area is <span class="m">π · 5² ≈ 78.5</span>.</p><p class="tip">Formulas use the radius. If a problem gives the diameter, cut it in half first.</p>`},
-{id:'units',sec:'D',title:'Square and cubic units',for:'Labeling area and volume answers',
+{id:'units',sec:'C',title:'Square and cubic units',for:'Labeling area and volume answers',
  gen(r){const t=pick(r,[['the area of a floor','ft²',['ft','ft²','ft³']],['the volume of a fish tank','in³',['in','in²','in³']],['the distance around a garden','m',['m','m²','m³']],['the amount of paint to cover a wall','m²',['m','m²','m³']],['how much water fills a pool','ft³',['ft','ft²','ft³']]]);return{kind:'mc',html:`Which unit fits <b>${t[0]}</b>?`,opts:t[2],ans:t[2].indexOf(t[1]),why:/²/.test(t[1])?'Covering a flat surface is area, measured in square units.':/³/.test(t[1])?'Filling up a space is volume, measured in cubic units.':'A distance or length uses plain units.'}},
  lesson:`<ul><li><b>Length</b> (distance, perimeter): plain units like cm or ft.</li><li><b>Area</b> (covering a flat surface): square units like cm² or ft². You multiply two lengths.</li><li><b>Volume</b> (filling a space): cubic units like cm³ or ft³. You multiply three lengths.</li></ul><p class="tip">Ask yourself: am I measuring along it, covering it, or filling it?</p>`}
 ];
@@ -631,7 +628,7 @@ SECS.forEach(sec=>{STEPS.push({type:'intro',sec:sec.id});SKILLS.filter(k=>k.sec=
 STEPS.push({type:'finish'});
 
 /* ===== state ===== */
-const SKEY='u0mod-v1'+(PREVIEW?'-preview':'');
+const SKEY='u0mod-v2'+(PREVIEW?'-preview':'');
 const fresh=()=>({name:'',email:'',seed:0,start:0,step:0,attempt:'',res:{},quick:{},sent:{},send:{},code:'',calc:{}});
 let S=fresh();try{const v=JSON.parse(localStorage.getItem(SKEY)||'null');if(v&&v.res)S=Object.assign(fresh(),v)}catch(e){}
 const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}};
@@ -668,7 +665,7 @@ function nav(nextOk,label){return`<div class="nav">${S.step>1?'<button class="bt
 function page(h){$('#page').innerHTML=h;header();focusH();window.scrollTo(0,0)}
 function render(){const s=cur();({welcome:rWelcome,about:rAbout,expect:rExpect,quick:rQuick,intro:rIntro,pre:rPre,learn:rLearn,prac:rPrac,done:rDone,finish:rFinish})[s.type](s)}
 function rWelcome(){page(`<h2 tabindex="-1">Start here</h2><p class="lead">Unit 0 gets you ready for the geometry proficiency modules. It explains how they work, then checks the math skills you'll need. Skip what you already know, and practice the rest.</p>
- <ul class="plan"><li><b>About 10 min</b><span>How proficiency works and what your teacher expects</span></li><li><b>12 skills</b><span>Two quick questions each. Get both right and you skip that skill. About 20 minutes if you know these skills, longer if you practice. That's OK.</span></li><li><b>Not graded</b><span>Finishing Unit 0 unlocks the unit modules.</span></li></ul>
+ <ul class="plan"><li><b>About 10 min</b><span>How proficiency works and what your teacher expects</span></li><li><b>11 skills</b><span>Two quick questions each. Get both right and you skip that skill. About 20 minutes if you know these skills, longer if you practice. That's OK.</span></li><li><b>Not graded</b><span>Finishing Unit 0 unlocks the unit modules.</span></li></ul>
  <form id="wf"><label for="wn">Your first and last name</label><input id="wn" autocomplete="name" value="${esc(S.name)}" required><label for="we">Your school email</label><input id="we" type="email" autocomplete="email" value="${esc(S.email)}" required><p class="note" id="wmsg"></p><div class="btns"><button class="btn" type="submit">${S.seed?'Continue':'Start'}</button></div></form>`);
  $('#wf').addEventListener('submit',e=>{e.preventDefault();const n=$('#wn').value.trim(),em=$('#we').value.trim().toLowerCase();if(n.split(/\s+/).length<2){$('#wmsg').textContent='Please type your first and last name.';return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$('#wmsg').textContent='Please type your full school email.';return}
   if(!S.seed||S.email!==em){const seed=crypto.getRandomValues(new Uint32Array(1))[0];S=fresh();Object.assign(S,{name:n,email:em,seed,start:Date.now(),attempt:'U0-'+seed.toString(36).toUpperCase().padStart(7,'0')})}else S.name=n;save();go(S.step>0?S.step:1)})}

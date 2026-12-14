@@ -296,7 +296,7 @@ function look_(sh, n, mine, widths, wrap) {
  * Opens inside this spreadsheet, so only people who can edit the sheet can see student work.
  */
 const EXPL_MAX_ = { 'Unit 0': 0, 'Unit 1': 8, 'Unit 2': 10 };
-const SECTION_NAMES_ = { 'Unit 0': { A: 'Numbers', B: 'Formulas and equations', C: 'The coordinate plane', D: 'Shapes' }, 'Unit 1': { A: 'Area', B: 'Volume', C: 'Surface area', D: 'Density' }, 'Unit 2': { A: 'Translations', B: 'Reflections', C: 'Rotations', D: 'Dilations', E: 'Sequences' } };
+const SECTION_NAMES_ = { 'Unit 0': { A: 'Numbers', B: 'Formulas and equations', C: 'Graphs and shapes' }, 'Unit 1': { A: 'Area', B: 'Volume', C: 'Surface area', D: 'Density' }, 'Unit 2': { A: 'Translations', B: 'Reflections', C: 'Rotations', D: 'Dilations', E: 'Sequences' } };
 function secName_(unit, s) { return ((SECTION_NAMES_[unit] || {})[s]) || str_(s); }
 
 function openGrader() {
