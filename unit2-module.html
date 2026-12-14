@@ -267,6 +267,10 @@ main.band{padding-bottom:96px}
 .pvbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 14px;margin-bottom:16px;border:1.5px dashed var(--mir);border-radius:10px;background:color-mix(in srgb,var(--mir) 6%,var(--bg));font-size:15px}
 .pvbar label{flex:1 1 260px}
 .pvbar select{flex:1 1 280px;max-width:100%}
+
+.fm{display:flex;flex-direction:column;overflow:hidden}
+.fm>.chd,.fm>.fmt{flex:none}
+.fmc{overflow-y:auto;min-height:0;flex:1 1 auto;margin-right:-8px;padding-right:8px}
 </style>
 
 <header class="top band">
@@ -775,8 +779,8 @@ async function payloadFor(sec){const its=itemsFor(),secObj=SECS.find(x=>x.id===s
 function finalFlags(){const f=[];const mins=Math.round(((S.end||Date.now())-S.start)/60000);if(mins<20)f.push(`Fast finish (${mins} min)`);const perfect=CIDS.every(c=>S.items[c]?.pts===1),silent=Object.keys(EXP).every(e=>!(S.ex[e]?.text||'').trim()&&!S.ex[e]?.audio);if(perfect&&silent)f.push('Perfect but silent');SIDS.forEach(x=>{if((S.leaves[x]||0)>=3)f.push(`Left the page ${S.leaves[x]} times in ${SECS.find(y=>y.id===x).title}`)});return f}
 async function sendSection(sec){S.send[sec]='sending';save();if(cur().type==='done')renderDoneStatus();
  const p=await payloadFor(sec);
- if(!CONFIG.endpoint){const lite={...p,explanation:{...p.explanation,audio:p.explanation.audio?{mime:p.explanation.audio.mime,secs:p.explanation.audio.secs,data:'(audio file)'}:null}};S.preview=S.preview||{};S.preview[sec]=lite;S.send[sec]='demo';S.sent[sec]=true;save();if(cur().type==='done'||cur().type==='finish')renderDoneStatus();return}
- for(let i=0;i<2;i++){try{const r=await fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)});let ok=r.ok;try{const j=await r.json();ok=ok&&j.ok!==false}catch(e){}if(ok){S.send[sec]='ok';S.sent[sec]=true;save();renderDoneStatus();return}}catch(e){}await new Promise(r=>setTimeout(r,1500))}
+ if(!CONFIG.endpoint){const lite={...p,explanation:{...p.explanation,audio:p.explanation.audio?{mime:p.explanation.audio.mime,secs:p.explanation.audio.secs,data:'(audio file)'}:null}};S.preview=S.preview||{};S.preview[sec]=lite;S.send[sec]='demo';S.sent[sec]=true;save();header();if(cur().type==='done'||cur().type==='finish')renderDoneStatus();return}
+ for(let i=0;i<2;i++){try{const r=await fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)});let ok=r.ok;try{const j=await r.json();ok=ok&&j.ok!==false}catch(e){}if(ok){S.send[sec]='ok';S.sent[sec]=true;save();header();renderDoneStatus();return}}catch(e){}await new Promise(r=>setTimeout(r,1500))}
  S.send[sec]='fail';save();renderDoneStatus()}
 function retryPending(){if(!CONFIG.endpoint)return;SIDS.forEach(x=>{if(S.send[x]==='fail')sendSection(x)})}
 function statusHTML(sec){const v=S.send[sec];return v==='ok'?'<p class="status ok" role="status">Sent to your teacher.</p>':v==='demo'?'<p class="status ok" role="status">Saved (preview mode, not sent).</p>':v==='fail'?`<p class="status bad" role="status">Couldn't reach your teacher's sheet. Your work is saved on this device. <button class="btn2" data-act="resend" data-s="${sec}">Try again</button></p>`:'<p class="status wait" role="status">Sending your work to your teacher…</p>'}
@@ -930,6 +934,7 @@ const workTag='<span class="tag wtag">Show your work</span>';
 /* ===== teacher preview: add #preview to the link ===== */
 if(location.hash==='#preview'){CONFIG.endpoint='';
  if(!S.name){S.name='Teacher preview';S.email=S.email||'preview@example.org'}
+ if(!S.seed){S.seed=crypto.getRandomValues(new Uint32Array(1))[0];S.start=Date.now();S.attempt='PREVIEW'}
  const secT=id=>(SECS.find(x=>x.id===id)||{}).title||'';
  const NAMES={check:null,explain:'Explain your thinking',intro:'Section intro',practice:'Practice puzzle',done:'Section done',quick:'Quick check',welcome:'Welcome',howto:'What a strong explanation looks like',finish:'Finish'};
  const lab=s=>{let x;if(s.type==='lesson'){try{x=LES[s.key].scenes[s.i].h}catch(e){x='Lesson'}}else if(s.type==='check')x='Problem '+CNUM(s.id);else x=NAMES[s.type]||s.type;return(s.sec?secT(s.sec)+' · ':'')+plain(x)};
