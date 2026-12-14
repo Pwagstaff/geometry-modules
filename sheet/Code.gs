@@ -18,6 +18,7 @@
 const AUDIO_FOLDER = 'Proficiency module recordings';
 const SEND_EMAIL = true; // email you when a student finishes a whole module
 const EMAIL_UNLOCK_CODE = true; // email students their Unit 0 unlock code
+const UNIT0_MAX_MOVED = 3; // students still learning more than this many Unit 0 skills talk with you before getting a code
 const UNIT0_REQUIRED_FROM = '2027-01-01'; // from this date, unit work without Unit 0 gets a flag
 
 const STUDENT_HEADERS = ['Unit', 'Name', 'Email', 'Attempt', 'Started', 'Last update', 'Sections done', 'Minutes', 'Problems by standard', 'Problem points', 'Explanation points', 'Total', 'Out of', 'Percent', 'Flags', 'Suggested status', 'Your decision', 'Notes'];
@@ -85,6 +86,19 @@ function doPost(e) {
     const r = updateStudent_(st, p, now);
     if (p.unit === 'Unit 0') {
       if (!p.final) return out_({ ok: true });
+      const still = (p.stillLearning || []).map(String);
+      let fl = String(st.getRange(r, 15).getValue() || '').split('; ').filter(f => f && !/^Still learning/.test(f));
+      if (still.length) fl.push('Still learning: ' + still.join(', '));
+      st.getRange(r, 15).setValue(fl.join('; '));
+      const unlocked = /unlock/i.test(String(st.getRange(r, 17).getValue()));
+      if (still.length > UNIT0_MAX_MOVED && !unlocked) {
+        st.getRange(r, 16).setValue('Talk with teacher');
+        st.getRange(r, 9).setValue(p.summary || '');
+        if (SEND_EMAIL) try { MailApp.sendEmail(Session.getEffectiveUser().getEmail(), `${p.name} needs to talk with you about Unit 0`, `${p.name} (${p.email}) finished Unit 0 but is still learning ${still.length} skills:\n\n- ${still.join('\n- ')}\n\nTo unlock the unit modules for them, use Proficiency modules > Unlock a student in your sheet:\n${ss.getUrl()}`); } catch (err) {}
+        refreshOverview_(ss);
+        return out_({ ok: true, needsTeacher: true });
+      }
+      st.getRange(r, 16).setValue('Complete');
       const code = unlockCode_(p.email);
       st.getRange(r, 9).setValue((p.summary || 'Finished') + ' · Unlock code ' + code);
       if (EMAIL_UNLOCK_CODE && !/Code emailed/.test(String(st.getRange(r, 18).getValue()))) {
@@ -118,7 +132,7 @@ function updateStudent_(sh, p, now) {
     sh.getRange(r, 12).setFormula(`=J${r}+K${r}`);
     sh.getRange(r, 13).setValue(p.unit === 'Unit 0' ? 0 : (p.outOf || 20));
     sh.getRange(r, 14).setFormula(`=IF(M${r}=0,"",L${r}/M${r})`).setNumberFormat('0%');
-    if (p.unit === 'Unit 0') sh.getRange(r, 16).setFormula(`=IF(ISNUMBER(SEARCH("All",G${r})),"Complete","In progress")`);
+    if (p.unit === 'Unit 0') sh.getRange(r, 16).setValue('In progress');
     else sh.getRange(r, 16).setFormula(`=IF(ISNUMBER(SEARCH("All",G${r})),IF(COUNTIFS(Explanations!E:E,$D${r},Explanations!R:R,"")>0,"Score explanations",IF(N${r}<0.6,"Below 60%",IF(N(K${r})<4,"Below: needs 4+ explanation points",IF(O${r}="","Meets 60%","Meets 60%: check flags")))),"In progress")`);
   }
   sh.getRange(r, 6).setValue(now);
@@ -202,7 +216,7 @@ function formatSheets() {
 }
 
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu('Proficiency modules').addItem('Open grading screen', 'openGrader').addItem('Refresh overview', 'refreshOverview').addItem('Look up an unlock code', 'lookUpCode').addSeparator().addItem('Refresh colors and layout', 'formatSheets').addToUi();
+  SpreadsheetApp.getUi().createMenu('Proficiency modules').addItem('Open grading screen', 'openGrader').addItem('Refresh overview', 'refreshOverview').addItem('Unlock a student', 'unlockStudent').addItem('Look up an unlock code', 'lookUpCode').addSeparator().addItem('Refresh colors and layout', 'formatSheets').addToUi();
   try { refreshOverview_(SpreadsheetApp.getActive()); } catch (e) {}
 }
 
@@ -216,6 +230,7 @@ function formatSheets_(ss) {
       eq_(st, 'P2:P', 'Score explanations', C_.yellow),
       eq_(st, 'P2:P', 'In progress', C_.gray),
       eq_(st, 'P2:P', 'Complete', C_.green),
+      eq_(st, 'P2:P', 'Talk with teacher', C_.yellow),
       f_(st, 'O2:O', '=$O2<>""', C_.orange),
       f_(st, 'Q2:Q', '=AND($P2<>"",$P2<>"In progress",$Q2="")', C_.yellow)
     ]);
@@ -384,7 +399,20 @@ function unit0Done_(sh, email) {
   const last = sh.getLastRow();
   if (last < 2) return false;
   const e = String(email).trim().toLowerCase();
-  return sh.getRange(2, 1, last - 1, 16).getValues().some(r => r[0] === 'Unit 0' && String(r[2]).trim().toLowerCase() === e && /All/.test(String(r[6])));
+  return sh.getRange(2, 1, last - 1, 17).getValues().some(r => r[0] === 'Unit 0' && String(r[2]).trim().toLowerCase() === e && (r[15] === 'Complete' || /unlock/i.test(String(r[16]))));
+}
+function unlockStudent() {
+  const ui = SpreadsheetApp.getUi(), ss = SpreadsheetApp.getActive(), st = ss.getSheetByName('Students');
+  const a = ui.prompt('Unlock a student', 'Student\'s school email:', ui.ButtonSet.OK_CANCEL);
+  if (a.getSelectedButton() !== ui.Button.OK || !a.getResponseText().trim()) return;
+  const email = a.getResponseText().trim().toLowerCase(), code = unlockCode_(email);
+  const last = st.getLastRow(), rows = last > 1 ? st.getRange(2, 1, last - 1, 3).getValues() : [];
+  let r = 0;
+  rows.forEach((x, i) => { if (x[0] === 'Unit 0' && String(x[2]).trim().toLowerCase() === email) r = i + 2; });
+  if (r) st.getRange(r, 17).setValue('Unlocked');
+  const send = ui.alert('Unlock a student', `Unlock code for ${email}: ${code}\n\nEmail this code to the student now?`, ui.ButtonSet.YES_NO);
+  if (send === ui.Button.YES) MailApp.sendEmail(email, 'Your geometry unlock code', `Your teacher unlocked the geometry unit modules for you.\n\nYour unlock code is: ${code}\n\nOn the modules page, enter your school email and this code to unlock the units on any device.\n`);
+  refreshOverview_(ss);
 }
 function lookUpCode() {
   const ui = SpreadsheetApp.getUi();
@@ -402,7 +430,7 @@ function refreshOverview_(ss) {
   const st = ss.getSheetByName('Students');
   if (!st) return;
   const sh = ss.getSheetByName('Overview') || ss.insertSheet('Overview', 0);
-  const rank = { 'Meets': 5, 'Follow up': 4, 'Waiting on you': 3, 'Does not meet': 2, 'In progress': 1, 'Complete': 5 };
+  const rank = { 'Meets': 5, 'Follow up': 4, 'Waiting on you': 3, 'Does not meet': 2, 'In progress': 1, 'Complete': 5, 'Unlocked': 5, 'Talk with teacher': 3 };
   const by = {};
   const last = st.getLastRow();
   const rows = last > 1 ? st.getRange(2, 1, last - 1, 18).getValues() : [];
@@ -413,7 +441,7 @@ function refreshOverview_(ss) {
     if (r[5] instanceof Date && r[5].getTime() > o.last) { o.last = r[5].getTime(); o.name = String(r[1]); }
     const status = String(r[15]), dec = String(r[16]).trim();
     let v;
-    if (r[0] === 'Unit 0') v = status === 'Complete' ? 'Complete' : 'In progress';
+    if (r[0] === 'Unit 0') v = /unlock/i.test(dec) ? 'Unlocked' : status === 'Complete' ? 'Complete' : status === 'Talk with teacher' ? 'Talk with teacher' : 'In progress';
     else if (/^meets/i.test(dec)) v = 'Meets';
     else if (/^does not|^doesn|^not/i.test(dec)) v = 'Does not meet';
     else if (/follow/i.test(dec)) v = 'Follow up';
@@ -434,9 +462,9 @@ function refreshOverview_(ss) {
   sh.setColumnWidth(8, 90); sh.setColumnWidth(9, 140);
   if (out.length) sh.getRange(2, 9, out.length, 1).setNumberFormat('mmm d, h:mm am/pm');
   sh.setConditionalFormatRules([
-    eq_(sh, 'C2:G', 'Meets', C_.green), eq_(sh, 'C2:G', 'Complete', C_.green),
+    eq_(sh, 'C2:G', 'Meets', C_.green), eq_(sh, 'C2:G', 'Complete', C_.green), eq_(sh, 'C2:G', 'Unlocked', C_.green), eq_(sh, 'C2:G', 'Talk with teacher', C_.yellow),
     eq_(sh, 'C2:G', 'Does not meet', C_.red), eq_(sh, 'C2:G', 'Waiting on you', C_.yellow),
     eq_(sh, 'C2:G', 'Follow up', C_.yellow), eq_(sh, 'C2:G', 'In progress', C_.gray)
   ]);
-  sh.getRange(1, 3).setNote('Unit 0 is Complete or In progress. Units 1 to 4 show your decision, "Waiting on you" when a finished module needs scoring or a decision, or "In progress". With more than one attempt, the best result shows.');
+  sh.getRange(1, 3).setNote('Unit 0 is Complete, Unlocked (by you), Talk with teacher, or In progress. Units 1 to 4 show your decision, "Waiting on you" when a finished module needs scoring or a decision, or "In progress". With more than one attempt, the best result shows.');
 }
