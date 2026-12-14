@@ -331,6 +331,51 @@ a.btn.as{display:inline-flex;align-items:center;text-decoration:none}
 .nlcap{margin:2px 0 0;font-size:15px;color:var(--muted);min-height:1.5em}
 .lesson:has(.nl){grid-template-columns:minmax(0,1fr)!important}
 .fig0.side:has(.nl){max-width:none}
+
+.st .stt{font:600 15px 'Atkinson Hyperlegible Next',Verdana,sans-serif;color:var(--muted)}
+.stv{min-height:150px;display:grid;place-items:center;gap:10px;padding:14px 0 6px;text-align:center}
+.stv.in{animation:stin .35s ease-out}
+@keyframes stin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.stv.in{animation:none}}
+.stx{font:600 clamp(22px,3.2vw,28px) 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+mark.hl{background:color-mix(in srgb,var(--me) 16%,transparent);color:inherit;border-radius:6px;padding:0 4px;box-shadow:inset 0 -2px 0 var(--me)}
+.res{color:var(--ok);border-bottom:3px solid var(--ok)}
+.stc{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:4px}
+.stnav{width:36px;height:36px;border-radius:50%;border:1px solid var(--edge);background:var(--bg);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.stnav:disabled{opacity:.35;cursor:default}.stnav:focus-visible{outline:3px solid var(--me);outline-offset:2px}
+.stdots{display:flex;gap:6px}.stdots i{width:8px;height:8px;border-radius:50%;background:var(--edge)}.stdots i.dn{background:var(--muted)}.stdots i.on{background:var(--me);width:20px;border-radius:4px}
+.stcap{margin:10px 0 0;font-size:16px;line-height:1.45}
+.ostrip{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 0 0!important;padding:0!important}
+.ostrip li{margin:0!important;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--edge);color:var(--muted)}
+.ostrip li.dn{color:var(--ink);border-color:transparent;background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.ostrip li.on{color:var(--bg);background:var(--me);border-color:var(--me)}
+.digs{display:flex;align-items:flex-end;justify-content:center;gap:6px}
+.dg{display:grid;justify-items:center;gap:4px;padding:8px 10px;border:1.5px solid var(--edge);border-radius:10px;background:var(--bg);transition:all .25s}
+.dg b{font:600 30px 'Space Grotesk',system-ui,sans-serif}.dg small{font-size:11px;color:var(--muted);white-space:nowrap}
+.dg.t{border-color:var(--pre);background:color-mix(in srgb,var(--pre) 10%,var(--bg))}.dg.t b{color:var(--pre)}
+.dg.n{border-color:var(--me);background:color-mix(in srgb,var(--me) 12%,var(--bg))}.dg.n b{color:var(--me)}
+.dg.big b{font-size:40px;color:var(--ok)}.res1 .dg{border-color:var(--ok)}
+.dpt{font:600 30px 'Space Grotesk',system-ui,sans-serif;padding-bottom:26px}
+.vis{max-width:100%;height:auto;display:block}.mnl{width:100%;max-width:460px;height:auto;display:block}
+.nll2{font:700 14px 'Atkinson Hyperlegible Next',Verdana,sans-serif;fill:var(--ink)}
+.bf{fill:color-mix(in srgb,var(--pre) 55%,var(--bg));stroke:var(--pre);stroke-width:1.5}.be{fill:var(--bg);stroke:var(--edge);stroke-width:1.5}
+.uf{fill:color-mix(in srgb,var(--pre) 22%,var(--bg));stroke:var(--pre);stroke-width:1}.ue{fill:var(--bg);stroke:var(--edge);stroke-width:1}
+.uo{fill:none;stroke:var(--pre);stroke-width:2.5}.ut{fill:color-mix(in srgb,var(--me) 30%,transparent);stroke:var(--me);stroke-width:2.5}
+.dl2{font:700 14px 'Atkinson Hyperlegible Next',Verdana,sans-serif;fill:var(--ink)}
+.sh2{fill:color-mix(in srgb,var(--pre) 10%,var(--bg));stroke:var(--pre);stroke-width:2}.sh3{fill:color-mix(in srgb,var(--pre) 30%,var(--bg));stroke:var(--pre);stroke-width:2}.dot2{fill:var(--ink)}
+.hl3{stroke:var(--me);stroke-width:3}.hl4{stroke:var(--edge);stroke-width:3;stroke-dasharray:6 5}
+.ug{opacity:.35;transition:opacity .3s}.ug.on{opacity:1}
+.ul{stroke:var(--pre);stroke-width:5;stroke-linecap:round}.ua{fill:color-mix(in srgb,var(--pre) 18%,var(--bg));stroke:var(--pre);stroke-width:2}.ugl{fill:none;stroke:var(--pre);stroke-width:1.2}
+.kdisp{min-width:220px;padding:10px 14px;border-radius:10px;background:var(--ink);color:var(--bg);font:600 22px 'Space Grotesk',system-ui,sans-serif;text-align:right;min-height:52px}
+.krow{display:flex;gap:8px;justify-content:center}
+.ky{display:grid;place-items:center;width:52px;height:46px;border-radius:10px;border:1px solid var(--edge);background:var(--panel);font-weight:700;font-size:18px;transition:all .25s}
+.ky.pi{font-family:'Noto Sans','Segoe UI',Arial,sans-serif;font-size:21px}
+.ky.dn{opacity:.55}.ky.on{background:var(--me);border-color:var(--me);color:var(--bg);transform:translateY(-2px)}
+.giv{margin:0;color:var(--muted);font-size:15px}
+.g0 .arr2{stroke:var(--me);stroke-width:2.5}.g0 .gahd{fill:var(--me)}
+.stv .g0{max-width:300px;width:100%}
+
+.stx .hm{color:var(--me)}
 </style>
 <header class="top band"><div class="wrap"><div class="hd"><div><h1>Unit 0: Getting ready</h1><p class="sub" id="sub">Start here</p></div></div>
 <div class="bar" aria-hidden="true"><i id="pgb" style="width:0"></i></div><div class="secrow"><div class="secs" id="secs"></div><div class="pgt" id="pgt"></div></div></div></header>
@@ -375,6 +420,7 @@ function grid(o){const R=o.R||6,W=300,s=W/(2*R+2),c=v=>s*(v+R+1),cy=v=>s*(R+1-v)
  h+=`<text x="${c(R)+4}" y="${cy(0)-6}" class="axl">x</text><text x="${c(0)+6}" y="${cy(R)-2}" class="axl">y</text>`;
  (o.lines||[]).forEach(l=>{h+=l.v?`<line x1="${c(l.k)}" y1="${cy(-R)}" x2="${c(l.k)}" y2="${cy(R)}" class="ml"/>`:`<line x1="${c(-R)}" y1="${cy(l.k)}" x2="${c(R)}" y2="${cy(l.k)}" class="ml"/>`});
  (o.pts||[]).forEach(p=>{h+=`<circle cx="${c(p[0])}" cy="${cy(p[1])}" r="6" class="${p[3]||'pp'}"/>`+(p[2]?`<text x="${c(p[0])+9}" y="${cy(p[1])-8}" class="pl">${esc(p[2])}</text>`:'')});
+ if(o.arrows){h+='<defs><marker id="gah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="gahd"/></marker></defs>';o.arrows.forEach(([a,b])=>{h+=`<line x1="${c(a[0])}" y1="${cy(a[1])}" x2="${c(b[0])}" y2="${cy(b[1])}" class="arr2" marker-end="url(#gah)"/>`})}
  if(o.arrow){const[a,b]=o.arrow;h+=`<line x1="${c(a[0])}" y1="${cy(a[1])}" x2="${c(b[0])}" y2="${cy(b[1])}" class="arr"/>`}
  return h+'</svg>'}
 const gridPx=(R,px,py,rect)=>{const W=rect.width,s=W/(2*R+2);return[Math.round(px/s-R-1),Math.round(R+1-py/s)]};
@@ -390,6 +436,76 @@ const N=(o)=>({kind:'num',tol:1e-9,...o});
 const NLX=[{t:'5 + (−8)',a:5,b:-8,op:'+',c:'Start at 5. Adding −8 means move 8 left. You land on −3.'},
  {t:'−4 − (−6)',a:-4,b:-6,op:'−',c:'Start at −4. Subtracting −6 is the same as adding 6, so move 6 right. You land on 2.'},
  {t:'−3 + (−5)',a:-3,b:-5,op:'+',c:'Start at −3. Adding −5 means move 5 left. You land on −8.'}];
+/* ===== step-by-step visuals for lessons ===== */
+const MK=s=>`<mark class="hl">${s}</mark>`, RS=s=>`<span class="res">${s}</span>`;
+const EX=s=>`<div class="stx">${fx(s)}</div>`;
+const ORDER=['Parentheses','Exponents','Multiply and divide','Add and subtract'];
+const strip=o=>`<ol class="ostrip">${ORDER.map((t,i)=>`<li class="${i===o?'on':i<o?'dn':''}">${t}</li>`).join('')}</ol>`;
+function stepperHTML(exs){return`<div class="nl st"><div class="nlhd"><div class="nlx" role="group" aria-label="Choose an example">${exs.length>1?exs.map((e,i)=>`<button type="button" data-sx="${i}" aria-pressed="${i===0}">${fx(e.t)}</button>`).join(''):`<span class="stt">${fx(exs[0].t)}</span>`}</div><button type="button" class="nlplay" id="stp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>Play</button></div>
+ <div class="stv" id="stv" aria-hidden="true"></div><div class="stc"><button type="button" class="stnav" id="stb" aria-label="Previous step">‹</button><span class="stdots" id="std"></span><button type="button" class="stnav" id="stn" aria-label="Next step">›</button></div><p class="stcap" id="stcap" aria-live="polite"></p></div>`}
+function mountStepper(exs){let ex=0,i=0,tm=0;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const show=()=>{const e=exs[ex],s=e.s[i],v=$('#stv');v.innerHTML=s.h;if(!RM){v.classList.remove('in');void v.offsetWidth;v.classList.add('in')}
+  $('#stcap').innerHTML=`<b>Step ${i+1} of ${e.s.length}.</b> ${fx(s.c)}`;$('#std').innerHTML=e.s.map((_,k)=>`<i class="${k===i?'on':k<i?'dn':''}"></i>`).join('');$('#stb').disabled=i===0;$('#stn').disabled=i===e.s.length-1};
+ const stop=()=>{clearTimeout(tm);tm=0;$('#stp').lastChild.textContent='Play'};
+ const play=()=>{if(tm){stop();return}if(i>=exs[ex].s.length-1)i=0;show();$('#stp').lastChild.textContent='Pause';const nx=()=>{if(i<exs[ex].s.length-1){i++;show();tm=setTimeout(nx,2600)}else stop()};tm=setTimeout(nx,2600)};
+ document.querySelectorAll('[data-sx]').forEach(b=>b.addEventListener('click',()=>{stop();ex=+b.dataset.sx;i=0;document.querySelectorAll('[data-sx]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));show()}));
+ $('#stb').addEventListener('click',()=>{stop();if(i>0){i--;show()}});$('#stn').addEventListener('click',()=>{stop();if(i<exs[ex].s.length-1){i++;show()}});$('#stp').addEventListener('click',play);show()}
+
+/* rounding: digit boxes, the place, the next digit, a mini number line */
+function roundSteps(str,place){const dot=str.indexOf('.'),digs=str.replace('.','').split(''),names=['hundreds','tens','ones'];
+ const pl=i=>{const off=i-(dot<0?digs.length:dot);return off<0?names[names.length+off]||'':['tenths','hundredths','thousandths'][off]};
+ const pos=dot<0?digs.length-1:dot-1+place,next=digs[pos+1],up=+next>=5,v=+str,f=10**place,lo=Math.floor(v*f+1e-9)/f,hi=lo+1/f,res=(up?hi:lo).toFixed(place),pn=['the nearest whole number','the nearest tenth','the nearest hundredth'][place];
+ const boxes=(hl,nx,fade)=>`<div class="digs">${digs.map((d,i)=>`${dot>=0&&i===dot?'<span class="dpt">.</span>':''}<span class="dg${i===hl?' t':''}${i===nx?' n':''}${fade&&i>pos?' f':''}"><b>${d}</b><small>${pl(i)}</small></span>`).join('')}</div>`;
+ const nl=()=>{const X=x=>30+(x-lo)*f*400;let h=`<svg viewBox="0 0 460 70" class="mnl" role="img" aria-label="${str} is between ${lo.toFixed(place)} and ${hi.toFixed(place)}"><line x1="30" y1="34" x2="430" y2="34" class="nla"/>`;for(let k=0;k<=10;k++)h+=`<line x1="${30+k*40}" y1="${k%5?29:25}" x2="${30+k*40}" y2="${k%5?39:43}" class="nlt"/>`;
+  h+=`<text x="30" y="62" text-anchor="middle" class="nln${up?'':' e'}">${lo.toFixed(place)}</text><text x="430" y="62" text-anchor="middle" class="nln${up?' e':''}">${hi.toFixed(place)}</text><text x="230" y="62" text-anchor="middle" class="nln">halfway</text><circle cx="${X(v)}" cy="34" r="6" class="nld"/><text x="${X(v)}" y="16" text-anchor="middle" class="nll">${str}</text></svg>`;return h};
+ return{t:`${str} to ${['whole','tenth','hundredth'][place]}`,s:[
+  {h:boxes(-1,-1),c:`Round <span class="m">${str}</span> to ${pn}.`},
+  {h:boxes(pos,-1),c:`Find the ${pl(pos)} place. It's the <span class="m">${digs[pos]}</span>.`},
+  {h:boxes(pos,pos+1),c:`Look at the next digit to the right: <span class="m">${next}</span>. ${up?'5 or more means round up.':'4 or less means keep the digit the same.'}`},
+  {h:nl(),c:`On a number line, <span class="m">${str}</span> sits between ${lo.toFixed(place)} and ${hi.toFixed(place)}. It's closer to <span class="m">${res}</span>.`},
+  {h:`<div class="digs res1"><span class="dg t big"><b>${res}</b></span></div>`,c:`<span class="m">${str}</span> rounds to <span class="m">${res}</span>. The digits after it drop off.`}]}}
+
+/* small pictures */
+const svgW=(w,h,inner,label)=>`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px" class="vis" role="img" aria-label="${esc(label)}">${inner}</svg>`;
+function bars(n,d,lab){const W=360,u=W/d;let h='';for(let k=0;k<d;k++)h+=`<rect x="${20+k*u}" y="10" width="${u}" height="34" class="${k<n?'bf':'be'}"/>`;return h+`<text x="${W+30}" y="33" class="nll2">${lab}</text>`}
+function gridPts(o){return grid({R:6,...o})}
+function rectGrid(w,h,mode){const s=34,x0=40,y0=20;let g='';for(let r=0;r<h;r++)for(let c=0;c<w;c++)g+=`<rect x="${x0+c*s}" y="${y0+r*s}" width="${s}" height="${s}" class="${mode==='fill'?'uf':'ue'}"/>`;
+ g+=`<rect x="${x0}" y="${y0}" width="${w*s}" height="${h*s}" class="uo"/>`;if(mode==='tri')g+=`<path d="M${x0} ${y0+h*s}L${x0+w*s} ${y0+h*s}L${x0+w*s} ${y0}Z" class="ut"/>`;
+ g+=`<text x="${x0+w*s/2}" y="${y0+h*s+22}" text-anchor="middle" class="dl2">${w}</text><text x="${x0+w*s+10}" y="${y0+h*s/2+5}" class="dl2">${h}</text>`;return svgW(x0+w*s+40,y0+h*s+32,g,`Rectangle ${w} by ${h}`)}
+function circSvg(mode){let g=`<circle cx="120" cy="100" r="80" class="sh2"/><circle cx="120" cy="100" r="3" class="dot2"/>`;
+ if(mode==='d')g+=`<line x1="40" y1="100" x2="200" y2="100" class="hl3"/><text x="120" y="90" text-anchor="middle" class="dl2">diameter 10</text>`;
+ if(mode==='r')g+=`<line x1="40" y1="100" x2="120" y2="100" class="hl4"/><line x1="120" y1="100" x2="200" y2="100" class="hl3"/><text x="160" y="90" text-anchor="middle" class="dl2">radius 5</text>`;
+ if(mode==='a')g=`<circle cx="120" cy="100" r="80" class="sh3"/><line x1="120" y1="100" x2="200" y2="100" class="hl3"/><text x="160" y="90" text-anchor="middle" class="dl2">r = 5</text>`;
+ return svgW(240,200,g,'Circle')}
+function unitSvg(k){const on=i=>i===k?' on':'';return svgW(470,150,`<g class="ug${on(0)}"><line x1="20" y1="90" x2="130" y2="90" class="ul"/><text x="75" y="135" text-anchor="middle" class="dl2">length: cm</text></g>
+ <g class="ug${on(1)}"><rect x="180" y="40" width="90" height="90" class="ua"/><path d="M210 40v90M240 40v90M180 70h90M180 100h90" class="ugl"/><text x="225" y="148" text-anchor="middle" class="dl2">area: cm²</text></g>
+ <g class="ug${on(2)}"><path d="M330 60l30-25h80v75l-30 25h-80z" class="ua"/><path d="M330 60h80v75M410 60l30-25" class="ugl"/><text x="385" y="148" text-anchor="middle" class="dl2">volume: cm³</text></g>`,'Length, area and volume units')}
+const keyRow=(keys,on,disp)=>`<div class="kdisp">${esc(disp)}</div><div class="krow">${keys.map((k,i)=>`<span class="ky${i===on?' on':''}${i<on?' dn':''}${k==='π'?' pi':''}">${k}</span>`).join('')}</div>`;
+
+const VIS={
+ ord:[{t:'3 + 2 · 5²',s:[{h:EX('3 + 2 · 5²')+strip(-1),c:'Start with the whole problem. Check the order list from the top: no parentheses here.'},{h:EX(`3 + 2 · ${MK('5²')}`)+strip(1),c:'Exponents first: <span class="m">5² = 5 · 5 = 25</span>.'},{h:EX(`3 + ${MK('2 · 25')}`)+strip(2),c:'Multiply next: <span class="m">2 · 25 = 50</span>.'},{h:EX(MK('3 + 50'))+strip(3),c:'Add last: <span class="m">3 + 50 = 53</span>.'},{h:EX(RS('53'))+strip(4),c:'Done: <span class="m">3 + 2 · 5² = 53</span>.'}]},
+  {t:'(8 − 3)² · 2',s:[{h:EX('(8 − 3)² · 2')+strip(-1),c:'This one has parentheses, so they come first.'},{h:EX(`(${MK('8 − 3')})² · 2`)+strip(0),c:'Parentheses: <span class="m">8 − 3 = 5</span>.'},{h:EX(`${MK('5²')} · 2`)+strip(1),c:'Exponent: <span class="m">5² = 25</span>.'},{h:EX(MK('25 · 2'))+strip(2),c:'Multiply: <span class="m">25 · 2 = 50</span>.'},{h:EX(RS('50'))+strip(4),c:'Done: <span class="m">(8 − 3)² · 2 = 50</span>.'}]},
+  {t:'20 − 12 ÷ 4 + 1',s:[{h:EX('20 − 12 ÷ 4 + 1')+strip(-1),c:'No parentheses or exponents. Look for multiply or divide.'},{h:EX(`20 − ${MK('12 ÷ 4')} + 1`)+strip(2),c:'Divide before subtracting: <span class="m">12 ÷ 4 = 3</span>.'},{h:EX(`${MK('20 − 3')} + 1`)+strip(3),c:'Add and subtract from left to right: <span class="m">20 − 3 = 17</span> first.'},{h:EX(MK('17 + 1'))+strip(3),c:'Then <span class="m">17 + 1 = 18</span>.'},{h:EX(RS('18'))+strip(4),c:'Done: <span class="m">20 − 12 ÷ 4 + 1 = 18</span>.'}]}],
+ rnd:[roundSteps('12.47',1),roundSteps('3.142',2),roundSteps('8.6',0)],
+ frac:[{t:'Simplify 12/16',s:[{h:EX('12/16')+svgW(440,56,bars(12,16,'12/16'),'12 of 16 parts shaded'),c:'12 of 16 equal parts are shaded.'},{h:`<div class="stx"><math><mfrac><mrow><mn>12</mn><mo class="hm">÷</mo><mn class="hm">4</mn></mrow><mrow><mn>16</mn><mo class="hm">÷</mo><mn class="hm">4</mn></mrow></mfrac></math></div>`,c:'4 goes into both 12 and 16, so divide the top and the bottom by 4.'},{h:EX(RS('3/4'))+svgW(440,56,bars(3,4,'3/4'),'3 of 4 parts shaded'),c:'<span class="m">12/16 = 3/4</span>. Same amount shaded, just bigger pieces.'}]},
+  {t:'1/3 · 27',s:[{h:EX('1/3 · 27'),c:'Taking 1/3 of 27 means splitting 27 into 3 equal groups.'},{h:svgW(420,90,[0,1,2].map(g=>Array.from({length:9},(_,k)=>`<circle cx="${30+g*135+(k%3)*30}" cy="${20+Math.floor(k/3)*25}" r="9" class="${g===0?'bf':'be'}"/>`).join('')).join(''),'27 dots in 3 groups of 9'),c:'3 groups of 9. One group is shaded.'},{h:EX(`1/3 · 27 = 27 ÷ 3 = ${RS('9')}`),c:'Multiplying by 1/3 is the same as dividing by 3.'}]}],
+ sub:[{t:'A = 1/2 · b · h',s:[{h:EX('A = 1/2 · b · h')+`<p class="giv">b = 10, h = 6</p>`,c:'Write the formula and what you know.'},{h:EX(`A = 1/2 · ${MK('(10)')} · ${MK('(6)')}`),c:'Replace each letter with its number.'},{h:EX(`A = 1/2 · ${MK('60')}`),c:'Multiply: <span class="m">10 · 6 = 60</span>.'},{h:EX(`A = ${RS('30')}`),c:'Half of 60 is <span class="m">30</span>.'}]},
+  {t:'V = l · w · h',s:[{h:EX('V = l · w · h')+`<p class="giv">l = 4, w = 3, h = 5</p>`,c:'Write the formula and what you know.'},{h:EX(`V = ${MK('(4)')} · ${MK('(3)')} · ${MK('(5)')}`),c:'Replace each letter with its number.'},{h:EX(`V = ${MK('12')} · 5`),c:'Multiply left to right: <span class="m">4 · 3 = 12</span>.'},{h:EX(`V = ${RS('60')}`),c:'<span class="m">12 · 5 = 60</span>.'}]},
+  {t:'d = m/V',s:[{h:EX('d = m ÷ V')+`<p class="giv">m = 24 g, V = 6 cm³</p>`,c:'Density is mass divided by volume.'},{h:EX(`d = ${MK('24')} ÷ ${MK('6')}`),c:'Replace m and V with their numbers.'},{h:EX(`d = ${RS('4')}`),c:'<span class="m">24 ÷ 6 = 4</span> grams per cm³.'}]}],
+ pi:[{t:'π · 5²',s:[{h:keyRow(['π','×','5','x²','='],-1,''),c:'To find <span class="m">π · 5²</span>, press these keys in order.'},{h:keyRow(['π','×','5','x²','='],0,'π'),c:'Press <b>π</b>. Don\'t type 3.14.'},{h:keyRow(['π','×','5','x²','='],1,'π×'),c:'Press <b>×</b>.'},{h:keyRow(['π','×','5','x²','='],2,'π×5'),c:'Type <b>5</b>.'},{h:keyRow(['π','×','5','x²','='],3,'π×5²'),c:'Press <b>x²</b> to square the 5.'},{h:keyRow(['π','×','5','x²','='],4,'78.5398…'),c:'Press <b>=</b>. 78.5398… rounds to <span class="m">78.5</span>.'}]}],
+ eq:[{t:'3x + 5 = 26',s:[{h:EX('3x + 5 = 26'),c:'Goal: get x alone. Undo the steps in reverse order.'},{h:EX(`3x + 5 ${MK('− 5')} = 26 ${MK('− 5')}`),c:'Undo the + 5: subtract 5 from <b>both</b> sides.'},{h:EX('3x = 21'),c:'Now x is only being multiplied by 3.'},{h:EX(`${MK('3x ÷ 3')} = ${MK('21 ÷ 3')}`),c:'Undo the × 3: divide both sides by 3.'},{h:EX(`x = ${RS('7')}`),c:'<span class="m">x = 7</span>.'},{h:EX('3 · 7 + 5 = 26 ✓'),c:'Check: put 7 back in. It works.'}]},
+  {t:'4x − 3 = 13',s:[{h:EX('4x − 3 = 13'),c:'Undo the − 3 first.'},{h:EX(`4x − 3 ${MK('+ 3')} = 13 ${MK('+ 3')}`),c:'Add 3 to both sides.'},{h:EX('4x = 16'),c:'Now undo the × 4.'},{h:EX(`${MK('4x ÷ 4')} = ${MK('16 ÷ 4')}`),c:'Divide both sides by 4.'},{h:EX(`x = ${RS('4')}`),c:'<span class="m">x = 4</span>. Check: <span class="m">4 · 4 − 3 = 13</span> ✓'}]}],
+ plot:[{t:'(3, −2)',s:[{h:gridPts({pts:[[0,0,'start','pp']],label:'Origin'}),c:'Start at the origin, (0, 0).'},{h:gridPts({pts:[[0,0,'','pp'],[3,0,'','pw']],arrows:[[[0,0],[3,0]]],label:'Moved 3 right'}),c:'x = 3: move <b>3 right</b>.'},{h:gridPts({pts:[[0,0,'','pp'],[3,-2,'(3, −2)','pm']],arrows:[[[0,0],[3,0]],[[3,0],[3,-2]]],label:'Then 2 down to (3, −2)'}),c:'y = −2: then move <b>2 down</b>. Plot the point.'}]},
+  {t:'(−4, 1)',s:[{h:gridPts({pts:[[0,0,'start','pp']],label:'Origin'}),c:'Start at the origin.'},{h:gridPts({pts:[[0,0,'','pp'],[-4,0,'','pw']],arrows:[[[0,0],[-4,0]]],label:'Moved 4 left'}),c:'x = −4: move <b>4 left</b>.'},{h:gridPts({pts:[[0,0,'','pp'],[-4,1,'(−4, 1)','pm']],arrows:[[[0,0],[-4,0]],[[-4,0],[-4,1]]],label:'Then 1 up to (−4, 1)'}),c:'y = 1: then move <b>1 up</b>.'}]}],
+ line:[{t:'x = 3',s:[{h:gridPts({lines:[{v:true,k:3}],label:'Vertical line x = 3'}),c:'This line stands straight up and down.'},{h:gridPts({lines:[{v:true,k:3}],pts:[[3,4,'(3, 4)','pm'],[3,0,'(3, 0)','pm'],[3,-3,'(3, −3)','pm']],label:'Points on x = 3'}),c:'Every point on it has <b>x = 3</b>. That\'s its name: <span class="m">x = 3</span>.'}]},
+  {t:'y = −2',s:[{h:gridPts({lines:[{v:false,k:-2}],label:'Horizontal line y = −2'}),c:'This line lies flat, side to side.'},{h:gridPts({lines:[{v:false,k:-2}],pts:[[-4,-2,'(−4, −2)','pm'],[1,-2,'(1, −2)','pm'],[5,-2,'','pm']],label:'Points on y = −2'}),c:'Every point on it has <b>y = −2</b>. So it\'s the line <span class="m">y = −2</span>.'}]}],
+ rule:[{t:'(x + 3, y − 2) on (1, 4)',s:[{h:EX('(x, y) → (x + 3, y − 2)')+gridPts({pts:[[1,4,'(1, 4)','pp']],label:'Point (1, 4)'}),c:'Start with the point <span class="m">(1, 4)</span>.'},{h:EX(`(x, y) → (${MK('x + 3')}, y − 2)`)+gridPts({pts:[[1,4,'','pp'],[4,4,'','pw']],arrows:[[[1,4],[4,4]]],label:'3 right'}),c:'<span class="m">x + 3</span>: add 3 to x. Move <b>3 right</b>: 1 + 3 = 4.'},{h:EX(`(x, y) → (x + 3, ${MK('y − 2')})`)+gridPts({pts:[[1,4,'','pp'],[4,2,'(4, 2)','pm']],arrows:[[[1,4],[4,4]],[[4,4],[4,2]]],label:'then 2 down to (4, 2)'}),c:'<span class="m">y − 2</span>: subtract 2 from y. Move <b>2 down</b>: 4 − 2 = 2. So (1, 4) → (4, 2).'}]}],
+ area:[{t:'Rectangle 5 by 3',s:[{h:rectGrid(5,3,'out'),c:'A rectangle 5 units long and 3 units tall.'},{h:rectGrid(5,3,'fill'),c:'Area counts the unit squares inside: 3 rows of 5.'},{h:rectGrid(5,3,'fill')+EX(`A = 5 · 3 = ${RS('15')}`),c:'Multiplying is faster than counting: <span class="m">15</span> square units.'}]},
+  {t:'Triangle 5 by 3',s:[{h:rectGrid(5,3,'fill'),c:'Start with the rectangle around the triangle: 15 square units.'},{h:rectGrid(5,3,'tri'),c:'The diagonal cuts the rectangle into two matching triangles.'},{h:rectGrid(5,3,'tri')+EX(`A = 1/2 · 5 · 3 = ${RS('7.5')}`),c:'So the triangle is half: <span class="m">7.5</span> square units.'}]}],
+ circ:[{t:'Diameter 10',s:[{h:circSvg('d'),c:'The diameter goes all the way across, through the center: 10.'},{h:circSvg('r'),c:'The radius goes from the center to the edge. It\'s half: <span class="m">10 ÷ 2 = 5</span>.'},{h:circSvg('a')+EX(`A = π · 5² ≈ ${RS('78.5')}`),c:'Area uses the radius: <span class="m">π · 5² ≈ 78.5</span>.'}]}],
+ units:[{t:'cm, cm², cm³',s:[{h:unitSvg(0),c:'<b>Length</b> measures along one direction: plain units like cm.'},{h:unitSvg(1),c:'<b>Area</b> covers a flat surface with squares: cm², read "square centimeters".'},{h:unitSvg(2),c:'<b>Volume</b> fills a space with cubes: cm³, read "cubic centimeters".'}]}]
+};
+
 const SKILLS=[
 {id:'neg',sec:'A',title:'Adding and subtracting negatives',for:'Moving points, translation rules and reflections',
  gen(r){let a,b;do{a=nz(r,-12,12);b=nz(r,-12,12)}while(a>0&&b>0);const op=pick(r,['+','−']),v=op==='+'?a+b:a-b;return N({html:`What is <span class="m">${fm(a)} ${op} ${pn(b)}</span>?`,ans:v,why:op==='+'?`${fm(a)} + ${pn(b)} = ${fm(v)}. ${b<0?'Adding a negative is the same as subtracting.':''}`:`${fm(a)} − ${pn(b)} = ${fm(v)}. ${b<0?'Subtracting a negative is the same as adding: two minus signs make a plus.':''}`})},
@@ -460,6 +576,7 @@ const SKILLS=[
  gen(r){const t=pick(r,[['the area of a floor','ft²',['ft','ft²','ft³']],['the volume of a fish tank','in³',['in','in²','in³']],['the distance around a garden','m',['m','m²','m³']],['the amount of paint to cover a wall','m²',['m','m²','m³']],['how much water fills a pool','ft³',['ft','ft²','ft³']]]);return{kind:'mc',html:`Which unit fits <b>${t[0]}</b>?`,opts:t[2],ans:t[2].indexOf(t[1]),why:/²/.test(t[1])?'Covering a flat surface is area, measured in square units.':/³/.test(t[1])?'Filling up a space is volume, measured in cubic units.':'A distance or length uses plain units.'}},
  lesson:`<ul><li><b>Length</b> (distance, perimeter): plain units like cm or ft.</li><li><b>Area</b> (covering a flat surface): square units like cm² or ft². You multiply two lengths.</li><li><b>Volume</b> (filling a space): cubic units like cm³ or ft³. You multiply three lengths.</li></ul><p class="tip">Ask yourself: am I measuring along it, covering it, or filling it?</p>`}
 ];
+SKILLS.forEach(k=>{if(VIS[k.id]){k.fig=()=>stepperHTML(VIS[k.id]);k.mount=()=>mountStepper(VIS[k.id])}});
 const SK=Object.fromEntries(SKILLS.map((s,i)=>[s.id,{...s,ix:i}]));
 
 /* ===== steps ===== */
