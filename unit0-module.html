@@ -312,17 +312,25 @@ a.btn.as{display:inline-flex;align-items:center;text-decoration:none}
 .numin{margin-top:10px}.numin input{width:9em;text-align:right;font-size:18px}
 .qcard .coord{margin-top:10px}
 
-.nl .seg{flex-wrap:wrap}
-.nl svg{width:100%;height:auto;display:block;margin-top:10px;background:var(--paper);border:1px solid var(--edge);border-radius:10px}
-.nla{stroke:var(--axis);stroke-width:2}.nlt{stroke:var(--axis);stroke-width:1.5}
-.nln{font:14px 'Atkinson Hyperlegible Next',Verdana,sans-serif;fill:var(--muted)}.nln.z{fill:var(--ink);font-weight:700}
-.nll{font:700 14px 'Atkinson Hyperlegible Next',Verdana,sans-serif;fill:var(--pre)}.nll.m{fill:var(--me)}
-.nls{fill:var(--pre)}.nld{fill:var(--me)}.nlr{stroke:var(--me);stroke-width:3}.nlhd{fill:var(--me)}
-.nlc{display:flex;gap:12px;align-items:center;margin-top:10px}.nlcap{margin:0;font-size:15px}
-
+.nl{max-width:540px;padding:14px 16px 12px;border:1px solid var(--edge);border-radius:12px;background:var(--paper)}
+.nlhd{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.nlx{display:flex;flex-wrap:wrap;gap:6px}
+.nlx button{font:600 14px 'Atkinson Hyperlegible Next',Verdana,sans-serif;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
+.nlx button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.nlplay{display:inline-flex;align-items:center;gap:6px;font:700 14px 'Atkinson Hyperlegible Next',Verdana,sans-serif;min-height:34px;padding:0 14px;border-radius:999px;border:1.5px solid var(--pre);background:none;color:var(--pre);cursor:pointer}
+.nlplay svg{width:12px;height:12px;fill:currentColor}
+.nlx button:focus-visible,.nlplay:focus-visible{outline:3px solid var(--me);outline-offset:2px}
+.nl>svg{width:100%;height:auto;display:block;margin-top:6px}
+.nla{stroke:var(--axis);stroke-width:1.5}.nlt{stroke:var(--axis);stroke-width:1.2}
+.nln{font:13px 'Atkinson Hyperlegible Next',Verdana,sans-serif;fill:var(--muted)}.nln.z{fill:var(--ink)}
+.nln.s{fill:var(--pre);font-weight:700}.nln.e{fill:var(--me);font-weight:700}
+.nll{font:700 13px 'Atkinson Hyperlegible Next',Verdana,sans-serif;fill:var(--me)}
+.nls{fill:var(--paper);stroke:var(--pre);stroke-width:2.5}.nld{fill:var(--me)}
+.nlr{fill:none;stroke:var(--me);stroke-width:2;stroke-dasharray:none}.nlhd2{fill:var(--me)}
+.nleq{margin:8px 0 0;font:600 18px 'Space Grotesk',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.nlcap{margin:2px 0 0;font-size:15px;color:var(--muted);min-height:1.5em}
 .lesson:has(.nl){grid-template-columns:minmax(0,1fr)!important}
-.fig0.side:has(.nl){max-width:540px}
-.nlc .btn{flex:none}
+.fig0.side:has(.nl){max-width:none}
 </style>
 <header class="top band"><div class="wrap"><div class="hd"><div><h1>Unit 0: Getting ready</h1><p class="sub" id="sub">Start here</p></div></div>
 <div class="bar" aria-hidden="true"><i id="pgb" style="width:0"></i></div><div class="secrow"><div class="secs" id="secs"></div><div class="pgt" id="pgt"></div></div></div></header>
@@ -379,21 +387,24 @@ function shapeFig(o){const W=320,H=200;let h=`<svg viewBox="0 0 ${W} ${H}" class
 /* ===== skills: each one has a generator, a lesson and a test-out check ===== */
 const SECS=[{id:'A',title:'Numbers'},{id:'B',title:'Formulas and equations'},{id:'C',title:'The coordinate plane'},{id:'D',title:'Shapes'}];
 const N=(o)=>({kind:'num',tol:1e-9,...o});
-const NLX=[{t:'5 + (−8)',a:5,b:-8,op:'+',c:'Start at 5. Adding −8 means move 8 left. You land on −3. So 5 + (−8) = −3.'},
- {t:'−4 − (−6)',a:-4,b:-6,op:'−',c:'Start at −4. Subtracting −6 is the same as adding 6, so move 6 right. You land on 2. So −4 − (−6) = 2.'},
- {t:'−3 + (−5)',a:-3,b:-5,op:'+',c:'Start at −3. Adding −5 means move 5 left. You land on −8. So −3 + (−5) = −8.'}];
+const NLX=[{t:'5 + (−8)',a:5,b:-8,op:'+',c:'Start at 5. Adding −8 means move 8 left. You land on −3.'},
+ {t:'−4 − (−6)',a:-4,b:-6,op:'−',c:'Start at −4. Subtracting −6 is the same as adding 6, so move 6 right. You land on 2.'},
+ {t:'−3 + (−5)',a:-3,b:-5,op:'+',c:'Start at −3. Adding −5 means move 5 left. You land on −8.'}];
 const SKILLS=[
 {id:'neg',sec:'A',title:'Adding and subtracting negatives',for:'Moving points, translation rules and reflections',
  gen(r){let a,b;do{a=nz(r,-12,12);b=nz(r,-12,12)}while(a>0&&b>0);const op=pick(r,['+','−']),v=op==='+'?a+b:a-b;return N({html:`What is <span class="m">${fm(a)} ${op} ${pn(b)}</span>?`,ans:v,why:op==='+'?`${fm(a)} + ${pn(b)} = ${fm(v)}. ${b<0?'Adding a negative is the same as subtracting.':''}`:`${fm(a)} − ${pn(b)} = ${fm(v)}. ${b<0?'Subtracting a negative is the same as adding: two minus signs make a plus.':''}`})},
- fig:()=>`<div class="nl"><div class="seg" role="group" aria-label="Choose an example">${NLX.map((e,i)=>`<button type="button" data-nx="${i}" aria-pressed="${i===0}">${e.t}</button>`).join('')}</div><svg id="nlsvg" viewBox="0 0 340 126" role="img" aria-describedby="nlcap"></svg><div class="nlc"><button type="button" class="btn" id="nlp">Play</button><p id="nlcap" class="nlcap" aria-live="polite"></p></div></div>`,
- mount(){let ex=0,t=1,raf=0;const sv=$('#nlsvg'),X=v=>20+(v+10)*15,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const draw=()=>{const e=NLX[ex],mv=e.op==='+'?e.b:-e.b,cur=e.a+mv*Math.min(1,t),end=e.a+mv;let h='<defs><marker id="nlh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="nlhd"/></marker></defs>';
-   h+=`<line x1="${X(-10)-8}" y1="70" x2="${X(10)+8}" y2="70" class="nla"/>`;for(let v=-10;v<=10;v++)h+=`<line x1="${X(v)}" y1="${v%5?65:61}" x2="${X(v)}" y2="${v%5?75:79}" class="nlt"/>`+(v%2===0?`<text x="${X(v)}" y="100" text-anchor="middle" class="nln${v===0?' z':''}">${fm(v)}</text>`:'');
-   h+=`<circle cx="${X(e.a)}" cy="70" r="6" class="nls"/><text x="${X(e.a)}" y="52" text-anchor="middle" class="nll">start ${fm(e.a)}</text>`;
-   if(Math.abs(cur-e.a)>.05)h+=`<line x1="${X(e.a)}" y1="30" x2="${X(cur)}" y2="30" class="nlr" marker-end="url(#nlh)"/><text x="${(X(e.a)+X(cur))/2}" y="20" text-anchor="middle" class="nll m">${e.op} (${fm(e.b)}): ${Math.abs(mv)} ${mv>0?'right':'left'}</text>`;
-   h+=`<circle cx="${X(cur)}" cy="70" r="7" class="nld"/>`+(t>=1?`<text x="${X(end)}" y="121" text-anchor="middle" class="nll m">land on ${fm(end)}</text>`:'');sv.innerHTML=h;
-   $('#nlcap').textContent=t>=1?e.c:'Moving…';sv.setAttribute('aria-label',`Number line from −10 to 10 showing ${e.t}`)};
-  const play=()=>{cancelAnimationFrame(raf);if(RM){t=1;draw();return}t=0;const t0=performance.now();const f=n=>{t=Math.min(1,(n-t0)/1600);t=t<1?t:1;draw();if(t<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+ fig:()=>`<div class="nl"><div class="nlhd"><div class="nlx" role="group" aria-label="Choose an example">${NLX.map((e,i)=>`<button type="button" data-nx="${i}" aria-pressed="${i===0}">${e.t}</button>`).join('')}</div><button type="button" class="nlplay" id="nlp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>Play</button></div><svg id="nlsvg" viewBox="0 0 520 112" role="img" aria-describedby="nlcap"></svg><p class="nleq" id="nleq"></p><p id="nlcap" class="nlcap" aria-live="polite"></p></div>`,
+ mount(){let ex=0,t=1,raf=0;const sv=$('#nlsvg'),X=v=>20+(v+10)*24,Y=80,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const draw=()=>{const e=NLX[ex],mv=e.op==='+'?e.b:-e.b,k=t<1?1-Math.pow(1-t,3):1,cur=e.a+mv*k,end=e.a+mv,x0=X(e.a),x1=X(cur),hgt=Math.min(46,16+Math.abs(x1-x0)*.22);
+   let h='<defs><marker id="nlh" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" class="nlhd2"/></marker></defs>';
+   h+=`<line x1="${X(-10)-10}" y1="${Y}" x2="${X(10)+10}" y2="${Y}" class="nla"/>`;
+   for(let v=-10;v<=10;v++){const big=v%5===0;h+=`<line x1="${X(v)}" y1="${Y-(big?6:4)}" x2="${X(v)}" y2="${Y+(big?6:4)}" class="nlt"/>`;
+    const isS=v===e.a,isE=t>=1&&v===end;if(v%2===0||isS||isE)h+=`<text x="${X(v)}" y="${Y+22}" text-anchor="middle" class="nln${v===0?' z':''}${isS?' s':''}${isE?' e':''}">${fm(v)}</text>`}
+   if(Math.abs(x1-x0)>1){const mx=(x0+x1)/2;h+=`<path d="M${x0} ${Y-8} Q${mx} ${Y-8-hgt*2} ${x1} ${Y-8}" class="nlr" marker-end="url(#nlh)"/>`;
+    if(t>=1)h+=`<text x="${mx}" y="${Y-8-hgt-8}" text-anchor="middle" class="nll">${Math.abs(mv)} ${mv>0?'right':'left'}</text>`}
+   h+=`<circle cx="${x0}" cy="${Y}" r="5" class="nls"/><circle cx="${x1}" cy="${Y}" r="5.5" class="nld"/>`;sv.innerHTML=h;
+   $('#nleq').textContent=t>=1?`${e.t} = ${fm(end)}`:e.t;$('#nlcap').textContent=t>=1?e.c:'';sv.setAttribute('aria-label',`Number line from −10 to 10 showing ${e.t}`)};
+  const play=()=>{cancelAnimationFrame(raf);if(RM){t=1;draw();return}t=0;const t0=performance.now();const f=n=>{t=Math.min(1,(n-t0)/1400);draw();if(t<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
   document.querySelectorAll('[data-nx]').forEach(b=>b.addEventListener('click',()=>{ex=+b.dataset.nx;document.querySelectorAll('[data-nx]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));play()}));
   $('#nlp').addEventListener('click',play);draw()},
  lesson:`<p>Think of a number line. Adding a positive number moves right. Adding a negative number moves left.</p><ul><li><b>Adding a negative is subtracting:</b> <span class="m">5 + (−8) = 5 − 8 = −3</span></li><li><b>Subtracting a negative is adding:</b> <span class="m">−4 − (−6) = −4 + 6 = 2</span></li><li><b>Two negatives added get more negative:</b> <span class="m">−3 + (−5) = −8</span></li></ul><p class="tip">Check with the calculator: use the − key for both subtracting and negative numbers.</p>`},
