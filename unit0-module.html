@@ -412,6 +412,7 @@ a.btn.as{display:inline-flex;align-items:center;text-decoration:none}
 .xc{position:relative;display:inline-block;color:var(--muted)}
 .xc::after{content:'';position:absolute;left:-3px;right:-3px;top:50%;border-top:3px solid var(--bad);transform:rotate(-20deg)}
 mark.hl:has(.fr){display:inline-block;padding:4px 6px;vertical-align:middle;line-height:1}
+.nlg{stroke:var(--me);stroke-width:1;stroke-dasharray:2 3;opacity:.6}
 </style>
 <header class="top band"><div class="wrap"><div class="hd"><div><h1>Unit 0: Getting ready</h1><p class="sub" id="sub">Start here</p></div></div>
 <div class="bar" aria-hidden="true"><i id="pgb" style="width:0"></i></div><div class="secrow"><div class="secs" id="secs"></div><div class="pgt" id="pgt"></div></div></div></header>
@@ -566,8 +567,8 @@ const SKILLS=[
    h+=`<line x1="${X(-10)-10}" y1="${Y}" x2="${X(10)+10}" y2="${Y}" class="nla"/>`;
    for(let v=-10;v<=10;v++){const big=v%5===0;h+=`<line x1="${X(v)}" y1="${Y-(big?6:4)}" x2="${X(v)}" y2="${Y+(big?6:4)}" class="nlt"/>`;
     const isS=v===e.a,isE=t>=1&&v===end;if(v%2===0||isS||isE)h+=`<text x="${X(v)}" y="${Y+22}" text-anchor="middle" class="nln${v===0?' z':''}${isS?' s':''}${isE?' e':''}">${fm(v)}</text>`}
-   if(Math.abs(x1-x0)>1){const mx=(x0+x1)/2;h+=`<path d="M${x0} ${Y-8} Q${mx} ${Y-8-hgt*2} ${x1} ${Y-8}" class="nlr" marker-end="url(#nlh)"/>`;
-    if(t>=1)h+=`<text x="${mx}" y="${Y-8-hgt-8}" text-anchor="middle" class="nll">${Math.abs(mv)} ${mv>0?'right':'left'}</text>`}
+   if(Math.abs(x1-x0)>1){const mx=(x0+x1)/2,AY=Y-26;h+=`<line x1="${x0}" y1="${AY-6}" x2="${x0}" y2="${AY+6}" class="nlr"/><line x1="${x0}" y1="${AY}" x2="${x1}" y2="${AY}" class="nlr" marker-end="url(#nlh)"/><line x1="${x1}" y1="${AY+6}" x2="${x1}" y2="${Y-7}" class="nlg"/>`;
+    h+=`<text x="${mx}" y="${AY-12}" text-anchor="middle" class="nll">${t>=1?Math.abs(mv)+' '+(mv>0?'right':'left'):''}</text>`}
    h+=`<circle cx="${x0}" cy="${Y}" r="5" class="nls"/><circle cx="${x1}" cy="${Y}" r="5.5" class="nld"/>`;sv.innerHTML=h;
    $('#nleq').textContent=t>=1?`${e.t} = ${fm(end)}`:e.t;$('#nlcap').textContent=t>=1?e.c:'';sv.setAttribute('aria-label',`Number line from −10 to 10 showing ${e.t}`)};
   const play=()=>{cancelAnimationFrame(raf);if(RM){t=1;draw();return}t=0;const t0=performance.now();const f=n=>{t=Math.min(1,(n-t0)/1400);draw();if(t<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
