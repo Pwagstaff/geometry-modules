@@ -482,9 +482,16 @@ const ORDER=['Parentheses','Exponents','Multiply and divide','Add and subtract']
 const strip=o=>`<ol class="ostrip">${ORDER.map((t,i)=>`<li class="${i===o?'on':i<o?'dn':''}">${t}</li>`).join('')}</ol>`;
 function stepperHTML(exs){return`<div class="nl st"><div class="nlhd"><div class="nlx" role="group" aria-label="Choose an example">${exs.length>1?exs.map((e,i)=>`<button type="button" data-sx="${i}" aria-pressed="${i===0}">${fx(e.t)}</button>`).join(''):`<span class="stt">${fx(exs[0].t)}</span>`}</div><button type="button" class="nlplay" id="stp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>Play</button></div>
  <div class="stv" id="stv" aria-hidden="true"></div><div class="stc"><button type="button" class="stnav" id="stb" aria-label="Previous step">‹</button><span class="stdots" id="std"></span><button type="button" class="stnav" id="stn" aria-label="Next step">›</button></div><p class="stcap" id="stcap" aria-live="polite"></p></div>`}
+function stAlt(v){const parts=[];
+ v.querySelectorAll('.stx').forEach(e=>{const c=e.cloneNode(true);c.querySelectorAll('.xc').forEach(x=>{x.textContent=' ('+x.textContent.trim()+', canceled) '});c.querySelectorAll('mfrac').forEach(m=>m.replaceWith(' '+m.children[0].textContent+' over '+m.children[1].textContent+' '));c.querySelectorAll('.fr').forEach(f=>{f.textContent=' ('+f.children[0].textContent.trim()+') over ('+f.children[1].textContent.trim()+') '});c.querySelectorAll('mark').forEach(m=>{m.textContent=' [highlighted: '+m.textContent.trim()+'] '});parts.push(c.textContent.replace(/\s+/g,' ').trim())});
+ const on=v.querySelector('.ostrip li.on');if(on)parts.push('Now: '+on.textContent);
+ v.querySelectorAll('.digs').forEach(d=>parts.push('Digits '+[...d.querySelectorAll('.dg,.dpt')].map(g=>g.classList.contains('dpt')?'point':g.querySelector('b').textContent+(g.classList.contains('t')?' (rounding place)':'')+(g.classList.contains('n')?' (next digit)':'')).join(', ')));
+ v.querySelectorAll('svg[aria-label]').forEach(x=>parts.push(x.getAttribute('aria-label')));
+ const kd=v.querySelector('.kdisp');if(kd){const k=v.querySelector('.ky.on');parts.push('Calculator shows '+(kd.textContent||'nothing yet')+(k?'. Key pressed: '+k.textContent:''))}
+ return parts.filter(Boolean).join('. ')}
 function mountStepper(exs){let ex=0,i=0,tm=0;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const show=()=>{const e=exs[ex],s=e.s[i],v=$('#stv');v.innerHTML=s.h;if(!RM){v.classList.remove('in');void v.offsetWidth;v.classList.add('in')}
-  $('#stcap').innerHTML=`<b>Step ${i+1} of ${e.s.length}.</b> ${fx(s.c)}`;$('#std').innerHTML=e.s.map((_,k)=>`<i class="${k===i?'on':k<i?'dn':''}"></i>`).join('');$('#stb').disabled=i===0;$('#stn').disabled=i===e.s.length-1};
+  $('#stcap').innerHTML=`<span class="sr">Picture: ${esc(stAlt(v))}. </span><b>Step ${i+1} of ${e.s.length}.</b> ${fx(s.c)}`;$('#std').innerHTML=e.s.map((_,k)=>`<i class="${k===i?'on':k<i?'dn':''}"></i>`).join('');$('#stb').disabled=i===0;$('#stn').disabled=i===e.s.length-1};
  const stop=()=>{clearTimeout(tm);tm=0;$('#stp').lastChild.textContent='Play'};
  const play=()=>{if(tm){stop();return}if(i>=exs[ex].s.length-1)i=0;show();$('#stp').lastChild.textContent='Pause';const nx=()=>{if(i<exs[ex].s.length-1){i++;show();tm=setTimeout(nx,2600)}else stop()};tm=setTimeout(nx,2600)};
  document.querySelectorAll('[data-sx]').forEach(b=>b.addEventListener('click',()=>{stop();ex=+b.dataset.sx;i=0;document.querySelectorAll('[data-sx]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));show()}));
@@ -510,15 +517,15 @@ function bars(n,d,lab){const W=360,u=W/d;let h='';for(let k=0;k<d;k++)h+=`<rect 
 function gridPts(o){return grid({R:6,...o})}
 function rectGrid(w,h,mode){const s=34,x0=40,y0=20;let g='';for(let r=0;r<h;r++)for(let c=0;c<w;c++)g+=`<rect x="${x0+c*s}" y="${y0+r*s}" width="${s}" height="${s}" class="${mode==='fill'?'uf':'ue'}"/>`;
  g+=`<rect x="${x0}" y="${y0}" width="${w*s}" height="${h*s}" class="uo"/>`;if(mode==='tri')g+=`<path d="M${x0} ${y0+h*s}L${x0+w*s} ${y0+h*s}L${x0+w*s} ${y0}Z" class="ut"/>`;
- g+=`<text x="${x0+w*s/2}" y="${y0+h*s+22}" text-anchor="middle" class="dl2">${w}</text><text x="${x0+w*s+10}" y="${y0+h*s/2+5}" class="dl2">${h}</text>`;return svgW(x0+w*s+40,y0+h*s+32,g,`Rectangle ${w} by ${h}`)}
+ g+=`<text x="${x0+w*s/2}" y="${y0+h*s+22}" text-anchor="middle" class="dl2">${w}</text><text x="${x0+w*s+10}" y="${y0+h*s/2+5}" class="dl2">${h}</text>`;return svgW(x0+w*s+40,y0+h*s+32,g,mode==='tri'?`A ${w} by ${h} rectangle cut along its diagonal into two matching triangles, one shaded`:mode==='fill'?`A ${w} by ${h} rectangle filled with ${w*h} unit squares`:`A rectangle ${w} units long and ${h} units tall`)}
 function circSvg(mode){let g=`<circle cx="120" cy="100" r="80" class="sh2"/><circle cx="120" cy="100" r="3" class="dot2"/>`;
  if(mode==='d')g+=`<line x1="40" y1="100" x2="200" y2="100" class="hl3"/><text x="120" y="90" text-anchor="middle" class="dl2">diameter 10</text>`;
  if(mode==='r')g+=`<line x1="40" y1="100" x2="120" y2="100" class="hl4"/><line x1="120" y1="100" x2="200" y2="100" class="hl3"/><text x="160" y="90" text-anchor="middle" class="dl2">radius 5</text>`;
  if(mode==='a')g=`<circle cx="120" cy="100" r="80" class="sh3"/><line x1="120" y1="100" x2="200" y2="100" class="hl3"/><text x="160" y="90" text-anchor="middle" class="dl2">r = 5</text>`;
- return svgW(240,200,g,'Circle')}
+ return svgW(240,200,g,mode==='d'?'Circle with its diameter, 10, drawn across the center':mode==='r'?'Circle with a radius of 5, from the center to the edge':'Circle with radius 5 and its area shaded')}
 function unitSvg(k){const on=i=>i===k?' on':'';return svgW(470,150,`<g class="ug${on(0)}"><line x1="20" y1="90" x2="130" y2="90" class="ul"/><text x="75" y="135" text-anchor="middle" class="dl2">length: cm</text></g>
  <g class="ug${on(1)}"><rect x="180" y="40" width="90" height="90" class="ua"/><path d="M210 40v90M240 40v90M180 70h90M180 100h90" class="ugl"/><text x="225" y="148" text-anchor="middle" class="dl2">area: cm²</text></g>
- <g class="ug${on(2)}"><path d="M330 60l30-25h80v75l-30 25h-80z" class="ua"/><path d="M330 60h80v75M410 60l30-25" class="ugl"/><text x="385" y="148" text-anchor="middle" class="dl2">volume: cm³</text></g>`,'Length, area and volume units')}
+ <g class="ug${on(2)}"><path d="M330 60l30-25h80v75l-30 25h-80z" class="ua"/><path d="M330 60h80v75M410 60l30-25" class="ugl"/><text x="385" y="148" text-anchor="middle" class="dl2">volume: cm³</text></g>`,['A line segment measured in centimeters','A square of unit squares measured in square centimeters','A cube measured in cubic centimeters'][k])}
 const keyRow=(keys,on,disp)=>`<div class="kdisp">${esc(disp)}</div><div class="krow">${keys.map((k,i)=>`<span class="ky${i===on?' on':''}${i<on?' dn':''}${k==='π'?' pi':''}">${k}</span>`).join('')}</div>`;
 
 const VIS={
