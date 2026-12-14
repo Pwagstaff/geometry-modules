@@ -85,6 +85,7 @@ $('#uf').addEventListener('submit',async e=>{e.preventDefault();const email=$('#
  catch(err){m.className='msg bad';m.textContent='Couldn\'t check right now. Check your internet and try again.'}});
 $('#relock').addEventListener('click',()=>{U=null;try{localStorage.removeItem('geo-unlock')}catch(e){}draw();$('#ue').focus()});
 draw();
+addEventListener('hashchange',()=>location.reload());
 }
 </script>
 </body>
