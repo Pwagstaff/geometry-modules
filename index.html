@@ -38,6 +38,7 @@ main{padding-block:32px 48px}
 .row button{min-height:46px;padding:0 20px;border-radius:10px;border:0;background:var(--pre);color:light-dark(#fff,#0e1116);cursor:pointer}
 .link{background:none;border:0;color:var(--pre);text-decoration:underline;cursor:pointer;padding:0}
 .msg{font-weight:700;margin-top:8px}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.pvb{margin:0 0 22px;padding:12px 16px;border-radius:12px;border:1.5px dashed light-dark(#b0107c,#ff6fd1);background:color-mix(in srgb,light-dark(#b0107c,#ff6fd1) 6%,var(--bg));font-size:16px}
 .note{margin-top:28px;padding:14px 18px;background:var(--panel);border-radius:12px;font-size:16px}
 @media(max-width:560px){.card{grid-template-columns:8px minmax(0,1fr);padding-right:16px}.card .go,.card .soon,.card .lock{grid-column:2}}
 </style>
@@ -48,6 +49,7 @@ main{padding-block:32px 48px}
 <p>Work through a unit at your own pace: watch short lessons, try problems, and explain your thinking. Start with Unit 0. Your teacher reviews your work before your grade is final.</p>
 </div></header>
 <main class="band"><div class="wrap">
+<p class="pvb" id="pvb" hidden><b>Teacher preview.</b> Every unit is open, and each link opens in preview mode with the jump-to-any-page menu. Nothing is sent to your sheet.</p>
 <section class="unlock" id="unlock" aria-labelledby="ulh">
  <div id="locked">
   <h2 id="ulh">Unlock the unit modules</h2>
@@ -71,9 +73,10 @@ const UNITS=[
  {n:'Unit 4: Trigonometry and the Coordinate Plane',d:'',c:'--sD'}];
 const $=s=>document.querySelector(s);
 const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const PV=location.hash==='#preview';
 let U=null;try{U=JSON.parse(localStorage.getItem('geo-unlock')||'null')}catch(e){}
-function draw(){const on=!!(U&&U.code);$('#locked').hidden=on;$('#open').hidden=!on;if(on)$('#uwho').textContent='Signed in as '+U.email+'.';
- $('#list').innerHTML=UNITS.map(u=>{const right=u.first?`<a class="go" href="${u.href}">Start Unit 0</a>`:!u.href?'<span class="soon">Coming soon</span>':on?`<a class="go" href="${u.href}">Start ${u.n.split(':')[0]}</a>`:`<span class="lock">${LOCK}Finish Unit 0</span>`;
+function draw(){const on=PV||!!(U&&U.code);if(PV){$('#unlock').hidden=true;$('#pvb').hidden=false}$('#locked').hidden=on;$('#open').hidden=!on;if(on)$('#uwho').textContent='Signed in as '+U.email+'.';
+ $('#list').innerHTML=UNITS.map(u=>{const hr=u.href+(PV?'#preview':'');const right=u.first?`<a class="go" href="${hr}">Start Unit 0</a>`:!u.href?'<span class="soon">Coming soon</span>':on?`<a class="go" href="${hr}">Start ${u.n.split(':')[0]}</a>`:`<span class="lock">${LOCK}Finish Unit 0</span>`;
   return`<li class="card${u.first?' first':''}" style="--c:var(${u.c})"><div><h2>${u.n}</h2>${u.d?`<p>${u.d}</p>`:''}</div>${right}</li>`}).join('')}
 $('#uf').addEventListener('submit',async e=>{e.preventDefault();const email=$('#ue').value.trim().toLowerCase(),code=$('#uc').value.trim().toUpperCase(),m=$('#um');m.className='msg';m.textContent='Checking…';
  try{const r=await fetch(ENDPOINT+'?action=verify&email='+encodeURIComponent(email)+'&code='+encodeURIComponent(code));const j=await r.json();
