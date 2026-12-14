@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Recording transcript test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#15181d,#e8ecf1);--muted:light-dark(#566070,#9aa5b2);--brand:light-dark(#1e40d8,#18298a);--pre:light-dark(#2049e0,#86a2ff);--me:light-dark(#c4380e,#ff8257);--panel:light-dark(#f4f6f9,#161c24);--edge:light-dark(#d3d9e1,#2b3440);--field:light-dark(#767f8c,#8a94a3);--ok:light-dark(#087a40,#43d58d);--bad:light-dark(#c4223b,#ff7083);--onc:light-dark(#fff,#0e1116)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Atkinson Hyperlegible Next',Verdana,sans-serif}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:760px;margin:0 auto}
+header{background:var(--brand);color:#fff;padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:24px}
+h1,h2{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(26px,4vw,34px)}header p{margin:8px 0 0;opacity:.92}
+main{padding-block:28px 48px}
+.card{padding:18px 20px;border:1.5px solid var(--edge);border-radius:14px;margin-top:16px}
+h2{font-size:20px}
+label{font-weight:700;display:block;margin-bottom:6px}
+select,textarea{font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1.5px solid var(--field);border-radius:9px;padding:8px 10px;width:100%}
+textarea{min-height:130px;line-height:1.5;resize:vertical}
+.rbtn{display:inline-flex;align-items:center;gap:10px;font:700 17px 'Atkinson Hyperlegible Next',Verdana,sans-serif;min-height:52px;padding:0 22px;border-radius:26px;border:0;background:var(--me);color:var(--onc);cursor:pointer;margin-top:14px}
+.rbtn i{width:14px;height:14px;border-radius:50%;background:var(--onc)}.rbtn.stop i{border-radius:2px}
+.rbtn:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--pre);outline-offset:2px}
+.time{font-weight:700;margin-left:12px;font-variant-numeric:tabular-nums}
+.live{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--panel);min-height:80px}
+.live .int{color:var(--muted)}
+audio{width:100%;margin-top:12px}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--pre);color:var(--onc);font-weight:700;text-decoration:none;margin-top:12px}
+.note{font-size:15px;color:var(--muted);margin:10px 0 0}
+.warn{padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--bad) 9%,var(--bg));border-left:5px solid var(--bad);margin-top:16px}
+.ok{color:var(--ok);font-weight:700}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap"><h1>Recording transcript test</h1><p>Try the live transcript before it goes into the modules. Nothing here is saved or sent to your sheet.</p></div></header>
+<main class="band"><div class="wrap">
+<div class="warn" id="nosr" hidden><b>This browser can't make a live transcript.</b> Try Chrome, Edge or Safari. Recording still works below.</div>
+<section class="card">
+ <h2>1. Choose a language</h2>
+ <label for="lang" style="margin-top:12px">Language you'll speak</label>
+ <select id="lang">
+  <option value="en-US">English</option><option value="es-US">Spanish (Español)</option><option value="uk-UA">Ukrainian (Українська)</option><option value="ru-RU">Russian (Русский)</option><option value="vi-VN">Vietnamese (Tiếng Việt)</option><option value="zh-CN">Chinese, Mandarin (中文)</option><option value="ar-SA">Arabic (العربية)</option><option value="pt-BR">Portuguese (Português)</option><option value="fr-FR">French (Français)</option>
+ </select>
+</section>
+<section class="card">
+ <h2>2. Record an explanation</h2>
+ <p class="note">Try something like: "I reflected point A over the y-axis, so the x-coordinate changed from 3 to negative 3 and the y stayed 5."</p>
+ <button class="rbtn" id="rec" type="button"><i></i><span>Start recording</span></button><span class="time" id="tm" aria-live="off"></span>
+ <div class="live" id="live" aria-live="polite"><span class="note">The transcript appears here as you speak.</span></div>
+ <audio id="aud" controls hidden></audio>
+ <p class="note" id="st" role="status"></p>
+</section>
+<section class="card">
+ <h2>3. Fix the transcript</h2>
+ <label for="tx">Transcript (students could correct mistakes here)</label>
+ <textarea id="tx" placeholder="Your words will appear here after recording."></textarea>
+ <a class="go" id="tr" href="https://translate.google.com/" target="_blank" rel="noopener">See it in English (Google Translate)</a>
+ <p class="note">In the modules, your sheet would translate this automatically, the same way it translates typed answers. This button just lets you check the translation now.</p>
+</section>
+</div></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR)$('#nosr').hidden=false;
+let rec=null,mr=null,chunks=[],finalT='',t0=0,tick=0,running=false,stream=null;
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function setBtn(on){$('#rec').classList.toggle('stop',on);$('#rec span').textContent=on?'Stop recording':'Start recording'}
+function showLive(interim){const l=$('#live');l.textContent='';const f=document.createElement('span');f.textContent=finalT;l.appendChild(f);if(interim){const i=document.createElement('span');i.className='int';i.textContent=' '+interim;l.appendChild(i)}if(!finalT&&!interim)l.innerHTML='<span class="note">Listening…</span>'}
+function updLink(){const lang=$('#lang').value.split('-')[0];$('#tr').href='https://translate.google.com/?sl='+(lang==='zh'?'zh-CN':lang)+'&tl=en&op=translate&text='+encodeURIComponent($('#tx').value)}
+$('#tx').addEventListener('input',updLink);$('#lang').addEventListener('change',updLink);
+async function start(){finalT='';chunks=[];$('#aud').hidden=true;$('#st').textContent='';
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){$('#st').textContent='The microphone is blocked. Allow microphone access for this page and try again.';return}
+ try{mr=new MediaRecorder(stream);mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};mr.onstop=()=>{const b=new Blob(chunks,{type:mr.mimeType||'audio/webm'});const a=$('#aud');a.src=URL.createObjectURL(b);a.hidden=false;stream.getTracks().forEach(t=>t.stop())};mr.start()}catch(e){$('#st').textContent='Recording isn\'t supported in this browser.'}
+ if(SR){rec=new SR();rec.lang=$('#lang').value;rec.continuous=true;rec.interimResults=true;
+  rec.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)finalT+=(finalT?' ':'')+r[0].transcript.trim();else interim+=r[0].transcript}showLive(interim)};
+  rec.onerror=e=>{if(e.error==='not-allowed')$('#st').textContent='Speech recognition was blocked. Allow the microphone and try again.';else if(e.error==='no-speech')$('#st').textContent='No speech heard yet. Keep talking, or check the microphone.';else if(e.error!=='aborted')$('#st').textContent='Transcript stopped ('+e.error+'). The recording itself is fine.'};
+  rec.onend=()=>{if(running){try{rec.start()}catch(x){}}};
+  try{rec.start()}catch(x){}showLive('')}
+ running=true;t0=Date.now();setBtn(true);tick=setInterval(()=>{$('#tm').textContent=fmt((Date.now()-t0)/1000)},250)}
+function stop(){running=false;clearInterval(tick);setBtn(false);if(rec){try{rec.stop()}catch(x){}}if(mr&&mr.state!=='inactive')mr.stop();
+ setTimeout(()=>{$('#tx').value=finalT;updLink();$('#st').innerHTML=finalT?'<span class="ok">Done.</span> Listen back, then compare the transcript with what you said.':'No transcript was made. Listen back to check the recording.'},400)}
+$('#rec').addEventListener('click',()=>running?stop():start());
+updLink();
+}
+</script>
+</body>
+</html>
