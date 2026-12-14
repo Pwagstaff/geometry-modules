@@ -285,6 +285,7 @@ a.btn.as{display:inline-flex;align-items:center;text-decoration:none}
 .frc>.frn{border-bottom:max(1.5px,.08em) solid currentColor;padding:0 .18em .04em}
 .frc>.frd{padding:.04em .18em 0}
 .frc>.sr,.fr>.sr{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap}
+.dot>.sr{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap}
 </style>
 
 <header class="top band">
@@ -333,7 +334,8 @@ const $=s=>document.querySelector(s);
 document.documentElement.lang='en';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MF=(a,b)=>`<span class="frc"><span class="frn">${a}</span><span class="sr"> over </span><span class="frd">${b}</span></span>`;
-const ax=h=>String(h).replace(/(^|[^\w.\/<])(\d+)\/(\d+)(?:(?![\w\/])|(?=[xy](?!\w)))/g,(_,p,a,b)=>p+MF(a,b)).replace(/→/g,'<span role="img" aria-label="maps to">→</span>').replace(/′/g,'<span role="img" aria-label=" prime">′</span>');
+const DOTS=h=>String(h).replace(/(^|>)([^<]*)/g,(m,a,t)=>a+t.replace(/·/g,'<span class="dot"><span aria-hidden="true">·</span><span class="sr"> times </span></span>'));
+const ax=h=>DOTS(String(h)).replace(/(^|[^\w.\/<])(\d+)\/(\d+)(?:(?![\w\/])|(?=[xy](?!\w)))/g,(_,p,a,b)=>p+MF(a,b)).replace(/→/g,'<span role="img" aria-label="maps to">→</span>').replace(/′/g,'<span role="img" aria-label=" prime">′</span>');
 const plain=h=>String(h).replace(/<[^>]+>/g,'');
 const sayTx=h=>plain(h).replace(/→/g,' maps to ').replace(/′/g,' prime').replace(/−/g,'minus ').replace(/(\d+)\/(\d+)/g,'$1 over $2 ').replace(/ +/g,' ');
 let liveT=0;const say=m=>{const l=$('#live');l.textContent='';clearTimeout(liveT);liveT=setTimeout(()=>{l.textContent=sayTx(m)},60)};

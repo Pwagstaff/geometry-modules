@@ -286,6 +286,7 @@ a.btn.as{display:inline-flex;align-items:center;text-decoration:none}
 .frc>.frn{border-bottom:max(1.5px,.08em) solid currentColor;padding:0 .18em .04em}
 .frc>.frd{padding:.04em .18em 0}
 .frc>.sr,.fr>.sr{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap}
+.dot>.sr{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap}
 .facts{list-style:none;padding:0!important;display:grid;gap:10px;margin-top:18px!important}
 .facts li{padding:12px 16px;border-left:5px solid var(--pre);background:var(--panel);border-radius:8px;margin:0!important}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:8px}
@@ -420,6 +421,7 @@ mark.hl:has(.fr){display:inline-block;padding:4px 6px;vertical-align:middle;line
 .nlg{stroke:var(--me);stroke-width:1;stroke-dasharray:2 3;opacity:.6}
 .res:has(.frc){display:inline-block;border-bottom:0;padding:2px 8px;border-radius:8px;background:color-mix(in srgb,var(--ok) 12%,transparent);box-shadow:inset 0 0 0 2px var(--ok)}
 .frc>.sr,.fr>.sr{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap}
+.dot>.sr{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap}
 </style>
 <header class="top band"><div class="wrap"><div class="hd"><div><h1>Unit 0: Getting ready</h1><p class="sub" id="sub">Start here</p></div></div>
 <div class="bar" aria-hidden="true"><i id="pgb" style="width:0"></i></div><div class="secrow"><div class="secs" id="secs"></div><div class="pgt" id="pgt"></div></div></div></header>
@@ -439,7 +441,8 @@ document.documentElement.lang='en';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plain=h=>String(h).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
 const MF=(a,b)=>`<span class="frc"><span class="frn">${a}</span><span class="sr"> over </span><span class="frd">${b}</span></span>`;
-const fx=h=>String(h).replace(/(^|[^\w.\/<"=])(\d+)\/(\d+)(?![\w\/"])/g,(_,p,a,b)=>p+MF(a,b)).replace(/π/g,'<span class="pi">π</span>');
+const DOTS=h=>String(h).replace(/(^|>)([^<]*)/g,(m,a,t)=>a+t.replace(/·/g,'<span class="dot"><span aria-hidden="true">·</span><span class="sr"> times </span></span>'));
+const fx=h=>DOTS(String(h)).replace(/(^|[^\w.\/<"=])(\d+)\/(\d+)(?![\w\/"])/g,(_,p,a,b)=>p+MF(a,b)).replace(/π/g,'<span class="pi">π</span>');
 const sayTx=h=>plain(h).replace(/−/g,'minus ').replace(/(\d+)\/(\d+)/g,'$1 over $2 ').replace(/→/g,' maps to ');
 let liveT=0;const say=m=>{const l=$('#live');l.textContent='';clearTimeout(liveT);liveT=setTimeout(()=>{l.textContent=sayTx(m)},60)};
 const focusH=()=>requestAnimationFrame(()=>{const h=document.querySelector('#page h2');if(h)h.focus()});
