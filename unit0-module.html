@@ -276,6 +276,9 @@ main.band{padding-bottom:96px}
 .fmc{overflow-y:auto;min-height:0;flex:1 1 auto;margin-right:-8px;padding-right:8px}
 .ckeys button.ck{font-size:15px}
 .ckeys .bk{width:24px;height:24px;display:block;margin:auto;position:static}
+
+.allm{display:inline-block;margin-bottom:8px;color:#fff;opacity:.9;font-size:14px;font-weight:700;text-decoration:none}.allm:hover{text-decoration:underline}.allm:focus-visible{outline:3px solid #fff;outline-offset:2px}
+a.btn.as{display:inline-flex;align-items:center;text-decoration:none}
 .facts{list-style:none;padding:0!important;display:grid;gap:10px;margin-top:18px!important}
 .facts li{padding:12px 16px;border-left:5px solid var(--pre);background:var(--panel);border-radius:8px;margin:0!important}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:8px}
@@ -390,14 +393,17 @@ mark.hl{background:color-mix(in srgb,var(--me) 16%,transparent);color:inherit;bo
 .fb2{height:10px;border-radius:5px;background:var(--panel);flex:1;max-width:60%}
 .fh{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:12px 14px;cursor:pointer}
 .fh:focus-visible{outline:3px solid var(--me);outline-offset:-3px}
-.fn{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--panel);color:var(--muted)}
-.fd .fn{background:color-mix(in srgb,var(--ok) 14%,var(--bg));color:var(--ok)}
-.fo .fn{background:var(--pre);color:var(--onc)}
+.fnum{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--panel);color:var(--muted)}
+.fd .fnum{background:color-mix(in srgb,var(--ok) 14%,var(--bg));color:var(--ok)}
+.fo .fnum{background:var(--pre);color:var(--onc)}
 .fd .fh b{font-weight:600}
 .fd2{padding:0 14px 14px 54px}.fd2 p{margin:0 0 12px!important}
 .fd2 .btn{min-height:40px}
 .fc{margin-top:14px}
 @media(prefers-reduced-motion:no-preference){.facts2 li.fo .fd2{animation:stin .3s ease-out}}
+
+.allm{display:inline-block;margin-bottom:8px;color:#fff;opacity:.9;font-size:14px;font-weight:700;text-decoration:none}.allm:hover{text-decoration:underline}.allm:focus-visible{outline:3px solid #fff;outline-offset:2px}
+a.btn.as{display:inline-flex;align-items:center;text-decoration:none}
 </style>
 <header class="top band"><div class="wrap"><div class="hd"><div><h1>Unit 0: Getting ready</h1><p class="sub" id="sub">Start here</p></div></div>
 <div class="bar" aria-hidden="true"><i id="pgb" style="width:0"></i></div><div class="secrow"><div class="secs" id="secs"></div><div class="pgt" id="pgt"></div></div></div></header>
@@ -656,8 +662,8 @@ const FACTS=[{t:'Passing a unit module earns 60% for that unit.',d:'It replaces 
  {t:'Unit 0 comes first.',d:'Finishing it unlocks the unit modules. If you\'re still learning more than 3 of its skills, you\'ll talk with your teacher first, so you\'re set up to succeed.',i:'0'}];
 function rAbout(){const n=Math.min(FACTS.length,Math.max(1,S.aboutN||1)),all=n>=FACTS.length;S.aboutOpen=S.aboutOpen??n-1;
  page(`<h2 tabindex="-1">How proficiency modules work</h2><p class="lead">Each unit of geometry has a proficiency module. It's another way to show you've learned the unit, at your own pace. Go through all ${FACTS.length} points.</p>
- <p class="meta fc" aria-live="polite">${n} of ${FACTS.length} read</p><ol class="facts2">${FACTS.map((f,k)=>k>=n?`<li class="fl" aria-hidden="true"><span class="fn">${k+1}</span><span class="fb2"></span></li>`:
-  `<li class="${k===S.aboutOpen?'fo':'fd'}"><button type="button" class="fh" data-act="fopen" data-k="${k}" aria-expanded="${k===S.aboutOpen}" id="fh${k}"><span class="fn">${k<n-1||all?'✓':k+1}</span><b>${esc(f.t)}</b></button>${k===S.aboutOpen?`<div class="fd2"><p>${esc(f.d)}</p>${k===n-1&&!all?`<button type="button" class="btn" data-act="fnext">Got it</button>`:''}</div>`:''}</li>`).join('')}</ol>`+nav(all));
+ <p class="meta fc" aria-live="polite">${n} of ${FACTS.length} read</p><ol class="facts2">${FACTS.map((f,k)=>k>=n?`<li class="fl" aria-hidden="true"><span class="fnum">${k+1}</span><span class="fb2"></span></li>`:
+  `<li class="${k===S.aboutOpen?'fo':'fd'}"><button type="button" class="fh" data-act="fopen" data-k="${k}" aria-expanded="${k===S.aboutOpen}" id="fh${k}"><span class="fnum">${k<n-1||all?'✓':k+1}</span><b>${esc(f.t)}</b></button>${k===S.aboutOpen?`<div class="fd2"><p>${esc(f.d)}</p>${k===n-1&&!all?`<button type="button" class="btn" data-act="fnext">Got it</button>`:''}</div>`:''}</li>`).join('')}</ol>`+nav(all));
  if(S.aboutFocus){const e=$('#fh'+S.aboutOpen);if(e)e.focus();S.aboutFocus=false}}
 function rExpect(){page(`<h2 tabindex="-1">What your teacher looks for</h2>
  <div class="two"><div><h3>Explanations</h3><p>Each section ends with a question about your thinking. Answer by voice or by typing, in English or your own language.</p><ul><li>Say what you did.</li><li>Use the numbers from your own problem.</li><li>Say why it works.</li></ul></div>
@@ -729,6 +735,8 @@ if(PREVIEW){const lab=s=>({welcome:'Welcome',about:'How proficiency modules work
  document.querySelector('main .wrap').prepend(bar);bar.querySelector('select').addEventListener('change',e=>go(+e.target.value));
  const r0=render;render=function(){r0();$('#pvsel').value=String(S.step)}}
 if(location.hash==='#qa-test')window.__u0={get S(){return S},item,SK,cur,STEPS,ansText};
+
+if(CONFIG.endpoint&&!PREVIEW){const a=document.createElement('a');a.className='allm';a.href='./';a.textContent='← All modules';document.querySelector('header .wrap').prepend(a)}
 
 /* ===== calculator ===== */
 let calcAns=0,calcLast=null,calcFr=false;

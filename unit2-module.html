@@ -275,6 +275,9 @@ main.band{padding-bottom:96px}
 .fmc{overflow-y:auto;min-height:0;flex:1 1 auto;margin-right:-8px;padding-right:8px}
 .ckeys button.ck{font-size:15px}
 .ckeys .bk{width:24px;height:24px;display:block;margin:auto;position:static}
+
+.allm{display:inline-block;margin-bottom:8px;color:#fff;opacity:.9;font-size:14px;font-weight:700;text-decoration:none}.allm:hover{text-decoration:underline}.allm:focus-visible{outline:3px solid #fff;outline-offset:2px}
+a.btn.as{display:inline-flex;align-items:center;text-decoration:none}
 </style>
 
 <header class="top band">
@@ -934,6 +937,22 @@ function workMatch(id,val,dp){if(!hasWork(id))return'none';if(val==null||!Number
 function wkStatus(id){const n=(S.calc&&S.calc[id]||[]).length,st=istate(id),ty=!!(st.work&&st.work.trim());return hasWork(id)?`✓ Work recorded${n?` (${n} calculator ${n===1?'entry':'entries'})`:''}${ty?(n?' and your typed setup':' (your typed setup)'):''}.`:'No work recorded yet.'}
 const workBox=(id,st)=>`<div class="workbox"><label for="wk"><b>Show your work.</b> Use the on-screen calculator, or type your setup here, like 6 ÷ 4.</label><input id="wk" value="${esc(st.work||'')}" autocomplete="off" spellcheck="false"><p id="wkst" class="wkst" aria-live="polite">${wkStatus(id)}</p></div>`;
 const workTag='<span class="tag wtag">Show your work</span>';
+
+/* ===== Unit 0 comes first (turns on UNIT0_FROM; teacher preview skips it) ===== */
+const UNIT0_FROM='2027-01-01';
+const u0ok=()=>{try{const u=JSON.parse(localStorage.getItem('geo-unlock')||'null');return!!(u&&u.code)}catch(e){return false}};
+const gateOn=()=>location.hash!=='#preview'&&!u0ok()&&(location.hash==='#gate-test'||(!!CONFIG.endpoint&&new Date()>=new Date(UNIT0_FROM+'T00:00:00')));
+function showGate(){const pg=$('#page');$('#stage').hidden=true;pg.hidden=false;
+ pg.innerHTML=`<h2 tabindex="-1">Start with Unit 0</h2><p class="lead">Before this module, finish <b>Unit 0: Getting ready</b>. It explains how the proficiency modules work and checks the math skills you'll need. When you finish, you get an unlock code.</p><div class="btns"><a class="btn as" href="unit0-module.html">Go to Unit 0</a></div>
+ <h3>Already finished Unit 0?</h3><p>Enter your school email and unlock code. You only need to do this once on each device.</p><form id="gf"><label for="ge">School email</label><input id="ge" type="email" autocomplete="email" required><label for="gc">Unlock code</label><input id="gc" autocomplete="off" placeholder="ABC-123" required><div class="btns"><button class="btn" type="submit">Unlock</button></div><p class="need" id="gm" role="status"></p></form>`;
+ requestAnimationFrame(()=>{const h=pg.querySelector('h2');if(h)h.focus()});
+ $('#gf').addEventListener('submit',async e=>{e.preventDefault();const em=$('#ge').value.trim().toLowerCase(),cd=$('#gc').value.trim().toUpperCase(),m=$('#gm');
+  if(!CONFIG.endpoint){m.textContent='Preview only: codes can be checked on the live site.';return}m.textContent='Checking…';
+  try{const r=await fetch(CONFIG.endpoint+'?action=verify&email='+encodeURIComponent(em)+'&code='+encodeURIComponent(cd));const j=await r.json();
+   if(j.ok){try{localStorage.setItem('geo-unlock',JSON.stringify({email:em,code:cd}))}catch(x){}render()}else m.textContent='That code doesn\'t match that email. Check both, or ask your teacher.'}
+  catch(x){m.textContent='Couldn\'t check right now. Check your internet and try again.'}})}
+{const r1=render;render=function(){r1.apply(this,arguments);if(cur().type==='welcome'&&gateOn())showGate()}}
+if(CONFIG.endpoint&&location.hash!=='#preview'){const a=document.createElement('a');a.className='allm';a.href='./';a.textContent='← All modules';document.querySelector('header .wrap').prepend(a)}
 
 /* ===== teacher preview: add #preview to the link ===== */
 if(location.hash==='#preview'){CONFIG.endpoint='';
