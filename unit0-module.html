@@ -281,6 +281,11 @@ main.band{padding-bottom:96px}
 a.btn.as{display:inline-flex;align-items:center;text-decoration:none}
 
 .cout.pv{color:var(--muted);font-weight:500}
+
+.frc{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.9em;line-height:1.12;margin:0 .12em;text-align:center;white-space:nowrap}
+.frc>.frn{border-bottom:max(1.5px,.08em) solid currentColor;padding:0 .18em .04em}
+.frc>.frd{padding:.04em .18em 0}
+.frc>.sr,.fr>.sr{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap}
 .facts{list-style:none;padding:0!important;display:grid;gap:10px;margin-top:18px!important}
 .facts li{padding:12px 16px;border-left:5px solid var(--pre);background:var(--panel);border-radius:8px;margin:0!important}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:8px}
@@ -408,12 +413,13 @@ mark.hl{background:color-mix(in srgb,var(--me) 16%,transparent);color:inherit;bo
 a.btn.as{display:inline-flex;align-items:center;text-decoration:none}
 
 .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 2px}
-.fr>span{padding:0 6px}.fr>span+span{border-top:2.5px solid currentColor}
+.fr>span{padding:0 6px}.fr>span:last-child{border-top:2.5px solid currentColor}
 .xc{position:relative;display:inline-block;color:var(--muted)}
 .xc::after{content:'';position:absolute;left:-3px;right:-3px;top:50%;border-top:3px solid var(--bad);transform:rotate(-20deg)}
 mark.hl:has(.fr){display:inline-block;padding:4px 6px;vertical-align:middle;line-height:1}
 .nlg{stroke:var(--me);stroke-width:1;stroke-dasharray:2 3;opacity:.6}
-.res:has(math){display:inline-block;border-bottom:0;padding:2px 8px;border-radius:8px;background:color-mix(in srgb,var(--ok) 12%,transparent);box-shadow:inset 0 0 0 2px var(--ok)}
+.res:has(.frc){display:inline-block;border-bottom:0;padding:2px 8px;border-radius:8px;background:color-mix(in srgb,var(--ok) 12%,transparent);box-shadow:inset 0 0 0 2px var(--ok)}
+.frc>.sr,.fr>.sr{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap}
 </style>
 <header class="top band"><div class="wrap"><div class="hd"><div><h1>Unit 0: Getting ready</h1><p class="sub" id="sub">Start here</p></div></div>
 <div class="bar" aria-hidden="true"><i id="pgb" style="width:0"></i></div><div class="secrow"><div class="secs" id="secs"></div><div class="pgt" id="pgt"></div></div></div></header>
@@ -432,7 +438,7 @@ const $=s=>document.querySelector(s);
 document.documentElement.lang='en';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plain=h=>String(h).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
-const MF=(a,b)=>`<math><mfrac><mn>${a}</mn><mn>${b}</mn></mfrac></math>`;
+const MF=(a,b)=>`<span class="frc"><span class="frn">${a}</span><span class="sr"> over </span><span class="frd">${b}</span></span>`;
 const fx=h=>String(h).replace(/(^|[^\w.\/<"=])(\d+)\/(\d+)(?![\w\/"])/g,(_,p,a,b)=>p+MF(a,b)).replace(/π/g,'<span class="pi">π</span>');
 const sayTx=h=>plain(h).replace(/−/g,'minus ').replace(/(\d+)\/(\d+)/g,'$1 over $2 ').replace(/→/g,' maps to ');
 let liveT=0;const say=m=>{const l=$('#live');l.textContent='';clearTimeout(liveT);liveT=setTimeout(()=>{l.textContent=sayTx(m)},60)};
@@ -476,14 +482,14 @@ const NLX=[{t:'5 + (−8)',a:5,b:-8,op:'+',c:'Start at 5. Adding −8 means move
  {t:'−3 + (−5)',a:-3,b:-5,op:'+',c:'Start at −3. Adding −5 means move 5 left. You land on −8.'}];
 /* ===== step-by-step visuals for lessons ===== */
 const MK=s=>`<mark class="hl">${s}</mark>`, RS=s=>`<span class="res">${s}</span>`;
-const FR=(t,b)=>`<span class="fr"><span>${t}</span><span>${b}</span></span>`,XC=s=>`<span class="xc">${s}</span>`;
+const FR=(t,b)=>`<span class="fr"><span>${t}</span><span class="sr"> over </span><span>${b}</span></span>`,XC=s=>`<span class="xc">${s}</span>`;
 const EX=s=>`<div class="stx">${fx(s)}</div>`;
 const ORDER=['Parentheses','Exponents','Multiply and divide','Add and subtract'];
 const strip=o=>`<ol class="ostrip">${ORDER.map((t,i)=>`<li class="${i===o?'on':i<o?'dn':''}">${t}</li>`).join('')}</ol>`;
 function stepperHTML(exs){return`<div class="nl st"><div class="nlhd"><div class="nlx" role="group" aria-label="Choose an example">${exs.length>1?exs.map((e,i)=>`<button type="button" data-sx="${i}" aria-pressed="${i===0}">${fx(e.t)}</button>`).join(''):`<span class="stt">${fx(exs[0].t)}</span>`}</div><button type="button" class="nlplay" id="stp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>Play</button></div>
  <div class="stv" id="stv" aria-hidden="true"></div><div class="stc"><button type="button" class="stnav" id="stb" aria-label="Previous step">‹</button><span class="stdots" id="std"></span><button type="button" class="stnav" id="stn" aria-label="Next step">›</button></div><p class="stcap" id="stcap" aria-live="polite"></p></div>`}
 function stAlt(v){const parts=[];
- v.querySelectorAll('.stx').forEach(e=>{const c=e.cloneNode(true);c.querySelectorAll('.xc').forEach(x=>{x.textContent=' ('+x.textContent.trim()+', canceled) '});c.querySelectorAll('mfrac').forEach(m=>m.replaceWith(' '+m.children[0].textContent+' over '+m.children[1].textContent+' '));c.querySelectorAll('.fr').forEach(f=>{f.textContent=' ('+f.children[0].textContent.trim()+') over ('+f.children[1].textContent.trim()+') '});c.querySelectorAll('mark').forEach(m=>{m.textContent=' [highlighted: '+m.textContent.trim()+'] '});parts.push(c.textContent.replace(/\s+/g,' ').trim())});
+ v.querySelectorAll('.stx').forEach(e=>{const c=e.cloneNode(true);c.querySelectorAll('.xc').forEach(x=>{x.textContent=' ('+x.textContent.trim()+', canceled) '});c.querySelectorAll('.frc').forEach(m=>m.replaceWith(' '+m.children[0].textContent.trim()+' over '+m.children[2].textContent.trim()+' '));c.querySelectorAll('.fr').forEach(f=>{f.textContent=' ('+f.children[0].textContent.trim()+') over ('+f.children[2].textContent.trim()+') '});c.querySelectorAll('mark').forEach(m=>{m.textContent=' [highlighted: '+m.textContent.trim()+'] '});parts.push(c.textContent.replace(/\s+/g,' ').trim())});
  const on=v.querySelector('.ostrip li.on');if(on)parts.push('Now: '+on.textContent);
  v.querySelectorAll('.digs').forEach(d=>parts.push('Digits '+[...d.querySelectorAll('.dg,.dpt')].map(g=>g.classList.contains('dpt')?'point':g.querySelector('b').textContent+(g.classList.contains('t')?' (rounding place)':'')+(g.classList.contains('n')?' (next digit)':'')).join(', ')));
  v.querySelectorAll('svg[aria-label]').forEach(x=>parts.push(x.getAttribute('aria-label')));
@@ -533,7 +539,7 @@ const VIS={
   {t:'(8 − 3)² · 2',s:[{h:EX('(8 − 3)² · 2')+strip(-1),c:'This one has parentheses, so they come first.'},{h:EX(`(${MK('8 − 3')})² · 2`)+strip(0),c:'Parentheses: <span class="m">8 − 3 = 5</span>.'},{h:EX(`${MK('5²')} · 2`)+strip(1),c:'Exponent: <span class="m">5² = 25</span>.'},{h:EX(MK('25 · 2'))+strip(2),c:'Multiply: <span class="m">25 · 2 = 50</span>.'},{h:EX(RS('50'))+strip(4),c:'Done: <span class="m">(8 − 3)² · 2 = 50</span>.'}]},
   {t:'20 − 12 ÷ 4 + 1',s:[{h:EX('20 − 12 ÷ 4 + 1')+strip(-1),c:'No parentheses or exponents. Look for multiply or divide.'},{h:EX(`20 − ${MK('12 ÷ 4')} + 1`)+strip(2),c:'Divide before subtracting: <span class="m">12 ÷ 4 = 3</span>.'},{h:EX(`${MK('20 − 3')} + 1`)+strip(3),c:'Add and subtract from left to right: <span class="m">20 − 3 = 17</span> first.'},{h:EX(MK('17 + 1'))+strip(3),c:'Then <span class="m">17 + 1 = 18</span>.'},{h:EX(RS('18'))+strip(4),c:'Done: <span class="m">20 − 12 ÷ 4 + 1 = 18</span>.'}]}],
  rnd:[roundSteps('12.47',1),roundSteps('3.142',2),roundSteps('8.6',0)],
- frac:[{t:'Simplify 12/16',s:[{h:EX('12/16')+svgW(440,56,bars(12,16,'12/16'),'12 of 16 parts shaded'),c:'12 of 16 equal parts are shaded.'},{h:`<div class="stx"><math><mfrac><mrow><mn>12</mn><mo class="hm">÷</mo><mn class="hm">4</mn></mrow><mrow><mn>16</mn><mo class="hm">÷</mo><mn class="hm">4</mn></mrow></mfrac></math></div>`,c:'4 goes into both 12 and 16, so divide the top and the bottom by 4.'},{h:EX(RS('3/4'))+svgW(440,56,bars(3,4,'3/4'),'3 of 4 parts shaded'),c:'<span class="m">12/16 = 3/4</span>. Same amount shaded, just bigger pieces.'}]},
+ frac:[{t:'Simplify 12/16',s:[{h:EX('12/16')+svgW(440,56,bars(12,16,'12/16'),'12 of 16 parts shaded'),c:'12 of 16 equal parts are shaded.'},{h:`<div class="stx">${MF('12 <span class="hm">÷ 4</span>','16 <span class="hm">÷ 4</span>')}</div>`,c:'4 goes into both 12 and 16, so divide the top and the bottom by 4.'},{h:EX(RS('3/4'))+svgW(440,56,bars(3,4,'3/4'),'3 of 4 parts shaded'),c:'<span class="m">12/16 = 3/4</span>. Same amount shaded, just bigger pieces.'}]},
   {t:'1/3 · 27',s:[{h:EX('1/3 · 27'),c:'Taking 1/3 of 27 means splitting 27 into 3 equal groups.'},{h:svgW(420,90,[0,1,2].map(g=>Array.from({length:9},(_,k)=>`<circle cx="${30+g*135+(k%3)*30}" cy="${20+Math.floor(k/3)*25}" r="9" class="${g===0?'bf':'be'}"/>`).join('')).join(''),'27 dots in 3 groups of 9'),c:'3 groups of 9. One group is shaded.'},{h:EX(`1/3 · 27 = 27 ÷ 3 = ${RS('9')}`),c:'Multiplying by 1/3 is the same as dividing by 3.'}]}],
  sub:[{t:'A = 1/2 · b · h',s:[{h:EX('A = 1/2 · b · h')+`<p class="giv">b = 10, h = 6</p>`,c:'Write the formula and what you know.'},{h:EX(`A = 1/2 · ${MK('(10)')} · ${MK('(6)')}`),c:'Replace each letter with its number.'},{h:EX(`A = 1/2 · ${MK('60')}`),c:'Multiply: <span class="m">10 · 6 = 60</span>.'},{h:EX(`A = ${RS('30')}`),c:'Half of 60 is <span class="m">30</span>.'}]},
   {t:'V = l · w · h',s:[{h:EX('V = l · w · h')+`<p class="giv">l = 4, w = 3, h = 5</p>`,c:'Write the formula and what you know.'},{h:EX(`V = ${MK('(4)')} · ${MK('(3)')} · ${MK('(5)')}`),c:'Replace each letter with its number.'},{h:EX(`V = ${MK('12')} · 5`),c:'Multiply left to right: <span class="m">4 · 3 = 12</span>.'},{h:EX(`V = ${RS('60')}`),c:'<span class="m">12 · 5 = 60</span>.'}]},
