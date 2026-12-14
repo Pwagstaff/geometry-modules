@@ -75,7 +75,7 @@ const $=s=>document.querySelector(s);
 const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 const PV=location.hash==='#preview';
 let U=null;try{U=JSON.parse(localStorage.getItem('geo-unlock')||'null')}catch(e){}
-function draw(){const on=PV||!!(U&&U.code);if(PV){$('#unlock').hidden=true;$('#pvb').hidden=false}$('#locked').hidden=on;$('#open').hidden=!on;if(on)$('#uwho').textContent='Signed in as '+U.email+'.';
+function draw(){const on=PV||!!(U&&U.code);if(PV){$('#unlock').hidden=true;$('#pvb').hidden=false}$('#locked').hidden=on;$('#open').hidden=!on||PV;if(on&&U)$('#uwho').textContent='Signed in as '+U.email+'.';
  $('#list').innerHTML=UNITS.map(u=>{const hr=u.href+(PV?'#preview':'');const right=u.first?`<a class="go" href="${hr}">Start Unit 0</a>`:!u.href?'<span class="soon">Coming soon</span>':on?`<a class="go" href="${hr}">Start ${u.n.split(':')[0]}</a>`:`<span class="lock">${LOCK}Finish Unit 0</span>`;
   return`<li class="card${u.first?' first':''}" style="--c:var(${u.c})"><div><h2>${u.n}</h2>${u.d?`<p>${u.d}</p>`:''}</div>${right}</li>`}).join('')}
 $('#uf').addEventListener('submit',async e=>{e.preventDefault();const email=$('#ue').value.trim().toLowerCase(),code=$('#uc').value.trim().toUpperCase(),m=$('#um');m.className='msg';m.textContent='Checking…';
