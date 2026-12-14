@@ -413,6 +413,7 @@ a.btn.as{display:inline-flex;align-items:center;text-decoration:none}
 .xc::after{content:'';position:absolute;left:-3px;right:-3px;top:50%;border-top:3px solid var(--bad);transform:rotate(-20deg)}
 mark.hl:has(.fr){display:inline-block;padding:4px 6px;vertical-align:middle;line-height:1}
 .nlg{stroke:var(--me);stroke-width:1;stroke-dasharray:2 3;opacity:.6}
+.res:has(math){display:inline-block;border-bottom:0;padding:2px 8px;border-radius:8px;background:color-mix(in srgb,var(--ok) 12%,transparent);box-shadow:inset 0 0 0 2px var(--ok)}
 </style>
 <header class="top band"><div class="wrap"><div class="hd"><div><h1>Unit 0: Getting ready</h1><p class="sub" id="sub">Start here</p></div></div>
 <div class="bar" aria-hidden="true"><i id="pgb" style="width:0"></i></div><div class="secrow"><div class="secs" id="secs"></div><div class="pgt" id="pgt"></div></div></div></header>
@@ -586,7 +587,7 @@ const SKILLS=[
   const dig=String(x.toFixed(3)).replace('.','');return N({html:`Round <span class="m">${x.toFixed(3)}</span> to ${nm}.`,ans:a,why:`Look at the digit just after the place you are rounding to. 5 or more rounds up; 4 or less stays. ${x.toFixed(3)} rounds to ${a.toFixed(d)}.`,exact:a.toFixed(d)})},
  lesson:`<p>Find the place you're rounding to, then look at <b>the next digit to the right</b>:</p><ul><li><b>5 or more:</b> round up. <span class="m">12.47</span> to the nearest tenth → <span class="m">12.5</span></li><li><b>4 or less:</b> keep it. <span class="m">12.43</span> → <span class="m">12.4</span></li></ul><p>Places: in <span class="m">3.<u>1</u><u>4</u>6</span>, the 1 is the <b>tenths</b> place and the 4 is the <b>hundredths</b> place.</p><p class="tip">Round only at the end. Keep all the digits on the calculator until the final answer.</p>`},
 {id:'frac',sec:'A',title:'Fractions',for:'Scale factors, ½ in triangle area, ⅓ in cone volume',
- gen(r){if(r()<.5){const q=pick(r,[2,3,4,5,6]),p=ri(r,1,q*2);if(gcd(p,q)!==1)return this.gen(r);const k=ri(r,2,5);return{kind:'frac',html:`Write <span class="m">${p*k}/${q*k}</span> in simplest form.`,ans:[p,q],why:`Divide the top and bottom by ${k}: ${p*k} ÷ ${k} = ${p} and ${q*k} ÷ ${k} = ${q}. So ${p*k}/${q*k} = ${q===1?p:p+'/'+q}.`,hint:'Type it like 3/4.'}}
+ gen(r,slot){const simp=slot==null?r()<.5:slot<10?slot===0:(slot-10)%2===0;if(simp){const q=pick(r,[2,3,4,5,6]),p=ri(r,1,q*2);if(gcd(p,q)!==1)return this.gen(r,slot);const k=ri(r,2,5);return{kind:'frac',html:`Write <span class="m">${p*k}/${q*k}</span> in simplest form.`,ans:[p,q],why:`Divide the top and bottom by ${k}: ${p*k} ÷ ${k} = ${p} and ${q*k} ÷ ${k} = ${q}. So ${p*k}/${q*k} = ${q===1?p:p+'/'+q}.`,hint:'Type it like 3/4.'}}
   const n=pick(r,[2,3,4]),m=n*ri(r,2,9);return N({html:`What is <span class="m">1/${n} · ${m}</span>?`,ans:m/n,why:`Multiplying by 1/${n} is the same as dividing by ${n}: ${m} ÷ ${n} = ${m/n}.`})},
  lesson:`<p><b>Simplest form:</b> divide the top and bottom by the biggest number that goes into both. <span class="m">12/16</span>: both divide by 4, so <span class="m">12/16 = 3/4</span>.</p><p><b>Multiplying by a unit fraction</b> like 1/2 or 1/3 is the same as dividing: <span class="m">1/3 · 27 = 27 ÷ 3 = 9</span>.</p><p class="tip">The calculator's Fraction ↔ decimal button turns 0.75 into 3/4 for you.</p>`},
 {id:'sub',sec:'B',title:'Using a formula',for:'Area, volume, surface area and density',
@@ -636,7 +637,7 @@ const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}};
 if(PREVIEW&&!S.seed){S.name='Teacher preview';S.email='preview@example.org';S.seed=crypto.getRandomValues(new Uint32Array(1))[0];S.start=Date.now();S.attempt='PREVIEW'}
 const cur=()=>STEPS[S.step];
 const R=id=>S.res[id]||(S.res[id]={pre:['',''],preOk:null,prac:[],right:0,n:0,shown:false});
-const item=(id,slot)=>{const k=SK[id];return k.gen(mul(S.seed+k.ix*7919+slot*104729))};
+const item=(id,slot)=>{const k=SK[id];return k.gen(mul(S.seed+k.ix*7919+slot*104729),slot)};
 const MOVE_AFTER=4,MAX_MOVED=3;
 const stillL=()=>SKILLS.filter(k=>{const r=S.res[k.id];return r&&r.preOk===false&&r.right<2});
 const skipped=s=>(s.type==='learn'||s.type==='prac')&&S.res[s.sk]&&S.res[s.sk].preOk===true;
