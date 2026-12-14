@@ -287,6 +287,7 @@ a.btn.as{display:inline-flex;align-items:center;text-decoration:none}
 .frc>.frd{padding:.04em .18em 0}
 .frc>.sr,.fr>.sr{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap}
 .dot>.sr{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap}
+.clearbox{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
 .facts{list-style:none;padding:0!important;display:grid;gap:10px;margin-top:18px!important}
 .facts li{padding:12px 16px;border-left:5px solid var(--pre);background:var(--panel);border-radius:8px;margin:0!important}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:8px}
@@ -444,6 +445,10 @@ mark.hl:has(.fr){display:inline-block;padding:4px 6px;vertical-align:middle;line
 .ut2{fill:none;stroke:var(--me);stroke-width:1.5;stroke-dasharray:5 4;opacity:.7}
 .tri-static{display:none}
 @media(prefers-reduced-motion:reduce){.tri-anim{display:none}.tri-static{display:inline}}
+
+.clearbox{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+#cf label{display:block;font-weight:700;margin-bottom:6px}
+#cf input{font:inherit;font-size:20px;letter-spacing:.08em;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:min(100%,12em)}
 </style>
 <header class="top band"><div class="wrap"><div class="hd"><div><h1>Unit 0: Getting ready</h1><p class="sub" id="sub">Start here</p></div></div>
 <div class="bar" aria-hidden="true"><i id="pgb" style="width:0"></i></div><div class="secrow"><div class="secs" id="secs"></div><div class="pgt" id="pgt"></div></div></div></header>
@@ -460,6 +465,11 @@ const PREVIEW=location.hash==='#preview';if(PREVIEW)CONFIG.endpoint='';
 
 const $=s=>document.querySelector(s);
 document.documentElement.lang='en';
+const SCHOOL_DOMAIN='mewebacademy.org';
+const schoolOK=em=>!CONFIG.endpoint||new RegExp('^[^@\\s]+@([a-z0-9-]+\\.)*'+SCHOOL_DOMAIN.replace(/\./g,'\\.')+'$','i').test(String(em||'').trim());
+const SCHOOL_MSG='Use your school email address (it ends in '+SCHOOL_DOMAIN+').';
+function clearDevice(){try{Object.keys(localStorage).filter(k=>/^(u\d+mod|geo-)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}try{sessionStorage.clear()}catch(e){}}
+let clearArm=false;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plain=h=>String(h).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
 const MF=(a,b)=>`<span class="frc"><span class="frn">${a}</span><span class="sr"> over </span><span class="frd">${b}</span></span>`;
@@ -686,7 +696,7 @@ STEPS.push({type:'finish'});
 
 /* ===== state ===== */
 const SKEY='u0mod-v2'+(PREVIEW?'-preview':'');
-const fresh=()=>({name:'',email:'',seed:0,start:0,step:0,attempt:'',res:{},quick:{},sent:{},send:{},code:'',calc:{}});
+const fresh=()=>({name:'',email:'',seed:0,start:0,step:0,attempt:'',res:{},quick:{},sent:{},send:{},code:'',ready:false,emailed:false,calc:{}});
 let S=fresh();try{const v=JSON.parse(localStorage.getItem(SKEY)||'null');if(v&&v.res)S=Object.assign(fresh(),v)}catch(e){}
 const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}};
 if(PREVIEW&&!S.seed){S.name='Teacher preview';S.email='preview@example.org';S.seed=crypto.getRandomValues(new Uint32Array(1))[0];S.start=Date.now();S.attempt='PREVIEW'}
@@ -730,7 +740,7 @@ function render(){const s=cur();({welcome:rWelcome,about:rAbout,expect:rExpect,q
 function rWelcome(){page(`<h2 tabindex="-1">Start here</h2><p class="lead">Unit 0 gets you ready for the geometry proficiency modules. It explains how they work, then checks the math skills you'll need. Skip what you already know, and practice the rest.</p>
  <ul class="plan"><li><b>About 10 min</b><span>How proficiency works and what your teacher expects</span></li><li><b>11 skills</b><span>Two quick questions each. Get both right and you skip that skill. About 20 minutes if you know these skills, longer if you practice. That's OK.</span></li><li><b>Not graded</b><span>Finishing Unit 0 unlocks the unit modules.</span></li></ul>
  <form id="wf"><label for="wn">Your first and last name</label><input id="wn" autocomplete="name" value="${esc(S.name)}" required><label for="we">Your school email</label><input id="we" type="email" autocomplete="email" value="${esc(S.email)}" required><p class="note" id="wmsg"></p><div class="btns"><button class="btn" type="submit">${S.seed?'Continue':'Start'}</button></div></form>`);
- $('#wf').addEventListener('submit',e=>{e.preventDefault();const n=$('#wn').value.trim(),em=$('#we').value.trim().toLowerCase();if(n.split(/\s+/).length<2){$('#wmsg').textContent='Please type your first and last name.';return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$('#wmsg').textContent='Please type your full school email.';return}
+ $('#wf').addEventListener('submit',e=>{e.preventDefault();const n=$('#wn').value.trim(),em=$('#we').value.trim().toLowerCase();if(n.split(/\s+/).length<2){$('#wmsg').textContent='Please type your first and last name.';return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)||!schoolOK(em)){$('#wmsg').textContent=SCHOOL_MSG;return}
   if(!S.seed||S.email!==em){const seed=crypto.getRandomValues(new Uint32Array(1))[0];S=fresh();Object.assign(S,{name:n,email:em,seed,start:Date.now(),attempt:'U0-'+seed.toString(36).toUpperCase().padStart(7,'0')})}else S.name=n;save();go(S.step>0?S.step:1)})}
 const FACTS=[{t:'Passing a unit module earns 60% for that unit.',d:'It replaces all of that unit\'s assignments, quizzes and DBAs.',i:'60%'},
  {t:'You choose the units.',d:'Do just one, or all four. Each unit counts on its own.',i:'1–4'},
@@ -782,11 +792,21 @@ function sendStatus(sec){const e=$('#sst');if(!e)return;const st=S.send[sec];e.c
 function rFinish(){const code=S.code,last=SECS[SECS.length-1].id,allSent=SECS.every(x=>S.sent[x.id]),sl=stillL(),sig=sl.map(k=>k.id).join(','),need=!code&&S.needT&&S.finalSig===sig;
  const slList=sl.length?`<ul class="sl">${sl.map(k=>`<li><span>${esc(k.title)}</span><button class="btn2 sm" data-act="gopr" data-sk="${k.id}">Practice</button></li>`).join('')}</ul>`:'';
  let body;
- if(code)body=`<h2 tabindex="-1">You finished Unit 0!</h2><p class="lead">You're ready for the unit modules.</p><div class="codebox"><p>Your unlock code</p><p class="code">${esc(code)}</p><p class="note">Save this. ${CONFIG.endpoint?'It was also emailed to '+esc(S.email)+'. ':''}On another computer, enter your email and this code on the modules page to unlock the units.</p></div><div class="btns"><a class="btn as" href="./">Go to the modules page</a></div>`+(sl.length?`<h3>Still learning</h3><p>You can practice these anytime. They'll help in the unit modules.</p>${slList}`:'');
+ if(code)body=`<h2 tabindex="-1">You finished Unit 0!</h2><p class="lead">Units 1 to 4 are unlocked on this device.</p><div class="codebox"><p>Your unlock code</p><p class="code">${esc(code)}</p><p class="note">Keep the email with your code. On another computer, enter your school email and this code on the modules page to unlock the units there.</p></div><div class="btns"><a class="btn as" href="./">Go to the modules page</a></div>`+(sl.length?`<h3>Still learning</h3><p>You can practice these anytime. They'll help in the unit modules.</p>${slList}`:'');
+ else if(S.ready)body=`<h2 tabindex="-1">You finished Unit 0!</h2><p class="lead">${S.emailed?`We emailed your unlock code to <b>${esc(S.email)}</b>. Open your school email, then type the code here.`:`We couldn't email your unlock code. Ask your teacher for it, then type it here.`}</p><form id="cf" class="codebox"><label for="cfc">Unlock code</label><input id="cfc" autocomplete="one-time-code" placeholder="ABC-123" required><div class="btns"><button class="btn" type="submit">Unlock the units</button></div><p id="cfm" class="note" role="status"></p></form><p class="note">Can't find it? Check your spam folder, wait a minute, or ask your teacher.</p>`+(sl.length?`<h3>Still learning</h3><p>You can practice these anytime. They'll help in the unit modules.</p>${slList}`:'');
  else if(need)body=`<h2 tabindex="-1">Unit 0: almost there</h2><p class="lead">You moved on from ${sl.length} skills. Before you start the unit modules, talk with your teacher. They'll help you decide what comes next, and can unlock the units for you.</p><div class="callout"><b>Your teacher has been told</b> which skills you're still learning.</div><h3>Still learning</h3><p>Practicing these until you get two right also counts. If you get down to ${MAX_MOVED} or fewer, come back here and your code will unlock.</p>${slList}<p class="note">If your teacher gives you an unlock code, enter it with your email on the <a href="./">modules page</a>.</p>`;
  else body=`<h2 tabindex="-1">You finished Unit 0!</h2><p class="status ${allSent?'wait':'bad'}" id="fst">${allSent?'Checking in with your teacher…':'Some of your work hasn\'t reached your teacher yet. <button class="link" data-act="resendall">Try again</button>.'}</p>`;
- page(body+`<details><summary>All your skills</summary><ul>${SKILLS.map(k=>{const r=S.res[k.id]||{};return`<li>${esc(k.title)}: ${r.preOk?'tested out':skDone(k.id,r)?'practiced':'still learning'}</li>`}).join('')}</ul></details><div class="nav"><button class="btn2" data-act="back">Back</button></div>`);
- if(!code&&allSent&&S.finalSig!==sig&&S.send[last]!=='sending')sendSec(last,true)}
+ page(body+`<details><summary>All your skills</summary><ul>${SKILLS.map(k=>{const r=S.res[k.id]||{};return`<li>${esc(k.title)}: ${r.preOk?'tested out':skDone(k.id,r)?'practiced':'still learning'}</li>`}).join('')}</ul></details><div class="nav"><button class="btn2" data-act="back">Back</button></div>`+(PREVIEW?'':clearBox()));
+ wireFinish();
+ if(!code&&!S.ready&&allSent&&S.finalSig!==sig&&S.send[last]!=='sending')sendSec(last,true)}
+
+function clearBox(){const unsent=SECS.filter(x=>!S.sent[x.id]).length;return`<div class="clearbox"><h3>Using a shared computer?</h3><p>Your name, email, answers and unlock are saved in this browser. When you're done, clear them so the next person can't see your work.</p>${clearArm&&unsent?`<p class="status bad">${unsent} of your sections haven't reached your teacher yet. Clearing now would lose ${unsent===1?'it':'them'}.</p>`:''}<div class="btns"><button class="btn2" id="clrdev">${clearArm?'Click again to clear this device':'Clear my work from this device'}</button></div></div>`}
+function wireFinish(){const b=$('#clrdev');if(b)b.addEventListener('click',()=>{if(!clearArm){clearArm=true;b.closest('.clearbox').outerHTML=clearBox();wireFinish();$('#clrdev').focus();return}
+  clearArm=false;S=fresh();clearDevice();page(`<h2 tabindex="-1">Your work is cleared from this device</h2><p class="lead">Your name, email, answers and unlock are gone from this browser. Your teacher still has everything you sent.</p><div class="btns"><a class="btn as" href="./">All modules</a></div>`);clearDevice()});
+ const cf=$('#cf');if(cf)cf.addEventListener('submit',async e=>{e.preventDefault();const cd=$('#cfc').value.trim().toUpperCase(),m=$('#cfm');if(!cd){m.textContent='Type the code from your email.';return}m.textContent='Checking…';
+  try{const r=await fetch(CONFIG.endpoint+'?action=verify&email='+encodeURIComponent(S.email)+'&code='+encodeURIComponent(cd));const j=await r.json();
+   if(j.ok){S.code=cd;save();try{localStorage.setItem('geo-unlock',JSON.stringify({email:S.email,code:cd}))}catch(x){}render()}else m.textContent=j.error==='rate'?'Too many tries. Wait a few minutes, then try again.':'That code doesn\'t match. Check the code in your email and try again.'}
+  catch(x){m.textContent='Couldn\'t check right now. Check your internet and try again.'}})}
 
 /* ===== sending ===== */
 function itemsFor(sec){const out=[];let n=0;SKILLS.filter(k=>k.sec===sec).forEach(k=>{const r=S.res[k.id];if(!r)return;
@@ -797,7 +817,7 @@ async function sendSec(sec,final){final=final||sec===SECS[SECS.length-1].id;if(S
  const p={key:CONFIG.key,unit:CONFIG.unit,name:S.name,email:S.email,attempt:S.attempt,section:sec,startedAt:S.start,minutes:Math.round((Date.now()-S.start)/60000),outOf:0,items:S.sent[sec]?[]:itemsFor(sec),final:!!final,summary:summary(),moved:stillL().length,stillLearning:stillL().map(k=>k.title)};const sig=stillL().map(k=>k.id).join(',');
  S.send[sec]='sending';sendStatus(sec);
  if(!CONFIG.endpoint){S.send[sec]='demo';S.sent[sec]=true;if(final){S.finalSig=sig;if(stillL().length>MAX_MOVED)S.needT=true;else{S.needT=false;S.code='PREVIEW-CODE'}}save();sendStatus(sec);header();if(final&&cur().type==='finish')render();return}
- for(let i=0;i<3;i++){try{const r=await fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)});const j=await r.json();if(j.ok!==false){S.send[sec]='ok';S.sent[sec]=true;if(final){S.finalSig=sig;S.needT=!!j.needsTeacher}if(j.code){S.code=j.code;try{localStorage.setItem('geo-unlock',JSON.stringify({email:S.email,code:j.code}))}catch(e){}}save();sendStatus(sec);header();if(cur().type==='finish')render();return}}catch(e){}await new Promise(r=>setTimeout(r,1500))}
+ for(let i=0;i<3;i++){try{const r=await fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)});const j=await r.json();if(j.error==='school-email'||j.error==='rate')break;if(j.ok!==false){S.send[sec]='ok';S.sent[sec]=true;if(final){S.finalSig=sig;S.needT=!!j.needsTeacher;S.ready=!j.needsTeacher;S.emailed=!!j.emailed}save();sendStatus(sec);header();if(cur().type==='finish')render();return}}catch(e){}await new Promise(r=>setTimeout(r,1500))}
  S.send[sec]='fail';save();sendStatus(sec);if(cur().type==='finish'){const f=$('#fst');if(f){f.className='status bad';f.innerHTML='Your work hasn\'t reached your teacher yet. Check your internet, then <button class="link" data-act="resendall">try again</button>.'}}}
 
 /* ===== navigation ===== */
@@ -814,7 +834,7 @@ if(PREVIEW){const lab=s=>({welcome:'Welcome',about:'How proficiency modules work
  const bar=document.createElement('div');bar.className='pvbar';bar.innerHTML=`<label for="pvsel"><b>Teacher preview</b> · Jump to any page. Nothing here is sent.</label><select id="pvsel">${STEPS.map((s,i)=>`<option value="${i}">${i+1}. ${esc((s.sec?secT(s.sec)+' · ':'')+lab(s))}</option>`).join('')}</select>`;
  document.querySelector('main .wrap').prepend(bar);bar.querySelector('select').addEventListener('change',e=>go(+e.target.value));
  const r0=render;render=function(){r0();$('#pvsel').value=String(S.step)}}
-if(location.hash==='#qa-test')window.__u0={get S(){return S},item,SK,cur,STEPS,ansText};
+if(location.hash==='#qa-test')window.__u0={get S(){return S},item,SK,cur,STEPS,ansText,render,save};
 
 if(CONFIG.endpoint&&!PREVIEW){const a=document.createElement('a');a.className='allm';a.href='./';a.textContent='← All modules';document.querySelector('header .wrap').prepend(a)}
 

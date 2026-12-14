@@ -286,6 +286,7 @@ a.btn.as{display:inline-flex;align-items:center;text-decoration:none}
 .frc>.frd{padding:.04em .18em 0}
 .frc>.sr,.fr>.sr{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap}
 .dot>.sr{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap}
+.clearbox{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
 </style>
 
 <header class="top band">
@@ -767,7 +768,7 @@ function renderExplain(){t=1;const s=cur(),E=EXP[s.id],sec=SECS.find(x=>x.id===s
  else c+=`<button class="rbtn" data-act="rec" id="recb"><i></i>Record your answer</button>`;
  if(micErr&&!rec&&!mr)c+=`<p class="note">The microphone isn't available here, so type your answer below.</p>`;
  if(es.audio&&!rec&&!mr)c+=`<p class="note">You recorded an answer earlier, but it wasn't saved when you left the page. Please record it again or type it.</p>`;
- c+=`</div></div><label class="or" for="extext">Or type your answer</label><textarea id="extext" placeholder="Explain in your own words, using the numbers from your problem.">${esc(es.text)}</textarea><p class="note">Pasting is noted for your teacher. Your own words are best.</p><p class="need" id="exneed" aria-live="polite"></p>`;
+ c+=`</div></div><label class="or" for="extext">Or type your answer</label><textarea id="extext" maxlength="3000" placeholder="Explain in your own words, using the numbers from your problem.">${esc(es.text)}</textarea><p class="note">Pasting is noted for your teacher. Your own words are best.</p><p class="need" id="exneed" aria-live="polite"></p>`;
  c+=navHTML('Next',{dis:!exDone(s.id)});$('#pc').innerHTML=c;
  exGate();$('#player').hidden=true;$('#key').innerHTML=X?keyHTML([['pre','Original'],['tgt',`${X.who}’s answer`]]):it.kind==='frac'?'':keyHTML([['pre','Original'],['me','Your answer'],...(view.show?[['ok','Correct answer']]:[])]);describeItem()}
 async function startRec(id){try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||'';const chunks=[];mr=new MediaRecorder(stream,mime?{mimeType:mime}:{});
@@ -875,7 +876,7 @@ document.addEventListener('paste',e=>{if(e.target.id!=='extext')return;const es=
 document.addEventListener('drop',e=>{if(e.target.id!=='extext')return;const es=estate(cur().id),txt=(e.dataTransfer&&e.dataTransfer.getData('text'))||'';es.pasted+=txt.length;es.pastes++;save()});
 document.addEventListener('change',e=>{if(e.target.name==='hq'){S.howto=+e.target.value;save();$('#hqfb').innerHTML=hqFb(S.howto);document.querySelectorAll('#page .opt').forEach((o,i)=>o.classList.toggle('right',i===HQ.ans));return}if(e.target.name==='mc'){setAns(+e.target.value)}else if(e.target.id==='op'){lastOp=e.target.value;syncOp()}else if(e.target.id==='pop'){lastOp=e.target.value;$('#pptr').hidden=lastOp!=='tr'}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
- if(f.id==='wf'){const n=$('#wn').value.trim(),em=$('#we').value.trim();if(n.split(/\s+/).length<2){$('#werr').textContent='Please enter your first and last name.';$('#wn').focus();return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$('#werr').textContent='Please enter your school email address.';$('#we').focus();return}
+ if(f.id==='wf'){const n=$('#wn').value.trim(),em=$('#we').value.trim();if(n.split(/\s+/).length<2){$('#werr').textContent='Please enter your first and last name.';$('#wn').focus();return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)||!schoolOK(em)){$('#werr').textContent=SCHOOL_MSG;$('#we').focus();return}
   const seed=crypto.getRandomValues(new Uint32Array(1))[0];S=fresh();Object.assign(S,{name:n,email:em,seed,start:Date.now(),attempt:'U2-'+seed.toString(36).toUpperCase().padStart(7,'0')});enterAt=Date.now();go(1);return}
  if(f.id==='tp'){const m=/^\s*\(?\s*([-−–]?\d+)\s*,\s*([-−–]?\d+)\s*\)?\s*$/.exec($('#tpi').value);const h=$('#pc .hint');if(!m){if(h)h.textContent='Type a point like 3, −2.';return}const l=[num(m[1]),num(m[2])];if(Math.abs(l[0])>view.item.R||Math.abs(l[1])>view.item.R){if(h)h.textContent='That point is off the grid.';return}placePt(l);const ti=$('#tpi');if(ti){ti.value='';ti.focus()}}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&['ax','ay','fr','ra','rb'].includes(e.target.id)){e.preventDefault();const b=$('#chk');if(b&&!b.disabled)b.click()}});
@@ -884,7 +885,7 @@ $('#pp').addEventListener('click',()=>playing?pause():play());
 const ro=new ResizeObserver(()=>draw());ro.observe(fig);
 window.addEventListener('beforeunload',()=>{leaveStep();save()});
 if(S.seed&&S.step>0){S.resumeTo=S.step;S.step=0}
-if(location.hash==='#qa')window.__qa={get S(){return S},goto:i=>go(i),steps:()=>STEPS,items:()=>itemsFor(),cur:()=>cur(),answer:ok=>{const it=view.item;let v=it.kind==='rule'?{a:String(it.ans[0]),b:String(it.ans[1])}:it.kind==='point'?{x:String(it.ans[0]),y:String(it.ans[1])}:it.kind==='plot'?it.ans.map(q=>q.slice()):it.kind==='frac'?it.akey:it.kind==='seq'?it.steps.map(x=>({...x})):it.ans;if(!ok){v=it.kind==='rule'?{a:'0',b:'0'}:it.kind==='point'?{x:'0',y:'0'}:it.kind==='plot'?[[0,0],[1,0],[0,1]]:it.kind==='frac'?'99':it.kind==='seq'?[{op:'r180'}]:(it.ans+1)%4}setAns(v);renderCheck();drawItem()}};
+if(location.hash==='#qa-test')window.__qa={get S(){return S},goto:i=>go(i),steps:()=>STEPS,items:()=>itemsFor(),cur:()=>cur(),answer:ok=>{const it=view.item;let v=it.kind==='rule'?{a:String(it.ans[0]),b:String(it.ans[1])}:it.kind==='point'?{x:String(it.ans[0]),y:String(it.ans[1])}:it.kind==='plot'?it.ans.map(q=>q.slice()):it.kind==='frac'?it.akey:it.kind==='seq'?it.steps.map(x=>({...x})):it.ans;if(!ok){v=it.kind==='rule'?{a:'0',b:'0'}:it.kind==='point'?{x:'0',y:'0'}:it.kind==='plot'?[[0,0],[1,0],[0,1]]:it.kind==='frac'?'99':it.kind==='seq'?[{op:'r180'}]:(it.ans+1)%4}setAns(v);renderCheck();drawItem()}};
 
 /* ===== calculator ===== */
 let calcAns=0,calcLast=null,calcFr=false;
@@ -971,12 +972,28 @@ function showGate(){const pg=$('#page');$('#stage').hidden=true;pg.hidden=false;
  <h3>Already finished Unit 0?</h3><p>Enter your school email and unlock code. You only need to do this once on each device.</p><form id="gf"><label for="ge">School email</label><input id="ge" type="email" autocomplete="email" required><label for="gc">Unlock code</label><input id="gc" autocomplete="off" placeholder="ABC-123" required><div class="btns"><button class="btn" type="submit">Unlock</button></div><p class="need" id="gm" role="status"></p></form>`;
  requestAnimationFrame(()=>{const h=pg.querySelector('h2');if(h)h.focus()});
  $('#gf').addEventListener('submit',async e=>{e.preventDefault();const em=$('#ge').value.trim().toLowerCase(),cd=$('#gc').value.trim().toUpperCase(),m=$('#gm');
+  if(!schoolOK(em)){m.textContent=SCHOOL_MSG;return}
   if(!CONFIG.endpoint){m.textContent='Preview only: codes can be checked on the live site.';return}m.textContent='Checking…';
   try{const r=await fetch(CONFIG.endpoint+'?action=verify&email='+encodeURIComponent(em)+'&code='+encodeURIComponent(cd));const j=await r.json();
    if(j.ok){try{localStorage.setItem('geo-unlock',JSON.stringify({email:em,code:cd}))}catch(x){}render()}else m.textContent='That code doesn\'t match that email. Check both, or ask your teacher.'}
   catch(x){m.textContent='Couldn\'t check right now. Check your internet and try again.'}})}
 {const r1=render;render=function(){r1.apply(this,arguments);if(cur().type==='welcome'&&gateOn())showGate()}}
 if(CONFIG.endpoint&&location.hash!=='#preview'){const a=document.createElement('a');a.className='allm';a.href='./';a.textContent='← All modules';document.querySelector('header .wrap').prepend(a)}
+
+/* ===== school email, verified submissions, clearing a shared device ===== */
+const SCHOOL_DOMAIN='mewebacademy.org';
+const schoolOK=em=>!CONFIG.endpoint||new RegExp('^[^@\\s]+@([a-z0-9-]+\\.)*'+SCHOOL_DOMAIN.replace(/\./g,'\\.')+'$','i').test(String(em||'').trim());
+const SCHOOL_MSG='Use your school email address (it ends in '+SCHOOL_DOMAIN+').';
+const unlockFor=em=>{try{const u=JSON.parse(localStorage.getItem('geo-unlock')||'null');return u&&u.code&&String(u.email).toLowerCase()===String(em).trim().toLowerCase()?u.code:''}catch(e){return''}};
+{const pf0=payloadFor;payloadFor=async function(sec){const p=await pf0(sec);p.code=unlockFor(p.email);return p}}
+function clearDevice(){try{Object.keys(localStorage).filter(k=>/^(u\d+mod|geo-)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}try{sessionStorage.clear()}catch(e){}}
+let clearArm=false;
+function clearBoxHTML(unsent){return`<div class="clearbox"><h3>Using a shared computer?</h3><p>Your name, email and answers are saved in this browser. When you're done, clear them so the next person can't see your work.</p>${clearArm&&unsent?`<p class="status bad">${unsent} of your sections haven't reached your teacher yet. Clearing now would lose ${unsent===1?'it':'them'}.</p>`:''}<div class="btns"><button class="btn2" id="clrdev">${clearArm?'Click again to clear this device':'Clear my work from this device'}</button></div></div>`}
+function wireClear(unsentFn,after){const b=$('#clrdev');if(!b)return;b.addEventListener('click',()=>{if(!clearArm){clearArm=true;const box=b.closest('.clearbox');box.outerHTML=clearBoxHTML(unsentFn());wireClear(unsentFn,after);$('#clrdev').focus();return}
+ clearArm=false;clearDevice();after()})}
+function clearedPage(){$('#stage').hidden=true;const pg=$('#page');pg.hidden=false;pg.innerHTML=`<h2 tabindex="-1">Your work is cleared from this device</h2><p class="lead">Your name, email, answers and unlock are gone from this browser. Your teacher still has everything you sent.</p><div class="btns"><a class="btn as" href="./">All modules</a></div>`;requestAnimationFrame(()=>{const h=pg.querySelector('h2');if(h)h.focus()})}
+{const rf0=renderFinish;renderFinish=function(){rf0.apply(this,arguments);if(location.hash==='#preview')return;const unsent=()=>SIDS.filter(x=>!S.sent[x]).length;$('#page').insertAdjacentHTML('beforeend',clearBoxHTML(clearArm?unsent():0));
+ wireClear(unsent,()=>{for(const k in REC){try{URL.revokeObjectURL(REC[k].url)}catch(e){}delete REC[k]}S=fresh();clearDevice();clearedPage()})}}
 
 /* ===== teacher preview: add #preview to the link ===== */
 if(location.hash==='#preview'){CONFIG.endpoint='';

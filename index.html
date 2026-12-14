@@ -60,7 +60,7 @@ main{padding-block:32px 48px}
  <div id="open" hidden><h2>Unit modules unlocked</h2><p id="uwho"></p><p><button class="link" id="relock">Not you? Lock this device</button></p></div>
 </section>
 <ul class="list" id="list"></ul>
-<p class="note">Your progress in each module saves in this browser, so finish a module on the same device if you can.</p>
+<p class="note">Your progress in each module saves in this browser, so finish a module on the same device if you can. On a shared computer, clear your work when you're done: <button class="link" id="clrall">Clear my work from this device</button></p><p class="msg" id="clrmsg" role="status"></p>
 </div></main>
 <script>
 {
@@ -78,11 +78,13 @@ let U=null;try{U=JSON.parse(localStorage.getItem('geo-unlock')||'null')}catch(e)
 function draw(){const on=PV||!!(U&&U.code);if(PV){$('#unlock').hidden=true;$('#pvb').hidden=false}$('#locked').hidden=on;$('#open').hidden=!on||PV;if(on&&U)$('#uwho').textContent='Signed in as '+U.email+'.';
  $('#list').innerHTML=UNITS.map(u=>{const hr=u.href+(PV?'#preview':'');const right=u.first?`<a class="go" href="${hr}">Start Unit 0</a>`:!u.href?'<span class="soon">Coming soon</span>':on?`<a class="go" href="${hr}">Start ${u.n.split(':')[0]}</a>`:`<span class="lock">${LOCK}Finish Unit 0</span>`;
   return`<li class="card${u.first?' first':''}" style="--c:var(${u.c})"><div><h2>${u.n}</h2>${u.d?`<p>${u.d}</p>`:''}</div>${right}</li>`}).join('')}
-$('#uf').addEventListener('submit',async e=>{e.preventDefault();const email=$('#ue').value.trim().toLowerCase(),code=$('#uc').value.trim().toUpperCase(),m=$('#um');m.className='msg';m.textContent='Checking…';
+$('#uf').addEventListener('submit',async e=>{e.preventDefault();const email=$('#ue').value.trim().toLowerCase(),code=$('#uc').value.trim().toUpperCase(),m=$('#um');if(!/^[^@\s]+@([a-z0-9-]+\.)*mewebacademy\.org$/i.test(email)){m.className='msg bad';m.textContent='Use your school email address (it ends in mewebacademy.org).';return}m.className='msg';m.textContent='Checking…';
  try{const r=await fetch(ENDPOINT+'?action=verify&email='+encodeURIComponent(email)+'&code='+encodeURIComponent(code));const j=await r.json();
   if(j.ok){U={email,code};try{localStorage.setItem('geo-unlock',JSON.stringify(U))}catch(e){}m.className='msg ok';m.textContent='Unlocked!';draw();$('#list .go:not([href^="unit0"])')?.focus()}
   else{m.className='msg bad';m.textContent='That code doesn\'t match that email. Check both and try again, or ask your teacher.'}}
  catch(err){m.className='msg bad';m.textContent='Couldn\'t check right now. Check your internet and try again.'}});
+{let arm=false;$('#clrall').addEventListener('click',()=>{const b=$('#clrall'),m=$('#clrmsg');if(!arm){arm=true;b.textContent='Click again to clear everything';m.className='msg';m.textContent='This removes your name, answers and unlock for every module in this browser. Anything not yet sent to your teacher would be lost.';return}
+ arm=false;try{Object.keys(localStorage).filter(k=>/^(u\d+mod|geo-)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}U=null;draw();b.textContent='Clear my work from this device';m.className='msg ok';m.textContent='Cleared. Your teacher still has everything you sent.'})}
 $('#relock').addEventListener('click',()=>{U=null;try{localStorage.removeItem('geo-unlock')}catch(e){}draw();$('#ue').focus()});
 draw();
 addEventListener('hashchange',()=>location.reload());

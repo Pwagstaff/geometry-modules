@@ -19,7 +19,11 @@ const AUDIO_FOLDER = 'Proficiency module recordings';
 const SEND_EMAIL = true; // email you when a student finishes a whole module
 const EMAIL_UNLOCK_CODE = true; // email students their Unit 0 unlock code
 const UNIT0_MAX_MOVED = 3; // students still learning more than this many Unit 0 skills talk with you before getting a code
-const UNIT0_REQUIRED_FROM = '2027-01-01'; // from this date, unit work without Unit 0 gets a flag
+const UNIT0_REQUIRED_FROM = '2027-01-01'; // from this date, unit work without a verified Unit 0 code gets a flag
+const SCHOOL_DOMAIN = 'mewebacademy.org'; // only emails ending in this domain (or a subdomain of it) are accepted
+const MAX_SENDS_PER_HOUR = 30; // per student email; a whole module sends about 5 times
+const MAX_POST_BYTES = 8000000; // about 8 MB; a 3-minute recording is well under this
+const MAX_TEXT = 5000; // longest typed answer kept, in characters
 
 const STUDENT_HEADERS = ['Unit', 'Name', 'Email', 'Attempt', 'Started', 'Last update', 'Sections done', 'Minutes', 'Problems by standard', 'Problem points', 'Explanation points', 'Total', 'Out of', 'Percent', 'Flags', 'Suggested status', 'Your decision', 'Notes'];
 const EXPL_HEADERS = ['Received', 'Unit', 'Name', 'Email', 'Attempt', 'Section', 'Standard', '#', 'Prompt', 'Typed answer', 'English (auto)', 'Audio', 'Audio seconds', 'Typed chars', 'Pasted chars', 'Seconds on slide', 'Flags', 'Your score (0-2)', 'Notes', 'Answer key (error-analysis prompts)', 'Student said'];
@@ -41,21 +45,49 @@ function setup() {
   SpreadsheetApp.getUi().alert('Setup is done. Next: Deploy > New deployment > Web app.');
 }
 
+function schoolEmail_(email) {
+  const d = SCHOOL_DOMAIN.replace(/\./g, '\\.');
+  return new RegExp('^[^@\\s]+@([a-z0-9-]+\\.)*' + d + '$', 'i').test(String(email || '').trim());
+}
+
+function codeOk_(email, code) {
+  const c = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  return schoolEmail_(email) && c.length === 6 && c === unlockCode_(String(email).trim().toLowerCase()).replace('-', '');
+}
+
+// Counts sends per student email per hour, so nobody can flood the sheet.
+function underLimit_(email) {
+  const cache = CacheService.getScriptCache(), key = 'rl:' + String(email).toLowerCase() + ':' + Math.floor(Date.now() / 3600000);
+  const n = Number(cache.get(key) || 0) + 1;
+  cache.put(key, String(n), 3700);
+  return n <= MAX_SENDS_PER_HOUR;
+}
+
 function doGet(e) {
   const q = (e && e.parameter) || {};
   if (q.action === 'verify') {
-    const email = String(q.email || '').trim().toLowerCase(), code = String(q.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-    return out_({ ok: !!email && code.length === 6 && code === unlockCode_(email).replace('-', '') });
+    const email = String(q.email || '').trim().toLowerCase();
+    if (!schoolEmail_(email)) return out_({ ok: false, error: 'school-email' });
+    if (!underLimit_('verify:' + email)) return out_({ ok: false, error: 'rate' });
+    return out_({ ok: codeOk_(email, q.code) });
   }
   return out_({ ok: true, message: 'The proficiency module endpoint is running.' });
 }
 
 function doPost(e) {
+  if (!e || !e.postData || e.postData.contents.length > MAX_POST_BYTES) return out_({ ok: false, error: 'too-large' });
+  let p;
+  try { p = JSON.parse(e.postData.contents); } catch (err) { return out_({ ok: false, error: 'Not a module submission' }); }
+  if (!p || typeof p.key !== 'string' || p.key.indexOf('mod') < 0 || !p.attempt) return out_({ ok: false, error: 'Not a module submission' });
+  p.email = String(p.email || '').trim().toLowerCase();
+  if (!schoolEmail_(p.email)) return out_({ ok: false, error: 'school-email' });
+  if (!underLimit_(p.email)) return out_({ ok: false, error: 'rate' });
+  p.name = String(p.name || '').slice(0, 120);
+  if (p.explanation) p.explanation.text = String(p.explanation.text || '').slice(0, MAX_TEXT);
+  p.verified = p.unit === 'Unit 0' || codeOk_(p.email, p.code);
   const lock = LockService.getScriptLock();
   lock.waitLock(30000);
   try {
-    const p = JSON.parse(e.postData.contents);
-    if (!p || typeof p.key !== 'string' || p.key.indexOf('mod') < 0 || !p.attempt) return out_({ ok: false, error: 'Not a module submission' });
     const ss = SpreadsheetApp.getActive();
     const probs = ss.getSheetByName('Problems'), expl = ss.getSheetByName('Explanations');
     if (!probs || !expl) return out_({ ok: false, error: 'Run setup first' });
@@ -101,12 +133,14 @@ function doPost(e) {
       st.getRange(r, 16).setValue('Complete');
       const code = unlockCode_(p.email);
       st.getRange(r, 9).setValue((p.summary || 'Finished') + ' · Unlock code ' + code);
-      if (EMAIL_UNLOCK_CODE && !/Code emailed/.test(String(st.getRange(r, 18).getValue()))) {
-        try { MailApp.sendEmail(String(p.email).trim().toLowerCase(), 'Your geometry unlock code', `Hi ${p.name},\n\nYou finished Unit 0. Your unlock code is: ${code}\n\nOn the modules page, enter your school email and this code to unlock the unit modules on any device.\n`);
-          st.getRange(r, 18).setValue('Code emailed'); } catch (err) { /* sending failed; the code still shows on screen */ }
+      let emailed = false;
+      if (EMAIL_UNLOCK_CODE) {
+        try { MailApp.sendEmail(String(p.email).trim().toLowerCase(), 'Your geometry unlock code', `Hi ${p.name},\n\nYou finished Unit 0. Your unlock code is: ${code}\n\nType this code on the Unit 0 finish page to unlock the unit modules. On another device, enter your school email and this code on the modules page.\n`);
+          st.getRange(r, 18).setValue('Code emailed'); emailed = true; } catch (err) { st.getRange(r, 18).setValue('Code email failed: use Look up an unlock code'); }
       }
       refreshOverview_(ss);
-      return out_({ ok: true, code });
+      // The code is only sent by email, so having it proves the student can open that school inbox.
+      return out_({ ok: true, emailed });
     }
     if (p.final) { if (SEND_EMAIL) notify_(ss, p); refreshOverview_(ss); }
     return out_({ ok: true });
@@ -143,7 +177,7 @@ function updateStudent_(sh, p, now) {
   const allDone = p.final || /^All/.test(done);
   sh.getRange(r, 7).setValue(allDone ? `All sections (${parts.join(', ')})` : parts.join(', '));
   const flags = String(sh.getRange(r, 15).getValue() || '').split('; ').filter(String);
-  if (p.unit !== 'Unit 0' && new Date() >= new Date(UNIT0_REQUIRED_FROM) && !unit0Done_(sh, p.email)) flags.indexOf('Unit 0 not done') < 0 && flags.push('Unit 0 not done');
+  if (p.unit !== 'Unit 0' && !p.verified && new Date() >= new Date(UNIT0_REQUIRED_FROM)) flags.indexOf('Not verified: no Unit 0 code') < 0 && flags.push('Not verified: no Unit 0 code');
   if (p.unit === 'Unit 0' && p.summary) sh.getRange(r, 9).setValue(p.summary);
   const add = [].concat(p.sectionFlags || [], (p.explanation && p.explanation.flags || []).map(f => `${p.section}: ${f}`), p.totals ? p.totals.flags || [] : []);
   add.forEach(f => { if (flags.indexOf(f) < 0) flags.push(f); });
