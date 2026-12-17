@@ -44,7 +44,7 @@ function setup() {
   formatSheets_(ss);
   refreshOverview_(ss);
   secret_();
-  SpreadsheetApp.getUi().alert('Setup is done. Next: Deploy > New deployment > Web app.');
+  try { SpreadsheetApp.getUi().alert('Setup is done. Next: Deploy > New deployment > Web app.'); } catch (e) { Logger.log('Setup is done. Next: Deploy > New deployment > Web app.'); }
 }
 
 function schoolEmail_(email) {
