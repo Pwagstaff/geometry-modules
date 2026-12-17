@@ -58,6 +58,10 @@ button{font:inherit}
 .btn,.btn2{font-size:16px;min-height:44px;padding:0 18px;border-radius:10px;cursor:pointer;border:2px solid var(--pre);font-weight:700}
 .btn{background:var(--pre);color:var(--onc)}
 .btn2{background:transparent;color:var(--pre)}
+a.btn2{display:inline-flex;align-items:center;gap:8px;text-decoration:none;box-sizing:border-box}
+.notesbox{margin-top:18px;padding:12px 16px;border:1.5px solid var(--edge);border-radius:12px;background:var(--panel)}
+.notesbox p{margin:0}
+.notesbox .btns{margin-top:10px}
 .btn:disabled,.btn2:disabled{opacity:.4;cursor:default}
 .btn:focus-visible,.btn2:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.seg button:focus-visible,.rbtn:focus-visible{outline:3px solid var(--me);outline-offset:2px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
@@ -732,9 +736,10 @@ const QK=[{q:'What do you earn for passing one unit\'s proficiency module?',o:['
  {q:'On a "Show your work" problem, what earns full credit?',o:['A correct answer, plus calculator work or a typed setup','Any correct answer','A long explanation'],a:0,w:'Use the calculator or type your setup. A correct answer with no work earns ½ point.'}];
 const qkDone=()=>QK.every((q,i)=>(S.quick||{})[i]===q.a);
 function renderQuick(){S.quick=S.quick||{};$('#page').innerHTML=`<h2 tabindex="-1">Quick check</h2><p class="lead">Three questions to make sure the important parts are clear. Get all three to continue.</p>`+QK.map((q,i)=>`<fieldset class="qk"><legend>${i+1}. ${esc(q.q)}</legend><div class="opts">${q.o.map((o,j)=>`<label class="opt${S.quick[i]===j?(j===q.a?' right':' wrong'):''}"><input type="radio" name="qk${i}" value="${j}"${S.quick[i]===j?' checked':''}><span class="ol">${'ABC'[j]}</span><span>${esc(o)}</span></label>`).join('')}</div><p class="note" id="qf${i}">${S.quick[i]===q.a?'✓ '+esc(q.w):S.quick[i]!=null?'Not quite. Try another answer.':''}</p></fieldset>`).join('')+navHTML('Next',{dis:!qkDone()})}
+const NOTES_HTML=`<div class="notesbox"><p><b>Want notes beside you while you work?</b> Print a one-page notes sheet for Unit 2.</p><div class="btns"><a class="btn2" href="notes/unit2-notes.pdf" target="_blank" rel="noopener">Print unit notes<span class="sr"> (opens a PDF in a new tab)</span></a><a class="btn2" href="notes/unit2-guided-notes.pdf" target="_blank" rel="noopener">Print guided notes (fill in the blanks)<span class="sr"> (opens a PDF in a new tab)</span></a></div></div>`;
 function renderWelcome(){const resume=S.seed&&S.resumeTo>0;
  $('#page').innerHTML=`<h2 tabindex="-1">${resume?`Welcome back, ${esc(S.name)}`:'Show what you know about transformations'}</h2>
- ${resume?`<p>Your work is saved on this device. Pick up where you left off, in ${SECS.find(x=>x.id===STEPS[S.resumeTo].sec)?.title||'Translations'}.</p><div class="btns"><button class="btn" data-act="resume">Continue</button><button class="btn2" data-act="restart">${restartArm?'Click again to erase your work and start over':'Start over'}</button></div>`:
+ ${resume?`<p>Your work is saved on this device. Pick up where you left off, in ${SECS.find(x=>x.id===STEPS[S.resumeTo].sec)?.title||'Translations'}.</p><div class="btns"><button class="btn" data-act="resume">Continue</button><button class="btn2" data-act="restart">${restartArm?'Click again to erase your work and start over':'Start over'}</button></div>${NOTES_HTML}`:
  `<p class="lead">This module covers Unit 2: translations, reflections, rotations, dilations and sequences. It starts with how the proficiency modules work, then teaches each topic and lets you show what you know.</p>
  <ul class="plan wplan"><li><b>About 10 min</b><span>How proficiency works and what your teacher looks for</span></li><li><b>5 sections</b><span>Watch short animations, then solve ${NP} problems made just for you, with two tries each. A calculator and a rules sheet are built in.</span></li><li><b>${NE} explanations</b><span>Explain your thinking by recording your voice or typing, in any language.</span></li><li><b>Pass at ${PASS}</b><span>You need ${PASS} of ${MAXPTS} points: ${NP} come from problems and ${2*NE} from explanations. At least ${EXMIN} must come from explanations. You don't need to be perfect.</span></li></ul>
  <p>Most students take 45 to 75 minutes. You can stop and come back on this same device.</p>
@@ -742,7 +747,7 @@ function renderWelcome(){const resume=S.seed&&S.resumeTo>0;
  <form id="wf"><label for="wn">Your first and last name</label><input id="wn" autocomplete="name" value="${esc(S.name)}" required>
  <label for="we">Your school email</label><input id="we" type="email" autocomplete="email" value="${esc(S.email)}" required>
  <p class="small" id="werr" aria-live="polite"></p>
- <div class="btns"><button class="btn">Start</button></div></form>`}`}
+ <div class="btns"><button class="btn">Start</button></div></form>${NOTES_HTML}`}`}
 
 function renderLesson(){const s=cur();if(s.type==='practice'&&!tseq)newPuzzle();const{les,sc}=lesScene(),sec=SECS.find(x=>x.id===s.sec),spec=lSpec(sc);
  const isTry=s.type==='practice';
