@@ -281,7 +281,7 @@ function formatSheets() {
 }
 
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu('Proficiency modules').addItem('Open grading screen', 'openGrader').addItem('Refresh overview', 'refreshOverview').addItem('Unlock a student', 'unlockStudent').addItem('Look up an unlock code', 'lookUpCode').addSeparator().addItem('Refresh colors and layout', 'formatSheets').addToUi();
+  SpreadsheetApp.getUi().createMenu('Proficiency modules').addItem('Open grading screen', 'openGrader').addItem('Refresh overview', 'refreshOverview').addItem('Unlock a student', 'unlockStudent').addItem('Look up an unlock code', 'lookUpCode').addSeparator().addItem('Run daily check now', 'runDailyCheckNow').addItem('Turn on daily alerts', 'turnOnDailyAlerts').addSeparator().addItem('Refresh colors and layout', 'formatSheets').addToUi();
   try { refreshOverview_(SpreadsheetApp.getActive()); } catch (e) {}
 }
 
@@ -532,4 +532,185 @@ function refreshOverview_(ss) {
     eq_(sh, 'C2:G', 'Follow up', C_.yellow), eq_(sh, 'C2:G', 'In progress', C_.gray)
   ]);
   sh.getRange(1, 3).setNote('Unit 0 is Complete, Unlocked (by you), Talk with teacher, or In progress. Units 1 to 4 show your decision, "Waiting on you" when a finished module needs scoring or a decision, or "In progress". With more than one attempt, the best result shows.');
+}
+
+
+/* ===== Daily alerts: 8 a.m. email to you, and Gmail drafts for students who stalled =====
+ * Turn on once: Proficiency modules menu > Turn on daily alerts (or run turnOnDailyAlerts).
+ * Edit the student email and no-school dates on the "Messages" tab. Nothing is ever sent to
+ * students automatically: each stalled student gets a draft in your Gmail for you to review and send.
+ */
+const ALERT_HOUR = 8;            // the daily email arrives between 8 and 9 a.m. (script time zone)
+const STALL_SCHOOL_DAYS = 3;     // school days with no progress (weekends and no-school dates skipped)
+const MAX_DRAFTS_PER_ATTEMPT = 2; // most drafts made for one student's attempt at one module
+const DUE_SOON_HOURS = 36;       // waiting-on-you items older than this are marked "due soon"
+const MODULE_BASE = 'https://pwagstaff.github.io/geometry-modules/';
+const ALERT_LOG = 'Alerts log';
+const MSG_DEFAULTS_ = [
+  ['Stalled email subject', 'Checking in on your {unit} module'],
+  ['Stalled email body', 'Hi {first name},\n\nI noticed you started the {unit} module and got through {done sections}, then stopped. Nice work on what you have done so far! Your progress is saved on the device you used, so you can pick up right where you left off: {link}\n\nIf something got confusing or you are stuck, reply to this email or come to a live session and we will work through it together.\n\nMr. Wagstaff'],
+  ['No-school dates', '']
+];
+
+function turnOnDailyAlerts() {
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'dailyCheck').forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('dailyCheck').timeBased().atHour(ALERT_HOUR).everyDays(1).create();
+  messagesSheet_(SpreadsheetApp.getActive());
+  logSheet_(SpreadsheetApp.getActive());
+  try { SpreadsheetApp.getUi().alert('Daily alerts are on. On school days between 8 and 9 a.m. you get one email listing work waiting on you and students who stalled, with a Gmail draft ready for each stalled student.'); } catch (e) {}
+}
+
+function runDailyCheckNow() {
+  const r = dailyCheck_(true);
+  try { SpreadsheetApp.getUi().alert(r.sent ? `Done. Emailed you: ${r.waiting} waiting on you, ${r.stalled} stalled (${r.drafts} new Gmail drafts).` : 'Done. Nothing is waiting on you and nobody has stalled, so no email was sent.'); } catch (e) {}
+}
+
+function dailyCheck() { dailyCheck_(false); }
+
+function dailyCheck_(force) {
+  const ss = SpreadsheetApp.getActive(), tz = Session.getScriptTimeZone(), now = new Date();
+  const msg = readMessages_(ss), off = noSchool_(msg['No-school dates'], tz);
+  if (!force && !isSchoolDay_(now, off, tz)) return { sent: false, waiting: 0, stalled: 0, drafts: 0 };
+  const rows = rows_('Students');
+  const pend = {};
+  rows_('Explanations').forEach(r => { if (r[4] && r[17] === '') pend[r[4]] = (pend[r[4]] || 0) + 1; });
+
+  // Keep each student's latest attempt per unit; note units they already finished or passed.
+  const latest = {}, done = {};
+  rows.forEach(r => {
+    const email = String(r[2]).trim().toLowerCase(), unit = String(r[0]);
+    if (!email || !r[3]) return;
+    const k = email + '|' + unit, t = r[5] instanceof Date ? r[5].getTime() : 0;
+    if (/^All/.test(String(r[6])) || /^(Meets|Complete|Unlocked)/i.test(String(r[16])) || String(r[15]) === 'Complete') done[k] = true;
+    if (!latest[k] || t > latest[k].t) latest[k] = { r, t };
+  });
+
+  // 1) Work waiting on you
+  const waiting = [];
+  rows.forEach(r => {
+    if (!r[3]) return;
+    const unit = String(r[0]), status = String(r[15]), dec = String(r[16]).trim(), p = pend[r[3]] || 0;
+    const finished = unit === 'Unit 0' ? status === 'Talk with teacher' && !/unlock/i.test(dec) : /^All/.test(String(r[6])) && (p > 0 || !dec);
+    if (!finished) return;
+    const hrs = r[5] instanceof Date ? Math.floor((now - r[5]) / 3600000) : 0;
+    waiting.push({ name: String(r[1]), unit, hrs, what: unit === 'Unit 0' ? 'needs to talk with you before getting a code' : p > 0 ? `${p} explanation${p === 1 ? '' : 's'} to score` : 'needs your decision' });
+  });
+  waiting.sort((a, b) => b.hrs - a.hrs);
+
+  // 2) Stalled students, each with a Gmail draft (at most one per stall, MAX_DRAFTS_PER_ATTEMPT per attempt)
+  const log = logSheet_(ss), logRows = log.getLastRow() > 1 ? log.getRange(2, 1, log.getLastRow() - 1, 6).getValues() : [];
+  const stalled = [];
+  let drafts = 0;
+  Object.keys(latest).forEach(k => {
+    if (done[k]) return;
+    const r = latest[k].r, last = r[5];
+    if (!(last instanceof Date) || String(r[16]).trim()) return;
+    const days = schoolDaysBetween_(last, now, off, tz);
+    if (days < STALL_SCHOOL_DAYS) return;
+    const attempt = String(r[3]), lastKey = Utilities.formatDate(last, tz, "yyyy-MM-dd'T'HH:mm");
+    const mine = logRows.filter(x => String(x[0]) === attempt);
+    const already = mine.some(x => String(x[3]) === lastKey);
+    const s = { name: String(r[1]), email: String(r[2]).trim(), unit: String(r[0]), done: sectionsDone_(r[6]), days, lastTxt: Utilities.formatDate(last, tz, 'EEE MMM d'), note: '' };
+    if (already) s.note = 'draft made earlier';
+    else if (mine.length >= MAX_DRAFTS_PER_ATTEMPT) s.note = `already reached out ${mine.length} times`;
+    else {
+      try {
+        const fill = t => String(t || '').replace(/\{first name\}/gi, s.name.split(/\s+/)[0] || 'there').replace(/\{name\}/gi, s.name).replace(/\{unit\}/gi, s.unit)
+          .replace(/\{done sections\}/gi, s.done).replace(/\{link\}/gi, moduleLink_(s.unit));
+        GmailApp.createDraft(s.email, fill(msg['Stalled email subject']), fill(msg['Stalled email body']));
+        log.appendRow([attempt, s.email, s.unit, lastKey, now, mine.length + 1]);
+        s.note = 'draft ready in Gmail'; drafts++;
+      } catch (err) { s.note = 'could not make a draft: ' + err; }
+    }
+    stalled.push(s);
+  });
+  stalled.sort((a, b) => b.days - a.days);
+
+  if (!waiting.length && !stalled.length) return { sent: false, waiting: 0, stalled: 0, drafts: 0 };
+  const lines = [];
+  if (waiting.length) {
+    lines.push(`WAITING ON YOU (${waiting.length})`);
+    waiting.forEach(w => lines.push(`- ${w.hrs >= 48 ? 'OVERDUE ' : w.hrs >= DUE_SOON_HOURS ? 'DUE SOON ' : ''}${w.name}, ${w.unit}: ${w.what} (waiting ${w.hrs < 24 ? w.hrs + ' hours' : Math.floor(w.hrs / 24) + (Math.floor(w.hrs / 24) === 1 ? ' day ' : ' days ') + (w.hrs % 24) + ' hours'})`));
+    lines.push('', 'Open the grading screen: ' + ss.getUrl(), '');
+  }
+  if (stalled.length) {
+    lines.push(`STALLED: NO PROGRESS IN ${STALL_SCHOOL_DAYS}+ SCHOOL DAYS (${stalled.length})`);
+    stalled.forEach(s => lines.push(`- ${s.name}, ${s.unit}: got through ${s.done}; last active ${s.lastTxt} (${s.days} school days). ${s.note}.`));
+    if (drafts) lines.push('', `${drafts} new draft${drafts === 1 ? ' is' : 's are'} in your Gmail Drafts folder. Review and send them when you are ready.`);
+    lines.push('', 'Students who stall before finishing their first section do not appear here yet.');
+  }
+  MailApp.sendEmail(Session.getEffectiveUser().getEmail(), `Modules: ${waiting.length} waiting on you, ${stalled.length} stalled`, lines.join('\n'));
+  return { sent: true, waiting: waiting.length, stalled: stalled.length, drafts };
+}
+
+function sectionsDone_(v) {
+  const parts = String(v || '').replace(/^All sections \(|\)$/g, '').split(', ').filter(x => x && x !== 'undefined');
+  if (!parts.length) return 'the first part';
+  return parts.length === 1 ? parts[0] : parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1];
+}
+
+function moduleLink_(unit) {
+  const n = (String(unit).match(/\d+/) || [''])[0];
+  return n !== '' ? `${MODULE_BASE}unit${n}-module.html` : MODULE_BASE;
+}
+
+function isSchoolDay_(d, off, tz) {
+  const dow = Number(Utilities.formatDate(d, tz, 'u')); // 1 = Monday ... 7 = Sunday
+  return dow <= 5 && !off[Utilities.formatDate(d, tz, 'yyyy-MM-dd')];
+}
+
+// Whole school days strictly between the last activity and today.
+function schoolDaysBetween_(last, now, off, tz) {
+  const day = d => Utilities.formatDate(d, tz, 'yyyy-MM-dd');
+  const end = day(now);
+  let d = new Date(last.getTime()), n = 0;
+  for (let i = 0; i < 120; i++) {
+    d = new Date(d.getTime() + 86400000);
+    if (day(d) >= end) break;
+    if (isSchoolDay_(d, off, tz)) n++;
+  }
+  return n;
+}
+
+// "2026-12-21 to 2027-01-01, 2027-01-18" -> set of dates
+function noSchool_(txt, tz) {
+  const out = {};
+  String(txt || '').split(/[,\n;]+/).map(s => s.trim()).filter(String).forEach(part => {
+    const m = part.match(/(\d{4}-\d{2}-\d{2})(?:\s*(?:to|-|–)\s*(\d{4}-\d{2}-\d{2}))?/);
+    if (!m) return;
+    let d = new Date(m[1] + 'T12:00:00'), end = new Date((m[2] || m[1]) + 'T12:00:00');
+    for (let i = 0; i < 60 && d <= end; i++) { out[Utilities.formatDate(d, tz, 'yyyy-MM-dd')] = true; d = new Date(d.getTime() + 86400000); }
+  });
+  return out;
+}
+
+function messagesSheet_(ss) {
+  let sh = ss.getSheetByName('Messages');
+  if (!sh) {
+    sh = ss.insertSheet('Messages');
+    sh.getRange(1, 1, 1, 2).setValues([['Setting', 'Value']]).setFontWeight('bold');
+    sh.getRange(2, 1, MSG_DEFAULTS_.length, 2).setValues(MSG_DEFAULTS_);
+    sh.setColumnWidth(1, 200); sh.setColumnWidth(2, 640);
+    sh.getRange(2, 2, MSG_DEFAULTS_.length, 1).setWrap(true).setVerticalAlignment('top');
+    sh.getRange(1, 3).setValue('Placeholders: {first name} {name} {unit} {done sections} {link}. No-school dates: like 2026-12-21 to 2027-01-01, 2027-01-18');
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function readMessages_(ss) {
+  const sh = messagesSheet_(ss), out = {};
+  MSG_DEFAULTS_.forEach(r => out[r[0]] = r[1]);
+  if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, 2).getValues().forEach(r => { if (r[0]) out[String(r[0]).trim()] = r[1] instanceof Date ? Utilities.formatDate(r[1], Session.getScriptTimeZone(), 'yyyy-MM-dd') : String(r[1]); });
+  return out;
+}
+
+function logSheet_(ss) {
+  let sh = ss.getSheetByName(ALERT_LOG);
+  if (!sh) {
+    sh = ss.insertSheet(ALERT_LOG);
+    sh.getRange(1, 1, 1, 6).setValues([['Attempt', 'Email', 'Unit', 'Last activity when drafted', 'Draft made', 'Draft #']]).setFontWeight('bold');
+    sh.setFrozenRows(1);
+  }
+  return sh;
 }
