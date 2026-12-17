@@ -293,6 +293,29 @@ a.btn.as{display:inline-flex;align-items:center;text-decoration:none}
 .frc>.sr,.fr>.sr{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap}
 .dot>.sr{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap}
 .clearbox{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:8px}
+.two h3{margin-top:12px}
+.callout{margin-top:22px;padding:14px 18px;border-radius:12px;background:color-mix(in srgb,var(--ok) 10%,var(--bg));border-left:5px solid var(--ok)}
+.qk{border:1.5px solid var(--edge);border-radius:12px;padding:12px 16px;margin:16px 0 0}
+.qk legend{font-weight:700;padding:0 6px}
+.facts2{list-style:none;padding:0!important;margin:10px 0 0!important;display:grid;gap:8px}
+.facts2 li{margin:0!important;border:1.5px solid var(--edge);border-radius:12px;background:var(--bg);overflow:hidden}
+.facts2 li.fo{border-color:var(--pre);box-shadow:0 2px 10px color-mix(in srgb,var(--pre) 15%,transparent)}
+.facts2 li.fl{border-style:dashed;height:46px;display:flex;align-items:center;gap:12px;padding:0 14px;opacity:.55}
+.fb2{height:10px;border-radius:5px;background:var(--panel);flex:1;max-width:60%}
+.fh{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:12px 14px;cursor:pointer}
+.fh:focus-visible{outline:3px solid var(--me);outline-offset:-3px}
+.fnum{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--panel);color:var(--muted)}
+.fd .fnum{background:color-mix(in srgb,var(--ok) 14%,var(--bg));color:var(--ok)}
+.fo .fnum{background:var(--pre);color:var(--onc)}
+.fd .fh b{font-weight:600}
+.fd2{padding:0 14px 14px 54px}.fd2 p{margin:0 0 12px!important}
+.fd2 .btn{min-height:40px}
+.fc{margin-top:14px}
+.wplan li{grid-template-columns:9em minmax(0,1fr)}
+@media(max-width:560px){.wplan li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@keyframes stin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){.facts2 li.fo .fd2{animation:stin .3s ease-out}}
 </style>
 
 <header class="top band">
@@ -539,7 +562,7 @@ const EXP={
  e3:{sec:'C',std:'A.1',ref:'c9',q:()=>'In problem 9, shape A became shape B. Explain how you decided which transformation it was. Use one vertex as an example.'},
  e4:{sec:'D',std:'A.2',err:errDil,ix:102},
  e5:{sec:'E',std:'A.4',ref:'c14',q:it=>`Describe the sequence you built in problem 14 ${it.ctxDo||'to carry figure M onto figure N'}. How did you decide on your first move?`}};
-const STEPS=[{type:'welcome'},{type:'howto'}];
+const STEPS=[{type:'welcome'},{type:'about'},{type:'expect'},{type:'quick'},{type:'howto'}];
 const addL=(sec,key,ids)=>ids.forEach(i=>STEPS.push({type:'lesson',sec,key,i}));
 const addC=(sec,ids,e)=>{ids.forEach(c=>STEPS.push({type:'check',sec,id:c}));STEPS.push({type:'explain',sec,id:e},{type:'done',sec})};
 STEPS.push({type:'intro',sec:'A'});addL('A','tr',[0,1,2,3]);addC('A',['c1','c2','c3'],'e1');
@@ -555,9 +578,10 @@ const reviewStep=id=>STEPS.findIndex(x=>x.type==='lesson'&&x.key===REVIEW[id][0]
 /* ===== state ===== */
 const SK='u2mod-v3'+(location.hash==='#preview'?'-preview':'');
 let S=null;
-const fresh=()=>({name:'',email:'',seed:0,start:0,step:0,items:{},ex:{},leaves:{A:0,B:0,C:0,D:0,E:0},sent:{},send:{},end:0,attempt:''});
+const fresh=()=>({name:'',email:'',seed:0,start:0,step:0,items:{},ex:{},leaves:{A:0,B:0,C:0,D:0,E:0},sent:{},send:{},end:0,attempt:'',iv:1});
 try{const v=JSON.parse(localStorage.getItem(SK)||'null');if(v&&v.items)S=v}catch(e){}
 if(!S)S=fresh();
+if(!S.iv){if(S.step>=1)S.step+=3;if(S.returnTo)S.returnTo+=3;S.iv=1}
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
 let ITEMS={};
 const itemsFor=()=>{if(ITEMS._seed!==S.seed){ITEMS={_seed:S.seed};CIDS.forEach((c,i)=>{ITEMS[c]=GEN[c](mul(S.seed+i*7919))})}return ITEMS};
@@ -659,7 +683,7 @@ function pause(){playing=false;cancelAnimationFrame(raf);syncPlayer()}
 /* ===== rendering ===== */
 const keyHTML=list=>list.map(([cls,txt])=>`<span><i style="background:var(--${cls})"></i>${txt}</span>`).join('');
 function header(){const s=cur(),n=STEPS.length-1,pct=Math.round(S.step/n*100);$('#pgb').style.width=pct+'%';
- const sec=s.sec?SECS.find(x=>x.id===s.sec):null;const mn=$('#main');if(s.sec)mn.dataset.sec=s.sec;else delete mn.dataset.sec;$('#pgt').textContent=s.type==='welcome'?'':s.type==='howto'?'Getting started':s.type==='finish'?'All sections done':s.type==='feedback'?'Almost done':`${sec.title} · ${pct}% of the module`;
+ const sec=s.sec?SECS.find(x=>x.id===s.sec):null;const mn=$('#main');if(s.sec)mn.dataset.sec=s.sec;else delete mn.dataset.sec;$('#pgt').textContent=s.type==='welcome'?'':['howto','about','expect','quick'].includes(s.type)?'Getting started':s.type==='finish'?'All sections done':s.type==='feedback'?'Almost done':`${sec.title} · ${pct}% of the module`;
  $('#sub').textContent=S.name?`Proficiency module · ${S.name}`:'Proficiency module';
  $('#secs').innerHTML=SECS.map(x=>`<span data-sec="${x.id}" class="${s.sec===x.id?'on':''} ${S.sent[x.id]?'dn':''}">${s.sec===x.id?icon(x.id):''}${x.title}</span>`).join('');
  $('#demo').hidden=!!CONFIG.endpoint||!(s.type==='welcome'||s.type==='done'||s.type==='finish');
@@ -669,7 +693,7 @@ function meterHTML(){const pts=CIDS.reduce((a,c)=>a+(S.items[c]?.pts||0),0),ans=
 function navHTML(nextLabel,opts={}){const ret=cur().type==='lesson'&&S.returnTo>S.step?S.returnTo:0;return`${ret?`<div class="review">You’re reviewing. <button class="btn" data-act="ret">Back to problem ${CNUM(STEPS[ret].id)}</button></div>`:''}<div class="nav"><span class="sp">Step ${S.step} of ${STEPS.length-1}</span>${opts.noBack?'':`<button class="btn2" data-act="back" ${S.step>1?'':'disabled'}>Back</button>`}<button class="btn" data-act="next" id="nextb" ${opts.dis?'disabled':''}>${nextLabel||'Next'}</button></div>`}
 function render(){const s=cur();header();pause();clearTimeout(timer);
  const isStage=['lesson','practice','check','explain'].includes(s.type);$('#stage').hidden=!isStage;$('#page').hidden=isStage;if(isStage)$('#page').innerHTML='';else{$('#pq').innerHTML='';$('#pc').innerHTML='';svg.innerHTML=''}
- if(s.type==='welcome')renderWelcome();else if(s.type==='howto')renderHowto();else if(s.type==='intro')renderIntro();else if(s.type==='done')renderDone();else if(s.type==='finish')renderFinish();else if(s.type==='feedback')renderFeedback();
+ if(s.type==='welcome')renderWelcome();else if(s.type==='howto')renderHowto();else if(s.type==='about')renderAbout();else if(s.type==='expect')renderExpect();else if(s.type==='quick')renderQuick();else if(s.type==='intro')renderIntro();else if(s.type==='done')renderDone();else if(s.type==='finish')renderFinish();else if(s.type==='feedback')renderFeedback();
  else if(s.type==='lesson'||s.type==='practice')renderLesson();else if(s.type==='check')renderCheck();else if(s.type==='explain')renderExplain();
  if(isStage)requestAnimationFrame(draw);save()}
 
@@ -688,13 +712,33 @@ function renderHowto(){const h=S.howto;$('#page').innerHTML=`<h2 tabindex="-1">W
  <h3>A strong explanation</h3><ol class="checklist"><li>Says what you did, step by step.</li><li>Uses the numbers from <b>your</b> problem.</li><li>Says why it works, or how you know it's right.</li></ol>
  <p>It doesn't need to be long or perfect. Talking it through in a recording is great, and any language is fine. Please don't copy the example: your problems will be different, and your teacher wants to hear how <b>you</b> think.</p>
  <h3>Quick check (not scored)</h3><p id="hq">${HQ.q}</p><div class="opts" role="radiogroup" aria-labelledby="hq">${HQ.opts.map((o,i)=>`<label class="opt ${h!=null&&i===HQ.ans?'right':h===i?'wrong':''}"><input type="radio" name="hq" value="${i}" ${h===i?'checked':''}><span class="ol">${'ABC'[i]}</span><span>${esc(o)}</span></label>`).join('')}</div><div id="hqfb">${h!=null?hqFb(h):''}</div>
- ${navHTML('Start: Translations',{noBack:true})}`}
+ ${navHTML('Start: Translations')}`}
+const FACTS=[{t:'Passing a unit module earns 60% for that unit.',d:'It replaces all of that unit\'s assignments, quizzes and DBAs.'},
+ {t:'You choose the units.',d:'Do just one, or all four. Each unit counts on its own.'},
+ {t:'60% is the most this path can earn.',d:'It\'s a passing grade, but it can lower your GPA and may matter for college admissions. If you\'re aiming higher, talk with your teacher.'},
+ {t:'No grade is final until your teacher reviews your work.',d:'Your teacher may ask for a quick meeting to talk through one of your answers.'},
+ {t:'You have until the end of the semester.',d:'Work at your own pace, but plan ahead. This module takes most students 45 to 75 minutes.'}];
+function renderAbout(){const n=Math.min(FACTS.length,Math.max(1,S.aboutN||1)),all=n>=FACTS.length;S.aboutOpen=S.aboutOpen??n-1;
+ $('#page').innerHTML=`<h2 tabindex="-1">How proficiency modules work</h2><p class="lead">Each unit of geometry has a proficiency module. It's another way to show you've learned the unit, at your own pace. Go through all ${FACTS.length} points.</p>
+ <p class="meta fc" aria-live="polite">${n} of ${FACTS.length} read</p><ol class="facts2">${FACTS.map((f,k)=>k>=n?`<li class="fl" aria-hidden="true"><span class="fnum">${k+1}</span><span class="fb2"></span></li>`:
+  `<li class="${k===S.aboutOpen?'fo':'fd'}"><button type="button" class="fh" data-act="fopen" data-k="${k}" aria-expanded="${k===S.aboutOpen}" id="fh${k}"><span class="fnum">${k<n-1||all?'✓':k+1}</span><b>${esc(f.t)}</b></button>${k===S.aboutOpen?`<div class="fd2"><p>${esc(f.d)}</p>${k===n-1&&!all?`<button type="button" class="btn" data-act="fnext">Got it</button>`:''}</div>`:''}</li>`).join('')}</ol>${navHTML('Next',{dis:!all})}`;
+ if(S.aboutFocus){const e=$('#fh'+S.aboutOpen);if(e)e.focus();S.aboutFocus=false}}
+function renderExpect(){$('#page').innerHTML=`<h2 tabindex="-1">What your teacher looks for</h2>
+ <div class="two"><div><h3>Explanations</h3><p>Each section ends with a question about your thinking. Sometimes you'll decide whether a classmate's answer is right. Answer by voice or by typing, in English or your own language.</p><ul><li>Say what you did.</li><li>Use the numbers from your own problem.</li><li>Say why it works.</li></ul></div>
+ <div><h3>Show your work</h3><p>Problems marked <b>Show your work</b> need the on-screen calculator or your typed setup, like 6 ÷ 4. A correct answer with no work earns ½ point.</p></div></div>
+ <div class="callout"><b>Your own work always scores higher.</b> Answers copied from AI or a friend don't use your numbers or your thinking, and they're easy to spot. Your teacher would rather read a short answer in your own words than a perfect one that isn't yours.</div>${navHTML()}`}
+const QK=[{q:'What do you earn for passing one unit\'s proficiency module?',o:['100% for the whole class','60% for that unit','Nothing until all four are done'],a:1,w:'Passing a unit module earns 60% for that unit, replacing its assignments, quizzes and DBAs.'},
+ {q:'When is your grade on a module final?',o:['As soon as you finish','After your teacher reviews your work','When the semester starts'],a:1,w:'Your teacher reviews every module before the grade is final, and may ask to meet about an answer.'},
+ {q:'On a "Show your work" problem, what earns full credit?',o:['A correct answer, plus calculator work or a typed setup','Any correct answer','A long explanation'],a:0,w:'Use the calculator or type your setup. A correct answer with no work earns ½ point.'}];
+const qkDone=()=>QK.every((q,i)=>(S.quick||{})[i]===q.a);
+function renderQuick(){S.quick=S.quick||{};$('#page').innerHTML=`<h2 tabindex="-1">Quick check</h2><p class="lead">Three questions to make sure the important parts are clear. Get all three to continue.</p>`+QK.map((q,i)=>`<fieldset class="qk"><legend>${i+1}. ${esc(q.q)}</legend><div class="opts">${q.o.map((o,j)=>`<label class="opt${S.quick[i]===j?(j===q.a?' right':' wrong'):''}"><input type="radio" name="qk${i}" value="${j}"${S.quick[i]===j?' checked':''}><span class="ol">${'ABC'[j]}</span><span>${esc(o)}</span></label>`).join('')}</div><p class="note" id="qf${i}">${S.quick[i]===q.a?'✓ '+esc(q.w):S.quick[i]!=null?'Not quite. Try another answer.':''}</p></fieldset>`).join('')+navHTML('Next',{dis:!qkDone()})}
 function renderWelcome(){const resume=S.seed&&S.resumeTo>0;
  $('#page').innerHTML=`<h2 tabindex="-1">${resume?`Welcome back, ${esc(S.name)}`:'Show what you know about transformations'}</h2>
  ${resume?`<p>Your work is saved on this device. Pick up where you left off, in ${SECS.find(x=>x.id===STEPS[S.resumeTo].sec)?.title||'Translations'}.</p><div class="btns"><button class="btn" data-act="resume">Continue</button><button class="btn2" data-act="restart">${restartArm?'Click again to erase your work and start over':'Start over'}</button></div>`:
- `<p>This module covers Unit 2: translations, reflections, rotations, dilations and sequences. It takes most students 45 to 75 minutes. You can stop and come back on this same device.</p>
- <ul><li><b>Watch</b> short animations for each topic. Play, pause or drag the slider.</li><li><b>Solve</b> ${NP} problems made just for you, right after learning each topic. You get two tries on each one, and a calculator and a rules sheet are built in.</li><li><b>Show your work</b> on problems marked “Show your work”: use the on-screen calculator or type your setup before you check. A correct answer with no work shown earns ½ point.</li><li><b>Explain</b> your thinking ${NE} times. Recording your voice is best, or you can type. You can answer in any language.</li></ul>
- <p>You pass Unit 2 with ${PASS} of ${MAXPTS} points. Problems are worth ${NP} points and explanations ${2*NE}. At least ${EXMIN} of your points must come from explanations, so every explanation counts. You don't need to be perfect.</p><p class="note"><b>Your teacher reviews your work before your grade is final.</b> The points you see here are not your grade yet. Your teacher scores your explanations and may ask you to talk through one of your answers.</p>
+ `<p class="lead">This module covers Unit 2: translations, reflections, rotations, dilations and sequences. It starts with how the proficiency modules work, then teaches each topic and lets you show what you know.</p>
+ <ul class="plan wplan"><li><b>About 10 min</b><span>How proficiency works and what your teacher looks for</span></li><li><b>5 sections</b><span>Watch short animations, then solve ${NP} problems made just for you, with two tries each. A calculator and a rules sheet are built in.</span></li><li><b>${NE} explanations</b><span>Explain your thinking by recording your voice or typing, in any language.</span></li><li><b>Pass at ${PASS}</b><span>You need ${PASS} of ${MAXPTS} points: ${NP} come from problems and ${2*NE} from explanations. At least ${EXMIN} must come from explanations. You don't need to be perfect.</span></li></ul>
+ <p>Most students take 45 to 75 minutes. You can stop and come back on this same device.</p>
+ <p class="note"><b>Your teacher reviews your work before your grade is final.</b> The points you see here are not your grade yet. Your teacher scores your explanations and may ask you to talk through one of your answers.</p>
  <form id="wf"><label for="wn">Your first and last name</label><input id="wn" autocomplete="name" value="${esc(S.name)}" required>
  <label for="we">Your school email</label><input id="we" type="email" autocomplete="email" value="${esc(S.email)}" required>
  <p class="small" id="werr" aria-live="polite"></p>
@@ -871,6 +915,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   if(s.type==='feedback'){sendFeedback(!fbAnswered())}
   go(S.step+1);return}
  if(act==='back'){go(S.step-1);return}
+ if(act==='fnext'){S.aboutN=Math.min(FACTS.length,(S.aboutN||1)+1);S.aboutOpen=S.aboutN-1;S.aboutFocus=true;save();render();say(FACTS[S.aboutOpen].t+' '+FACTS[S.aboutOpen].d);return}
+ if(act==='fopen'){S.aboutOpen=+b.dataset.k;save();render();const e=$('#fh'+S.aboutOpen);if(e)e.focus();return}
  if(act==='resume'){const to=S.resumeTo;S.resumeTo=0;enterAt=Date.now();go(to);return}
  if(act==='restart'){if(!restartArm){restartArm=true;b.textContent=s.type==='finish'?'Click again to erase this attempt':'Click again to erase your work and start over';return}startNew();S.step=0;save();render();refocus(null);return}
  if(act==='resend'){sendSection(b.dataset.s);return}
@@ -914,7 +960,7 @@ document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.fb&&
  else if(id==='scr'){const v=+e.target.value/1000;pause();t=v;draw();syncPlayer();if(s.type==='practice')renderHit()}});
 document.addEventListener('paste',e=>{if(e.target.id!=='extext')return;const es=estate(cur().id),txt=(e.clipboardData&&e.clipboardData.getData('text'))||'';es.pasted+=txt.length;es.pastes++;save()});
 document.addEventListener('drop',e=>{if(e.target.id!=='extext')return;const es=estate(cur().id),txt=(e.dataTransfer&&e.dataTransfer.getData('text'))||'';es.pasted+=txt.length;es.pastes++;save()});
-document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.fb&&e.target.tagName==='INPUT'){readFb(e.target);return}if(e.target.name==='hq'){S.howto=+e.target.value;save();$('#hqfb').innerHTML=hqFb(S.howto);document.querySelectorAll('#page .opt').forEach((o,i)=>o.classList.toggle('right',i===HQ.ans));return}if(e.target.name==='mc'){setAns(+e.target.value)}else if(e.target.id==='op'){lastOp=e.target.value;syncOp()}else if(e.target.id==='pop'){lastOp=e.target.value;$('#pptr').hidden=lastOp!=='tr'}});
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.fb&&e.target.tagName==='INPUT'){readFb(e.target);return}if(/^qk\d$/.test(e.target.name||'')){const i=+e.target.name.slice(2),q=QK[i],ok=+e.target.value===q.a;S.quick=S.quick||{};S.quick[i]=+e.target.value;save();document.querySelectorAll(`input[name="qk${i}"]`).forEach(x=>{const l=x.closest('.opt');l.classList.toggle('right',x.checked&&ok);l.classList.toggle('wrong',x.checked&&!ok)});$('#qf'+i).textContent=ok?'✓ '+q.w:'Not quite. Try another answer.';say(ok?'Correct. '+q.w:'Not quite. Try another answer.');$('#nextb').disabled=!qkDone();return}if(e.target.name==='hq'){S.howto=+e.target.value;save();$('#hqfb').innerHTML=hqFb(S.howto);document.querySelectorAll('#page .opt').forEach((o,i)=>o.classList.toggle('right',i===HQ.ans));return}if(e.target.name==='mc'){setAns(+e.target.value)}else if(e.target.id==='op'){lastOp=e.target.value;syncOp()}else if(e.target.id==='pop'){lastOp=e.target.value;$('#pptr').hidden=lastOp!=='tr'}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
  if(f.id==='wf'){const n=$('#wn').value.trim(),em=$('#we').value.trim();if(n.split(/\s+/).length<2){$('#werr').textContent='Please enter your first and last name.';$('#wn').focus();return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)||!schoolOK(em)){$('#werr').textContent=SCHOOL_MSG;$('#we').focus();return}
   const seed=crypto.getRandomValues(new Uint32Array(1))[0];S=fresh();Object.assign(S,{name:n,email:em,seed,start:Date.now(),attempt:'U2-'+seed.toString(36).toUpperCase().padStart(7,'0')});enterAt=Date.now();go(1);return}
@@ -1040,7 +1086,7 @@ if(location.hash==='#preview'){CONFIG.endpoint='';
  if(!S.name){S.name='Teacher preview';S.email=S.email||'preview@example.org'}
  if(!S.seed){S.seed=crypto.getRandomValues(new Uint32Array(1))[0];S.start=Date.now();S.attempt='PREVIEW'}
  const secT=id=>(SECS.find(x=>x.id===id)||{}).title||'';
- const NAMES={check:null,explain:'Explain your thinking',intro:'Section intro',practice:'Practice puzzle',done:'Section done',quick:'Quick check',welcome:'Welcome',howto:'What a strong explanation looks like',finish:'Finish',feedback:'Feedback (not graded)'};
+ const NAMES={check:null,explain:'Explain your thinking',intro:'Section intro',practice:'Practice puzzle',done:'Section done',quick:'Quick check',welcome:'Welcome',about:'How proficiency modules work',expect:'What your teacher looks for',howto:'What a strong explanation looks like',finish:'Finish',feedback:'Feedback (not graded)'};
  const lab=s=>{let x;if(s.type==='lesson'){try{x=LES[s.key].scenes[s.i].h}catch(e){x='Lesson'}}else if(s.type==='check')x='Problem '+CNUM(s.id);else x=NAMES[s.type]||s.type;return(s.sec?secT(s.sec)+' · ':'')+plain(x)};
  const bar=document.createElement('div');bar.className='pvbar';
  bar.innerHTML=`<label for="pvsel"><b>Teacher preview</b> · Jump to any page. Nothing here is sent or counted.</label><select id="pvsel">${STEPS.map((s,i)=>`<option value="${i}">${i+1}. ${esc(lab(s))}</option>`).join('')}</select>`;
