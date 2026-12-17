@@ -27,6 +27,7 @@ const MAX_TEXT = 5000; // longest typed answer kept, in characters
 
 const STUDENT_HEADERS = ['Unit', 'Name', 'Email', 'Attempt', 'Started', 'Last update', 'Sections done', 'Minutes', 'Problems by standard', 'Problem points', 'Explanation points', 'Total', 'Out of', 'Percent', 'Flags', 'Suggested status', 'Your decision', 'Notes'];
 const EXPL_HEADERS = ['Received', 'Unit', 'Name', 'Email', 'Attempt', 'Section', 'Standard', '#', 'Prompt', 'Typed answer', 'English (auto)', 'Audio', 'Audio seconds', 'Typed chars', 'Pasted chars', 'Seconds on slide', 'Flags', 'Your score (0-2)', 'Notes', 'Answer key (error-analysis prompts)', 'Student said'];
+const FEEDBACK_HEADERS = ['Received', 'Unit', 'Name', 'Email', 'Attempt', 'Skipped', 'Difficulty', 'Animated lessons', 'Most helpful parts', 'Confusing or not working', 'Recorded or typed', 'Why (recorded or typed)', 'Module or quiz', 'Why (module or quiz)', 'Understands better', 'Wants for other units', 'Anything else', 'Device', 'Screen'];
 const PROB_HEADERS = ['Received', 'Unit', 'Name', 'Email', 'Attempt', 'Section', 'Standard', '#', 'Problem', 'Figure', 'Correct answer', 'Try 1', 'Try 2', 'Points', 'Seconds', 'Lesson reviews', 'Calculator work', 'Typed work', 'Work check'];
 
 function setup() {
@@ -34,6 +35,7 @@ function setup() {
   makeSheet_(ss, 'Students', STUDENT_HEADERS);
   const ex = makeSheet_(ss, 'Explanations', EXPL_HEADERS);
   makeSheet_(ss, 'Problems', PROB_HEADERS);
+  makeSheet_(ss, 'Feedback', FEEDBACK_HEADERS);
   ex.getRange('R2:R').setDataValidation(SpreadsheetApp.newDataValidation().requireNumberBetween(0, 2).setAllowInvalid(false).setHelpText('Score 0, 1 or 2 using the rubric.').build());
   ss.getSheetByName('Students').getRange('N2:N').setNumberFormat('0%');
   getFolder_();
@@ -85,6 +87,7 @@ function doPost(e) {
   p.name = String(p.name || '').slice(0, 120);
   if (p.explanation) p.explanation.text = String(p.explanation.text || '').slice(0, MAX_TEXT);
   p.verified = p.unit === 'Unit 0' || codeOk_(p.email, p.code);
+  if (p.feedback) return saveFeedback_(p);
   const lock = LockService.getScriptLock();
   lock.waitLock(30000);
   try {
@@ -143,6 +146,34 @@ function doPost(e) {
       return out_({ ok: true, emailed });
     }
     if (p.final) { if (SEND_EMAIL) notify_(ss, p); refreshOverview_(ss); }
+    return out_({ ok: true });
+  } catch (err) {
+    return out_({ ok: false, error: String(err) });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// Student feedback (not graded): one row per attempt. Sending again replaces that row.
+function saveFeedback_(p) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    const ss = SpreadsheetApp.getActive();
+    const sh = ss.getSheetByName('Feedback') || makeSheet_(ss, 'Feedback', FEEDBACK_HEADERS);
+    const f = p.feedback || {};
+    const t = v => String(v == null ? '' : v).slice(0, 1000);
+    const row = [new Date(), p.unit, p.name, p.email, p.attempt, f.skipped ? 'Yes' : '', t(f.difficulty), t(f.animations), t(f.helpful), t(f.confusing), t(f.recordOrType), t(f.recordWhy), t(f.moduleOrQuiz), t(f.moduleWhy), t(f.understand), t(f.otherUnits), t(f.anythingElse), t(f.device), t(f.screen)].map(safe_);
+    const last = sh.getLastRow();
+    let r = last + 1;
+    if (last > 1) {
+      const ids = sh.getRange(2, 5, last - 1, 1).getValues();
+      const i = ids.findIndex(x => String(x[0]) === String(p.attempt));
+      if (i >= 0) r = i + 2;
+    }
+    sh.getRange(r, 1, 1, row.length).setValues([row]);
+    sh.getRange(r, 1).setNumberFormat('mmm d, h:mm am/pm');
+    sh.getRange(r, 10, 1, 8).setWrap(true);
     return out_({ ok: true });
   } catch (err) {
     return out_({ ok: false, error: String(err) });
