@@ -19,7 +19,7 @@ const AUDIO_FOLDER = 'Proficiency module recordings';
 const SEND_EMAIL = true; // email you when a student finishes a whole module
 const EMAIL_UNLOCK_CODE = true; // email students their Unit 0 unlock code
 const UNIT0_MAX_MOVED = 3; // students still learning more than this many Unit 0 skills talk with you before getting a code
-const UNIT0_REQUIRED_FROM = '2027-01-01'; // from this date, unit work without a verified Unit 0 code gets a flag
+const UNIT0_REQUIRED_FROM = '2099-01-01'; // far-off date = Unit 0 is optional; // from this date, unit work without a verified Unit 0 code gets a flag
 const SCHOOL_DOMAIN = 'mewebacademy.org'; // only emails ending in this domain (or a subdomain of it) are accepted
 const MAX_SENDS_PER_HOUR = 30; // per student email; a whole module sends about 5 times
 const MAX_POST_BYTES = 8000000; // about 8 MB; a 3-minute recording is well under this

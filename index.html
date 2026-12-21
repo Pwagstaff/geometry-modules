@@ -66,7 +66,7 @@ main{padding-block:32px 48px}
 {
 const ENDPOINT='https://script.google.com/macros/s/AKfycbyZ6epRlr-F3AzU7qvg8S4hs7hnb2yA2wvHlF6VpmZ3bed31VKrL5C-b4ghBvQlwilXCA/exec';
 const UNITS=[
- {n:'Unit 0: Getting ready',d:'How the modules work, plus a skills check. Required first.',href:'unit0-module.html',c:'--s0',first:true},
+ {n:'Unit 0: Getting ready',d:'How the modules work, plus a check of the math skills you’ll need. The best place to start.',href:'unit0-module.html',c:'--s0',first:true},
  {n:'Unit 1: Dimensional Geometry',d:'Area, volume, surface area and density',c:'--sA'},
  {n:'Unit 2: Transformations',d:'Translations, reflections, rotations, dilations and sequences',href:'unit2-module.html',c:'--sB'},
  {n:'Unit 3: Geometric Arguments',d:'',c:'--sC'},
@@ -74,8 +74,10 @@ const UNITS=[
 const $=s=>document.querySelector(s);
 const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 const PV=location.hash==='#preview';
+const UNIT0_REQUIRED=false; // true = the unit modules stay locked until a student enters a Unit 0 code
+const OPEN=PV||!UNIT0_REQUIRED;
 let U=null;try{U=JSON.parse(localStorage.getItem('geo-unlock')||'null')}catch(e){}
-function draw(){const on=PV||!!(U&&U.code);if(PV){$('#unlock').hidden=true;$('#pvb').hidden=false}$('#locked').hidden=on;$('#open').hidden=!on||PV;if(on&&U)$('#uwho').textContent='Signed in as '+U.email+'.';
+function draw(){const on=OPEN||!!(U&&U.code);if(OPEN)$('#unlock').hidden=true;if(PV)$('#pvb').hidden=false;$('#locked').hidden=on;$('#open').hidden=!on||OPEN;if(on&&U)$('#uwho').textContent='Signed in as '+U.email+'.';
  $('#list').innerHTML=UNITS.map(u=>{const hr=u.href+(PV?'#preview':'');const right=u.first?`<a class="go" href="${hr}">Start Unit 0</a>`:!u.href?'<span class="soon">Coming soon</span>':on?`<a class="go" href="${hr}">Start ${u.n.split(':')[0]}</a>`:`<span class="lock">${LOCK}Finish Unit 0</span>`;
   return`<li class="card${u.first?' first':''}" style="--c:var(${u.c})"><div><h2>${u.n}</h2>${u.d?`<p>${u.d}</p>`:''}</div>${right}</li>`}).join('')}
 $('#uf').addEventListener('submit',async e=>{e.preventDefault();const email=$('#ue').value.trim().toLowerCase(),code=$('#uc').value.trim().toUpperCase(),m=$('#um');if(!/^[^@\s]+@([a-z0-9-]+\.)*mewebacademy\.org$/i.test(email)){m.className='msg bad';m.textContent='Use your school email address (it ends in mewebacademy.org).';return}m.className='msg';m.textContent='Checking…';
