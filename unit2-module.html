@@ -418,12 +418,12 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var
 .bar{flex:1 1 160px;display:flex;gap:4px}.bar i{flex:1;height:8px;border-radius:4px;background:var(--edge);overflow:hidden}.bar i b{display:block;height:100%;width:0;background:var(--me)}
 .pt{color:var(--muted);font-size:15px;min-width:92px}details{margin-top:16px;border:1px solid var(--edge);border-radius:12px;padding:10px 16px}summary{font-weight:700;cursor:pointer}details li{margin:6px 0}
 .note{color:var(--muted);font-size:15px;margin:10px 0 0}text{font-family:'Atkinson Hyperlegible Next',Verdana,sans-serif}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(min-width:760px){.scr{max-width:max(600px,calc((100vh - 232px)*1.93));margin:0 auto}.side{min-height:0;padding:10px 20px}}
+@media(min-width:760px){.show svg.g{height:max(270px,calc(100vh - 236px));max-height:560px}.side{min-height:0;padding:8px 22px;gap:6px}.side svg{max-height:150px}.st{min-height:0}.cap{min-height:62px;padding:8px 18px}}
 </style>
 </head>
 <body>
 <main>
-<h1>Rotations in two steps</h1>
+<h1 class="sr">Rotations in two steps</h1>
 <section class="scr" aria-label="Video">
  <div class="show"><svg class="g" id="g" viewBox="0 0 600 600" role="img" aria-label="Coordinate grid. The captions and transcript describe each step."></svg>
  <div class="side"><p class="what" id="what"></p><svg id="n" viewBox="0 0 520 210" role="img" aria-label="(6, 2)"></svg><ul class="st" id="st"></ul><p class="rl" id="rl"></p></div></div>
