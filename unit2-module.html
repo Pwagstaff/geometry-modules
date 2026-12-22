@@ -351,6 +351,7 @@ a.btn.as{display:inline-flex;align-items:center;text-decoration:none}
 @media(min-width:820px){#stage .left{position:sticky;top:10px;align-self:start}.top{padding-top:14px;padding-bottom:12px}.top .bar{margin-top:10px}main.band{padding-top:18px}.fig,.player,.key{max-width:clamp(480px,calc(100dvh - 250px),680px)}}
 @media(min-width:601px){body:has(#calcb:not([hidden]))::after{content:'';position:fixed;left:0;right:0;bottom:0;height:calc(54px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--edge);z-index:29}.calcb{bottom:calc(6px + env(safe-area-inset-bottom,0px));min-height:42px;box-shadow:none}}
 @media(max-width:600px){.calcb{right:0;bottom:0;width:50%;justify-content:center;border-radius:0;box-shadow:none;border-top:1px solid var(--bg);min-height:calc(52px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px)}.fmb{right:50%;border-right:1px solid var(--bg)}}
+.vdlg{width:min(1120px,96vw);height:min(860px,94dvh);max-width:none;max-height:none;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--bg);color:var(--ink)}.vdlg[open]{display:flex;flex-direction:column}.vdlg::backdrop{background:rgba(10,14,20,.65)}.vtop{padding:10px 14px;border-bottom:1px solid var(--edge)}.vtop button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--band,#1e40d8);color:#fff;cursor:pointer}.vtop button:focus-visible{outline:3px solid var(--me);outline-offset:2px}.vdlg iframe{flex:1;width:100%;border:0;background:var(--bg)}button.vid{font:inherit;text-decoration:underline;font-weight:700;background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-align:left}
 </style>
 
 <header class="top band">
@@ -391,6 +392,116 @@ a.btn.as{display:inline-flex;align-items:center;text-decoration:none}
 <section id="fm" class="calc fm" aria-label="Rules and words" hidden><div class="chd" title="Drag to move"><b>Rules and words</b><span class="cbt"><button type="button" class="cmv" id="fmmv" aria-label="Move the rules sheet to another corner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></button><button type="button" class="cx" id="fmx" aria-label="Close rules and words">×</button></span></div><div id="fmc" class="fmc" tabindex="0" role="region" aria-label="Rules list"></div></section>
 
 
+<script type="text/plain" id="vid-rules"><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotations in two steps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14171c);--ink:light-dark(#15181d,#eef1f5);--muted:light-dark(#4c535d,#b3bcc8);--panel:light-dark(#f3f5f9,#1f242c);--paper:light-dark(#f3f9fd,#191f27);--line:light-dark(#b9cbd8,#3a4654);--edge:light-dark(#d3d9e1,#3a424d);--field:light-dark(#6b7480,#8b95a3);--pre:light-dark(#2049e0,#8ea6ff);--me:light-dark(#c4380e,#ff9166);--ok:light-dark(#0a7a3d,#5fd693);--band:#1e40d8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Atkinson Hyperlegible Next',Verdana,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px max(16px,3vw) 40px}h1{font:700 26px/1.2 'Space Grotesk',Verdana,sans-serif;margin:0 0 12px}
+.scr{border:1px solid var(--edge);border-radius:16px;overflow:hidden;background:var(--bg)}
+.show{display:grid;grid-template-columns:minmax(0,1fr);gap:0}@media(min-width:760px){.show{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}}
+.show svg{display:block;width:100%;height:auto}.g{background:var(--paper)}
+.side{padding:18px 22px;display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:250px}
+.what{font:700 24px/1.2 'Space Grotesk',Verdana,sans-serif;margin:0;min-height:1.2em}
+.st{list-style:none;margin:0;padding:0;display:grid;gap:8px;min-height:104px}.st li{padding:8px 14px;border-radius:10px;border:1.5px solid var(--edge);color:var(--muted)}.st li.on{color:var(--ink);font-weight:700;border-color:var(--me);background:color-mix(in srgb,var(--me) 10%,var(--bg))}
+.rl{margin:0;font-weight:700;font-size:19px;min-height:1.5em}
+.cap{margin:0;padding:12px 18px;min-height:78px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;line-height:1.4;background:#10131a;color:#fff}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px;border-top:1px solid var(--edge)}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--field);background:var(--bg);color:var(--ink);cursor:pointer}button.go{background:var(--band);color:#fff;border-color:var(--band);min-width:112px}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--me);outline-offset:2px}
+.bar{flex:1 1 160px;display:flex;gap:4px}.bar i{flex:1;height:8px;border-radius:4px;background:var(--edge);overflow:hidden}.bar i b{display:block;height:100%;width:0;background:var(--me)}
+.pt{color:var(--muted);font-size:15px;min-width:92px}details{margin-top:16px;border:1px solid var(--edge);border-radius:12px;padding:10px 16px}summary{font-weight:700;cursor:pointer}details li{margin:6px 0}
+.note{color:var(--muted);font-size:15px;margin:10px 0 0}text{font-family:'Atkinson Hyperlegible Next',Verdana,sans-serif}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:760px){.scr{max-width:max(600px,calc((100vh - 232px)*1.93));margin:0 auto}.side{min-height:0;padding:10px 20px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Rotations in two steps</h1>
+<section class="scr" aria-label="Video">
+ <div class="show"><svg class="g" id="g" viewBox="0 0 600 600" role="img" aria-label="Coordinate grid. The captions and transcript describe each step."></svg>
+ <div class="side"><p class="what" id="what"></p><svg id="n" viewBox="0 0 520 210" role="img" aria-label="(6, 2)"></svg><ul class="st" id="st"></ul><p class="rl" id="rl"></p></div></div>
+ <p class="cap" id="cap"></p>
+ <div class="ctl"><button class="go" id="play">▶ Play</button><button id="back">Back</button><button id="next">Next</button><span class="bar" id="bar" aria-hidden="true"></span><span class="pt" id="pt"></span><button id="voice" aria-pressed="true">Voice: on</button><button id="slow" aria-pressed="false">Slower</button></div>
+</section>
+<p class="note" id="note"></p>
+<details><summary>Read the transcript</summary><ol id="tr"></ol></details>
+<div class="sr" id="live" aria-live="polite"></div>
+</main>
+<script>
+{
+/* ===== your own recording =====
+   1. Record the transcript as one file, save it next to this page (for example rotations.mp3).
+   2. Put its name in src, and in at the second when each of the 10 parts starts. The page then plays your voice in place of the computer voice. */
+const AUDIO={src:'',at:[]};
+const M='−',$=s=>document.querySelector('#'+s),C=x=>Math.max(0,Math.min(1,x)),seg=(u,a,b)=>C((u-a)/(b-a)),ez=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,fm=v=>String(v).replace('-',M);
+/* one entry per spoken line: s = words, d = seconds without a voice, w = heading, st = steps, on(u) = lit step, rule, draw */
+const T3=[[2,1],[6,2],[3,5]];
+const P=[
+ {s:'Point B is at 6, 2. Where does it land if you turn it 90 degrees counterclockwise?',d:6.5,w:'Where does B land?',num:[6,2,0,0,0],grid:u=>({pre:1,sweep:90*seg(u,.45,.95),q:u>.9})},
+ {s:'Counterclockwise is the opposite of how clock hands move. The origin stays still, and B swings around it.',d:8,w:'90° counterclockwise',num:[6,2,0,0,0],grid:u=>({pre:1,rot:90*ez(seg(u,.35,.9))})},
+ {s:'You don’t have to guess. Step one: swap the two numbers. 6, 2 becomes 2, 6.',d:7,w:'90° counterclockwise',st:['Swap the two numbers','Change the sign of the new x'],on:u=>u>.3?0:-1,num:u=>[6,2,ez(seg(u,.42,.72)),0,0],grid:()=>({pre:1,rot:90})},
+ {s:'Step two: change the sign of the new x. So B prime is at negative 2, 6.',d:6.5,w:'90° counterclockwise',st:['Swap the two numbers','Change the sign of the new x'],on:()=>1,num:u=>[6,2,1,ez(seg(u,.2,.42)),0],rule:u=>u>.75?`(x, y) → (${M}y, x)`:'',grid:u=>({pre:1,rot:90,lab:u>.5?`B′(${M}2, 6)`:''})},
+ {s:'Turning clockwise? Swap the numbers again. This time, change the sign of the new y. That gives you 2, negative 6.',d:9,w:'90° clockwise',st:['Swap the two numbers','Change the sign of the new y'],on:u=>u<.2?-1:u<.5?0:1,num:u=>[6,2,ez(seg(u,.22,.42)),0,ez(seg(u,.55,.7))],rule:u=>u>.85?`(x, y) → (y, ${M}x)`:'',grid:u=>({pre:1,rot:-90*ez(seg(u,.02,.35)),lab:u>.75?`B′(2, ${M}6)`:''})},
+ {s:'For 180 degrees, don’t swap. Just change both signs: negative 6, negative 2.',d:7,w:'180°, a half turn',st:['Do not swap','Change both signs'],on:u=>u<.4?0:1,num:u=>[6,2,0,ez(seg(u,.45,.6)),ez(seg(u,.52,.67))],rule:u=>u>.82?`(x, y) → (${M}x, ${M}y)`:'',grid:u=>({pre:1,rot:180*ez(seg(u,.05,.45)),lab:u>.7?`B′(${M}6, ${M}2)`:''})},
+ {s:'And 270 degrees is just 90 the other way. So 270 clockwise lands in the same place as 90 counterclockwise.',d:8.5,w:'270° is 90° the other way',st:['270° clockwise = 90° counterclockwise','270° counterclockwise = 90° clockwise'],on:u=>u>.4?0:-1,num:[6,2,1,1,0],grid:u=>({pre:1,ghost:90,rot:-270*ez(seg(u,.1,.85)),lab:u>.88?`B′(${M}2, 6)`:''})},
+ {s:'Your turn. Point C is at 3, 5. Turn it 90 degrees clockwise. Pause here if you need more time.',d:8,hold:5,w:'Your turn: 90° clockwise',num:[3,5,0,0,0],grid:u=>({c:1,sweep:-90*seg(u,.45,.75),q:u>.72}),think:1},
+ {s:'Swap to get 5, 3. Then change the sign of the new y. C prime is at 5, negative 3.',d:8,w:'90° clockwise',st:['Swap the two numbers','Change the sign of the new y'],on:u=>u<.38?0:1,num:u=>[3,5,ez(seg(u,.05,.25)),0,ez(seg(u,.45,.6))],grid:u=>({c:1,rot:-90*ez(seg(u,.6,.88)),lab:u>.88?`C′(5, ${M}3)`:''})},
+ {s:'So for 90 degrees, swap, then change one sign. For 180, change both signs.',d:7,w:'Remember',st:['90°: swap, then change one sign','180°: change both signs'],on:u=>u<.6?0:1,num:null,grid:u=>({pre:1,rot:u<.55?90:180,both:1})}];
+const N=P.length,c=(600-16)/15.6,X=x=>300+x*c,Y=y=>300-y*c,rt=(q,d)=>{const a=d*Math.PI/180;return[q[0]*Math.cos(a)-q[1]*Math.sin(a),q[0]*Math.sin(a)+q[1]*Math.cos(a)]};
+let base='';{let l='';for(let i=-7;i<=7;i++)l+=`M${X(i)} ${Y(-7)}V${Y(7)}M${X(-7)} ${Y(i)}H${X(7)}`;let k='';for(let i=-7;i<=7;i++)if(i)k+=`<text x="${X(i)}" y="${Y(0)+18}" text-anchor="middle">${fm(i)}</text><text x="${X(0)-7}" y="${Y(i)+5}" text-anchor="end">${fm(i)}</text>`;
+ base=`<path d="${l}" stroke="var(--line)" fill="none"/><path d="M${X(-7.5)} ${Y(0)}H${X(7.5)}M${X(0)} ${Y(-7.5)}V${Y(7.5)}" stroke="var(--ink)" stroke-width="2"/><g font-size="14" fill="var(--muted)">${k}</g><g font-size="18" font-weight="700" font-style="italic" fill="var(--ink)"><text x="${X(7.3)}" y="${Y(0)-10}" text-anchor="end">x</text><text x="${X(0)+10}" y="${Y(7.2)+4}">y</text></g>`}
+const poly=(p,col,o={})=>`<path d="M${p.map(q=>X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('L')}Z" fill="${o.nf?'none':col}" fill-opacity=".15" stroke="${col}" stroke-width="3" stroke-linejoin="round" ${o.dash?'stroke-dasharray="8 6"':''}/>`;
+const dot=(q,col,r=7)=>`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="${r}" fill="${col}"/>`;
+const arc=(q,d,col,w,dash)=>{const r=Math.hypot(...q)*c,e=rt(q,d);return Math.abs(d)<1?'':`<path d="M${X(q[0])} ${Y(q[1])}A${r} ${r} 0 ${Math.abs(d)>180?1:0} ${d>0?0:1} ${X(e[0]).toFixed(1)} ${Y(e[1]).toFixed(1)}" fill="none" stroke="${col}" stroke-width="${w}" ${dash?'stroke-dasharray="7 6"':''} marker-end="url(#h)"/>`};
+/* a label sits above or below its point (up = 1 or -1), never on top of it */
+const lab=(q,t,col,up,end)=>{const w=t.length*10.4+12,h=28,x=Math.max(6,Math.min(594-w,X(q[0])-(end?w:w/2))),y=Math.max(3,Math.min(569,Y(q[1])+(up>0?-14-h:14)));return`<rect class="pb" x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="var(--bg)" stroke="${col}" stroke-width="1.5"/><text class="pl" x="${x+w/2}" y="${y+20}" text-anchor="middle" font-size="19" font-weight="700" fill="${col}">${t}</text>`};
+function grid(o){const B='var(--pre)',O='var(--me)',q=o.c?[3,5]:[6,2],nm=o.c?'C(3, 5)':'B(6, 2)',shape=o.c?null:T3;let h=`<defs><marker id="h" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--me)"/></marker></defs>`+base;
+ if(o.ghost)h+=poly(T3.map(p=>rt(p,o.ghost)),'var(--ok)',{dash:1,nf:1});
+ const r=o.rot||0,sw=o.sweep||0;h+=`<path d="M${X(0)} ${Y(0)}L${X(q[0])} ${Y(q[1])}" stroke="${B}" stroke-width="2"/>`;
+ if(sw){h+=arc(q,sw,O,3,1);if(o.q){const e=rt(q,sw);h+=`<circle cx="${X(e[0])}" cy="${Y(e[1])}" r="20" fill="var(--bg)" stroke="${O}" stroke-width="3"/><text x="${X(e[0])}" y="${Y(e[1])+9}" text-anchor="middle" font-size="26" font-weight="700" fill="${O}">?</text>`}}
+ if(shape)h+=poly(shape,B);if(r){const e=rt(q,r);h+=`<path d="M${X(0)} ${Y(0)}L${X(e[0])} ${Y(e[1])}" stroke="${O}" stroke-width="2"/>`+arc(q,r,O,3)+(shape?poly(shape.map(p=>rt(p,r)),O):'')+dot(e,O)}
+ h+=dot([0,0],'var(--ink)',5)+dot(q,B)+lab(q,nm,B,o.c?1:-1,!o.c);if(r&&o.lab){const e=rt(q,r);h+=lab(e,o.lab,O,e[1]>0?1:-1)}$('g').innerHTML=h}
+/* the two numbers trade places, then a sign drops in */
+function nums(a){$('n').style.display=a?'':'none';if(!a)return;const[x,y,p,s1,s2]=a,mv=p>0&&p<1,A=120+46*s1,K=A+58,B=K+74+46*s2,Z=B+58,ox=(520-Z-20)/2,big=(X0,Y0,t,col)=>`<text x="${X0+ox}" y="${Y0}" text-anchor="middle" font-size="96" font-weight="700" fill="${col}">${t}</text>`,up=Math.sin(Math.PI*p)*64;
+ const sg=(px,s)=>s?`<text x="${px+ox-54}" y="${135-(1-s)*50}" text-anchor="middle" font-size="96" font-weight="700" fill="var(--me)" opacity="${s}">${M}</text>`:'';
+ $('n').innerHTML=big(28,135,'(','var(--ink)')+(mv?'':big(K,135,',','var(--ink)'))+big(Z,135,')','var(--ink)')+big(A+(B-A)*p,135-up,x,mv||p===1?'var(--me)':'var(--pre)')+big(B+(A-B)*p,135+up*.9,y,mv||p===1?'var(--me)':'var(--pre)')+sg(A,s1)+sg(B,s2);
+ const v=p<.5?[x,y]:[y,x];$('n').setAttribute('aria-label',`(${s1>.5?'negative ':''}${v[0]}, ${s2>.5?'negative ':''}${v[1]})`)}
+let i=0,t=0,playing=false,raf=0,last=0,spoken=false,voiceOn=true,rate=1,done=false,seq=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,SS=window.speechSynthesis,AU=AUDIO.src?new Audio(AUDIO.src):null,hasV=()=>!!AU||!!(SS&&window.SpeechSynthesisUtterance);
+const D=k=>AU?((AUDIO.at[k+1]??(AU.duration||AUDIO.at[k]+P[k].d))-AUDIO.at[k]):P[k].d/rate;
+let sig='';
+function draw(){const p=P[i],u=reduce&&playing?1:C(t/D(i)),val=x=>typeof x==='function'?x(u):x;grid(p.grid(u));nums(val(p.num));const on=p.on?p.on(u):-1,k=i+'|'+on+'|'+(p.rule?p.rule(u):'')+'|';
+ if(k!==sig){sig=k;$('what').textContent=p.w;$('st').innerHTML=(p.st||[]).map((x,j)=>`<li class="${j===on?'on':''}">${x}</li>`).join('');$('rl').textContent=p.rule?p.rule(u):'';$('cap').textContent=p.s;$('pt').textContent=`Part ${i+1} of ${N}`;$('back').disabled=i===0;$('next').disabled=i===N-1}
+ const tot=D(i)+(p.hold||0);[...$('bar').children].forEach((e,j)=>e.firstChild.style.width=(j<i?100:j>i?0:100*C(t/tot))+'%');if(p.think&&t>D(i)&&playing)$('rl').textContent='Thinking time: '+Math.max(1,Math.ceil(tot-t));else if(p.think)$('rl').textContent=''}
+function hush(){seq++;if(SS&&!AU)SS.cancel();if(AU)AU.pause()}
+function speak(){spoken=false;if(!voiceOn||!hasV()){spoken=true;return}if(AU){AU.playbackRate=rate;if(Math.abs(AU.currentTime-(AUDIO.at[i]+t))>.4)AU.currentTime=AUDIO.at[i]+t;AU.play().catch(()=>{spoken=true});spoken=true;return}
+ const my=++seq;SS.cancel();const u=new SpeechSynthesisUtterance(P[i].s.replace(/′/g,' prime'));u.lang='en-US';u.rate=.95*rate;const v=SS.getVoices().filter(x=>/^en[-_]US/i.test(x.lang));const best=v.find(x=>/natural|google us|samantha|aria|jenny/i.test(x.name))||v[0];if(best)u.voice=best;u.onend=u.onerror=()=>{if(my===seq)spoken=true};SS.speak(u);
+ /* no voice on this device: carry on with captions */setTimeout(()=>{if(my===seq&&!SS.speaking&&!SS.pending)spoken=true},1500)}
+function sync(){$('play').textContent=playing?'Pause':done?'▶ Play again':t||i?'▶ Keep going':'▶ Play'}
+function start(){if(done){done=false;i=0;t=0}else if(!AU&&voiceOn&&t<D(i))t=0;playing=true;last=performance.now();speak();sync();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
+function stop(){playing=false;cancelAnimationFrame(raf);hush();sync();draw()}
+function tick(n){if(!playing)return;t+=Math.min(.1,(n-last)/1000)*(AU?rate:1);last=n;const tot=D(i)+(P[i].hold||0);const lim=20;if(t>=tot&&(spoken||t>tot+lim)){if(i<N-1){i++;t=0;sig='';if(!AU||P[i-1].hold)speak()}else{t=tot;done=true;stop();return}}draw();raf=requestAnimationFrame(tick)}
+function jump(k){hush();i=Math.max(0,Math.min(N-1,k));done=false;sig='';if(playing){t=0;last=performance.now();speak()}else{t=D(i)}draw();sync();if(!playing)$('live').textContent=P[i].s}
+$('bar').innerHTML=P.map(()=>'<i><b></b></i>').join('');$('tr').innerHTML=P.map(p=>`<li>${p.s}</li>`).join('');
+$('play').onclick=()=>playing?stop():start();$('back').onclick=()=>jump(i-1);$('next').onclick=()=>jump(i+1);
+$('voice').onclick=()=>{voiceOn=!voiceOn;$('voice').setAttribute('aria-pressed',voiceOn);$('voice').textContent='Voice: '+(voiceOn?'on':'off');if(!voiceOn){hush();spoken=true}else if(playing){t=0;speak()}};
+$('slow').onclick=()=>{rate=rate===1?.8:1;$('slow').setAttribute('aria-pressed',rate!==1);if(playing){t=0;speak()}draw()};
+$('note').textContent=AU?'':hasV()?'The computer voice comes from your device, so it may sound different on other devices. Captions are always on.':'This device has no computer voice. Follow along with the captions.';
+addEventListener('pagehide',hush);document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop()});
+if(SS)SS.getVoices();window.__v={P,D,set:(k,u)=>{i=k;t=u*D(k);sig='';draw()},get i(){return i},get done(){return done}};
+draw();sync();
+}
+<\/script>
+</body>
+</html>
+</script>
 <script>
 {
 /* ===== Settings: paste your Google Apps Script web app URL between the quotes ===== */
@@ -585,7 +696,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-voc]');if(
 const KA='https://www.khanacademy.org/math/geometry/hs-geo-transformations/';
 const VID={id:[KA+'hs-geo-transformations-intro/v/identifying-transformations',4],tr:[KA+'hs-geo-translations/v/translating-points',4],find:[KA+'hs-geo-translations/v/formal-translation-tool-example',2],ref:[KA+'hs-geo-reflections/v/reflecting-points',4],refs:[KA+'hs-geo-reflections/v/reflecting-shapes',3],rot:[KA+'hs-geo-rotations/v/rotating-points',2],rules:['videos/rotations.html','1½'],dil:[KA+'hs-geo-dilations/v/dilating-points-example',3],sf:[KA+'hs-geo-dilations/v/dilation-scale-factor',5],map:['https://www.khanacademy.org/math/geometry/xff63fac4:hs-geo-transformation-properties-and-proofs/hs-geo-rigid-transformations-overview/v/mapping-shapes',9]};
 const vidFor=(key,i,k)=>key==='tr'?(i===3?'find':'tr'):key==='ref'?(k==='c6'?'refs':'ref'):key==='id'?'id':key==='rot'?(i===0?'rot':'rules'):key==='dil'?(i===4?'sf':'dil'):'map';
-const vidHTML=k=>`<p class="vids"><a class="vid" href="${VID[k][0]}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>Watch a video (${VID[k][1]} min)<span class="sr">, optional, opens in a new tab</span></a></p>`;
+const vidHTML=k=>k==='rules'?`<p class="vids"><button type="button" class="vid" data-own="rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>Watch a video (${VID[k][1]} min)<span class="sr">, optional, opens on this page</span></button></p>`:`<p class="vids"><a class="vid" href="${VID[k][0]}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>Watch a video (${VID[k][1]} min)<span class="sr">, optional, opens in a new tab</span></a></p>`;
 
 /* ===== module steps ===== */
 const SECS=[{id:'A',title:'Translations',std:'A.1',mins:10,goal:'Slide shapes using rules like <span class=m>(x, y) → (x + 3, y − 2)</span>, and write the rule for a slide you can see.'},{id:'B',title:'Reflections',std:'A.1',mins:12,goal:'Flip shapes over the x-axis, the y-axis, and lines like x = 3 or y = −1.'},{id:'C',title:'Rotations',std:'A.1',mins:12,goal:'Turn shapes 90°, 180° and 270° around the origin, in either direction.'},{id:'D',title:'Dilations',std:'A.2',mins:12,goal:'Stretch and shrink shapes from the origin, and find a scale factor.'},{id:'E',title:'Sequences',std:'A.4',mins:15,goal:'Name the move that was used. Then use two or more moves to fit one shape onto another.'}];
@@ -716,6 +827,17 @@ function paint(el,build,hold,alts){const now=t;t=0;const a=build();t=1;const b=b
  el.innerHTML=c.h;setLabels(el);return c}
 function tidy(el){const h=el.innerHTML;planLabels(el,[{h,key:1}],'');setLabels(el)}
 
+/* Page 51 (Try it: dilations) only: labels are placed picture by picture, which reads better at 1/3 and 1/2 */
+function tidyEach(el){const V=(el.getAttribute('viewBox')||'0 0 0 0').split(' ').map(Number),box=t=>{const b=t.getBBox();return[b.x,b.y,b.width,b.height]},hit=(a,b,p=0)=>Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0])+p)*Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1])+p);
+ const soft=[...el.querySelectorAll('.tk text,.axl text')].map(box),hard=[...el.querySelectorAll('.nm')].map(box),dots=[...el.querySelectorAll('circle')].filter(c=>c.getAttribute('fill')!=='none'&&c.id!=='gh').map(c=>{const q=+c.getAttribute('r');return[c.getAttribute('cx')-q,c.getAttribute('cy')-q,2*q,2*q]});
+ const D=[...Array(12)].map((_,i)=>[Math.cos(i*Math.PI/6),Math.sin(i*Math.PI/6)]);
+ el.querySelectorAll('[data-at]').forEach(tx=>{const b=box(tx);if(!b[2])return;const w=b[2],hh=b[3]*.72,to=tx.dataset.to.split(',').map(Number),side=tx.dataset.side;let best=null;
+  tx.dataset.at.split(';').forEach((a,ai)=>{const[ax,ay]=a.split(',').map(Number),dirs=side==='x'?[to,[-to[0],0]]:side==='y'?[to,[0,1]]:[to,...D];
+   dirs.forEach(u=>{for(const g of side?[6]:[8,13,20]){const cx=ax+u[0]*(g+w/2),cy=ay+u[1]*(g+hh/2),k=[cx-w/2,cy-hh/2,w,hh];let c=(1-(u[0]*to[0]+u[1]*to[1]))*14+(g-8)*.8+ai*8;
+    hard.forEach(q=>{const o=hit(k,q,2);if(o)c+=400+o*6});dots.forEach(q=>{const o=hit(k,q,1);if(o)c+=60+o*3});soft.forEach(q=>{const o=hit(k,q,1);if(o)c+=45+o*1.5});
+    if(k[0]<2||k[1]<2||k[0]+w>V[2]-2||k[1]+hh>V[3]-2)c+=2000;if(!best||c<best.c)best={c,k,cx,cy}}})});
+  tx.setAttribute('text-anchor','middle');tx.setAttribute('x',best.cx);tx.setAttribute('y',best.cy+hh/2-1);hard.push(best.k);el.appendChild(tx)})}
+
 /* lesson drawing */
 let t=0,playing=false,raf=0,last=0,dur=2000,timer=0,tseq=null;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -728,8 +850,8 @@ const lSpec=sc=>sc.try==='seq'?(tseq.steps.length?{type:'seq',steps:tseq.steps}:
 const lTarget=(les,sc)=>sc.try==='seq'?tseq.tgt:(sc.target?lPre(les,sc).map(q=>fin(sc.spec,q)):null);
 function rigidStep(r){return pick(r,[{type:'ref',v:false,k:0},{type:'ref',v:true,k:0},{type:'rot',deg:90},{type:'rot',deg:-90},{type:'rot',deg:180}])}
 function newPuzzle(){const r=mul(Date.now()&0xffffffff);for(;;){const pre=poly(r,1,5,1,5,3,3),steps=[rigidStep(r),{type:'tr',dx:nz(r,-5,5),dy:nz(r,-5,5)}];if(r()<.4)steps.reverse();const tgt=pre.map(q=>fin({type:'seq',steps},q));if(!fits(tgt,9))continue;if(steps[0].type==='tr'){const v=fin(steps[1],[steps[0].dx,steps[0].dy]);steps.splice(0,2,steps[1],{type:'tr',dx:v[0]+0,dy:v[1]+0})}tseq={pre,tgt,steps:[],ans:steps};return}}
-function drawLesson(){const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);const{sc}=lesScene(),c=paint(svg,()=>lessonPic(W,H),sc.try?`${S.step}/${W}x${H}/${document.fonts?document.fonts.status:''}`:'',TRYS[sc.try]&&(()=>{const was=sc.cur;const o=TRYS[sc.try].map(x=>{sc.cur=x;return lessonPic(W,H).h});sc.cur=was;return o}));moveTxt(c.txt);const tb=$('#tbl');if(tb)tb.classList.toggle('done',t>=1)}
-const TRYS={rot:[90,-90,180,270,-270].map(deg=>({type:'rot',deg})),dil:[[1,3],[1,2],[2,1],[3,1]].map(([n,d])=>({type:'dil',n,d})),ref:[true,false].flatMap(v=>[-3,-1,0,1,3].map(k=>({type:'ref',v,k}))),tr:[[4,-3],[-4,3],[3,3],[-3,-3],[0,4],[4,0]].map(([dx,dy])=>({type:'tr',dx,dy}))};
+function drawLesson(){const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);const{sc}=lesScene();let c;if(sc.try==='dil'){c=lessonPic(W,H);svg.innerHTML=c.h;tidyEach(svg);PLAN={sig:'',L:{},hold:''}}else c=paint(svg,()=>lessonPic(W,H),sc.try?`${S.step}/${W}x${H}/${document.fonts?document.fonts.status:''}`:'',TRYS[sc.try]&&(()=>{const was=sc.cur;const o=TRYS[sc.try].map(x=>{sc.cur=x;return lessonPic(W,H).h});sc.cur=was;return o}));moveTxt(c.txt);const tb=$('#tbl');if(tb)tb.classList.toggle('done',t>=1)}
+const TRYS={rot:[90,-90,180,270,-270].map(deg=>({type:'rot',deg})),ref:[true,false].flatMap(v=>[-3,-1,0,1,3].map(k=>({type:'ref',v,k}))),tr:[[4,-3],[-4,3],[3,3],[-3,-3],[0,4],[4,0]].map(([dx,dy])=>({type:'tr',dx,dy}))};
 function lessonPic(W,H){const{les,sc}=lesScene(),pre=lPre(les,sc),spec=lSpec(sc);
  const G=gridSVG(les.R,W,H),{X,Y,c,dr,R}=G,n=pre.length;
  let h=`<defs><clipPath id="cl"><rect x="${X(-R-.5)}" y="${Y(R+.5)}" width="${c*(2*R+1)}" height="${c*(2*R+1)}"/></clipPath><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--me)"/></marker></defs>`+G.h;
@@ -752,7 +874,7 @@ function lessonPic(W,H){const{les,sc}=lesScene(),pre=lPre(les,sc),spec=lSpec(sc)
    if(sc.focus!=null&&!isSeq){const q=start[sc.focus],cq=cr[sc.focus],a0=Math.atan2(q[1],q[0]),rr=1.6;ov+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(q[0])}" y2="${Y(q[1])}" stroke="var(--pre)" stroke-width="1.6"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(cq[0])}" y2="${Y(cq[1])}" stroke="var(--me)" stroke-width="1.6"/>`;
     if(Math.abs(th)>.05){const b=[rr*Math.cos(a0),rr*Math.sin(a0)],e2=[rr*Math.cos(a0+th),rr*Math.sin(a0+th)],am=a0+th/2;ov+=`<path d="M${X(b[0])} ${Y(b[1])}A${rr*c} ${rr*c} 0 ${Math.abs(th)>Math.PI?1:0} ${th>0?0:1} ${X(e2[0])} ${Y(e2[1])}" fill="none" stroke="var(--ink)" stroke-width="1.6"/><text class="lb" data-k="angle" data-mv="f" data-at="${X(1.7*Math.cos(am))},${Y(1.7*Math.sin(am))}" data-to="${Math.cos(am)},${-Math.sin(am)}" x="${X(2.6*Math.cos(am))}" y="${Y(2.6*Math.sin(am))+5}" text-anchor="middle" style="fill:var(--ink)">${Math.round(Math.abs(th)*180/Math.PI)}°</text>`}}}
   h+=`<g clip-path="url(#cl)">${ov}`+G.shape(pre,'pre',L.slice(0,n))+(t>0?G.shape(cr,'me',t>=1?LP.slice(0,n):null):'');
-  if(sc.lens){const lab=(pts,cls,exact,k)=>{const mx=pts.reduce((a,p)=>a+p[0],0)/pts.length,my=pts.reduce((a,p)=>a+p[1],0)/pts.length;return pts.map((a,i)=>{const b=pts[(i+1)%pts.length],pa=pre[i],pb=pre[(i+1)%pts.length];if(pa[0]!==pb[0]&&pa[1]!==pb[1])return'';const len=Math.hypot(b[0]-a[0],b[1]-a[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2],dx=m[0]-mx,dy=m[1]-my,l=Math.hypot(dx,dy)||1;let to=[dx/l,-dy/l];if(!k&&sp.type==='dil')to=[-to[0],-to[1]];if(k&&sp.type!=='rot'){const U=P0=>{const n=P0.length,v=[0,1].map(z=>(P0[i][z]+P0[(i+1)%n][z])/2-P0.reduce((w,p)=>w+p[z],0)/n),e=Math.hypot(v[0],v[1])||1;return[v[0]/e,-v[1]/e]},u0=U(pre),u1=U(im);to=[0,1].map(z=>u0[z]*(1-te)+u1[z]*te)}return`<text class="lb" ${k?`data-k="side${i}" data-mv="f"`:''} data-at="${[.5,.32,.68].map(z=>X(a[0]+(b[0]-a[0])*z)+','+Y(a[1]+(b[1]-a[1])*z)).join(';')}" data-to="${to}" x="${X(m[0])+dx/l*16}" y="${Y(m[1])-dy/l*16+5}" text-anchor="middle" style="fill:var(--${cls})">${exact?fv(len):len.toFixed(1)}</text>`}).join('')};h+=lab(pre,'pre',true)+(t>0?lab(cr,'me',t>=1,1):'')}
+  if(sc.lens){const lab=(pts,cls,exact,k)=>{const mx=pts.reduce((a,p)=>a+p[0],0)/pts.length,my=pts.reduce((a,p)=>a+p[1],0)/pts.length;return pts.map((a,i)=>{const b=pts[(i+1)%pts.length],pa=pre[i],pb=pre[(i+1)%pts.length];if(pa[0]!==pb[0]&&pa[1]!==pb[1])return'';const len=Math.hypot(b[0]-a[0],b[1]-a[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2],dx=m[0]-mx,dy=m[1]-my,l=Math.hypot(dx,dy)||1;let to=[dx/l,-dy/l];if(!k&&sp.type==='dil'&&sc.try!=='dil')to=[-to[0],-to[1]];if(k&&sp.type!=='rot'){const U=P0=>{const n=P0.length,v=[0,1].map(z=>(P0[i][z]+P0[(i+1)%n][z])/2-P0.reduce((w,p)=>w+p[z],0)/n),e=Math.hypot(v[0],v[1])||1;return[v[0]/e,-v[1]/e]},u0=U(pre),u1=U(im);to=[0,1].map(z=>u0[z]*(1-te)+u1[z]*te)}return`<text class="lb" ${k?`data-k="side${i}" data-mv="f"`:''} data-at="${(sc.try==='dil'?[.5]:[.5,.32,.68]).map(z=>X(a[0]+(b[0]-a[0])*z)+','+Y(a[1]+(b[1]-a[1])*z)).join(';')}" data-to="${to}" x="${X(m[0])+dx/l*16}" y="${Y(m[1])-dy/l*16+5}" text-anchor="middle" style="fill:var(--${cls})">${exact?fv(len):len.toFixed(1)}</text>`}).join('')};h+=lab(pre,'pre',true)+(t>0?lab(cr,'me',t>=1,1):'')}
   if(sc.focus!=null)h+=`<circle cx="${X(cr[sc.focus][0])}" cy="${Y(cr[sc.focus][1])}" r="${dr+6}" fill="none" stroke="var(--me)" stroke-width="2"/>`;
   h+='</g>';if(isSeq&&t>0)topTxt=`Move ${k+1} of ${ns}: ${stepText(sp)}`}
  else h+=`<g clip-path="url(#cl)">${ov}${G.shape(pre,'pre',L.slice(0,n))}</g>`;
@@ -1258,6 +1380,12 @@ if(location.hash==='#preview'){CONFIG.endpoint='';
  {const g0=go;go=function(){stop();return g0.apply(this,arguments)}}
  for(const k of [0]){const a=renderLesson,b=renderCheck,c=renderExplain,d=render;renderLesson=function(){a.apply(this,arguments);addB()};renderCheck=function(){b.apply(this,arguments);addB()};renderExplain=function(){c.apply(this,arguments);addB()};render=function(){d.apply(this,arguments);addB()}}}
 
+/* our own videos open on top of the module, so students never lose their page */
+{let dlg=null,from=null;const shut=()=>{if(!dlg)return;const d=dlg;dlg=null;d.querySelector('iframe').remove();if(d.open)d.close();d.remove();if(from&&from.isConnected)from.focus()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-own]');if(!b||dlg)return;from=b;playing=false;cancelAnimationFrame(raf);clearTimeout(timer);syncPlayer();if(window.speechSynthesis)speechSynthesis.cancel();
+ dlg=document.createElement('dialog');dlg.className='vdlg';dlg.setAttribute('aria-label','Video: Rotations in two steps');dlg.innerHTML='<div class="vtop"><button type="button">← Back to the lesson</button></div><iframe title="Rotations in two steps video"></iframe>';
+ const f=dlg.querySelector('iframe');f.addEventListener('load',()=>{try{f.contentDocument.addEventListener('keydown',k=>{if(k.key==='Escape')shut()});f.contentDocument.documentElement.style.colorScheme=getComputedStyle(document.documentElement).colorScheme}catch(_){}});
+ f.srcdoc=$('#vid-'+b.dataset.own).textContent.replace(/<\\\/script/g,'</script');dlg.querySelector('button').onclick=shut;dlg.addEventListener('close',shut);document.body.appendChild(dlg);dlg.showModal()})}
 render();
 }
 </script>
