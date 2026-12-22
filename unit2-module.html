@@ -416,10 +416,11 @@ main{max-width:1100px;margin:0 auto;padding:16px max(16px,3vw) 40px}h1{font:700 
 button{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--field);background:var(--bg);color:var(--ink);cursor:pointer}button.go{background:var(--band);color:#fff;border-color:var(--band);min-width:112px}button:disabled{opacity:.45;cursor:default}
 button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--me);outline-offset:2px}
 .bar{flex:1 1 160px;display:flex;gap:4px}.bar i{flex:1;height:8px;border-radius:4px;background:var(--edge);overflow:hidden}.bar i b{display:block;height:100%;width:0;background:var(--me)}
+.spd{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px}.spd input{width:120px;height:32px;accent-color:var(--band);cursor:pointer}.spd output{min-width:54px;font-weight:400;font-size:15px}.spd input:focus-visible{outline:3px solid var(--me);outline-offset:2px}
 .pt{color:var(--muted);font-size:15px;min-width:92px}details{margin-top:16px;border:1px solid var(--edge);border-radius:12px;padding:10px 16px}summary{font-weight:700;cursor:pointer}details li{margin:6px 0}
 .note{color:var(--muted);font-size:15px;margin:10px 0 0}text{font-family:'Atkinson Hyperlegible Next',Verdana,sans-serif}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(min-width:760px){.show svg.g{height:max(270px,calc(100vh - 236px));max-height:560px}.side{min-height:0;padding:8px 22px;gap:6px}.side svg{max-height:150px}.st{min-height:0}.cap{min-height:62px;padding:8px 18px}}
-@media(max-width:759px){main{padding:8px 8px 24px}.show svg.g{height:max(200px,calc(100vh - 470px));max-height:360px}.side{min-height:0;padding:8px 14px;gap:4px}.side svg{max-height:84px}.what{font-size:20px}.st{min-height:0;gap:4px}.st li{padding:4px 12px;font-size:16px;line-height:1.35}.rl{font-size:17px}.cap{min-height:76px;padding:8px 12px;font-size:17px;line-height:1.35}.ctl{gap:8px;padding:8px 10px}.ctl button{padding:0 12px}.bar{display:none}}
+@media(max-width:759px){main{padding:8px 8px 24px}.show svg.g{height:max(200px,calc(100vh - 470px));max-height:360px}.side{min-height:0;padding:8px 14px;gap:4px}.side svg{max-height:84px}.what{font-size:20px}.st{min-height:0;gap:4px}.st li{padding:4px 12px;font-size:16px;line-height:1.35}.rl{font-size:17px}.cap{min-height:76px;padding:8px 12px;font-size:17px;line-height:1.35}.ctl{gap:8px;padding:8px 10px}.ctl button{padding:0 12px}.bar,.pt{display:none}.scr{overflow:clip}.ctl{position:sticky;bottom:0;background:var(--bg)}.spd input{width:96px}}
 </style>
 </head>
 <body>
@@ -429,7 +430,7 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var
  <div class="show"><svg class="g" id="g" viewBox="0 0 600 600" role="img" aria-label="Coordinate grid. The captions and transcript describe each step."></svg>
  <div class="side"><p class="what" id="what"></p><svg id="n" viewBox="0 0 520 210" role="img" aria-label="(6, 2)"></svg><ul class="st" id="st"></ul><p class="rl" id="rl"></p></div></div>
  <p class="cap" id="cap"></p>
- <div class="ctl"><button class="go" id="play">▶ Play</button><button id="back">Back</button><button id="next">Next</button><span class="bar" id="bar" aria-hidden="true"></span><span class="pt" id="pt"></span><button id="voice" aria-pressed="true">Voice: on</button><button id="slow" aria-pressed="false">Slower</button></div>
+ <div class="ctl"><button class="go" id="play">▶ Play</button><button id="back">Back</button><button id="next">Next</button><span class="bar" id="bar" aria-hidden="true"></span><span class="pt" id="pt"></span><button id="voice" aria-pressed="true">Voice: on</button><label class="spd">Speed <input type="range" id="spd" min="0.5" max="1.5" step="0.1" value="1" aria-valuetext="normal speed"><output id="spv" for="spd">normal</output></label></div>
 </section>
 <p class="note" id="note"></p>
 <details><summary>Read the transcript</summary><ol id="tr"></ol></details>
@@ -437,10 +438,10 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var
 </main>
 <script>
 {
-/* ===== your own recording =====
-   1. Record the transcript as one file, save it next to this page (for example rotations.mp3).
-   2. Put its name in src, and in at the second when each of the 10 parts starts. The page then plays your voice in place of the computer voice. */
-const AUDIO={src:'',at:[]};
+/* ===== the voice =====
+   src = the audio file; at = the second when each of the 10 parts starts; talk = how long the words last in each part.
+   The voice now is Kokoro, a free computer voice. To use your own recording, save it over rotations.mp3 and update the times. */
+const AUDIO={src:'videos/rotations.mp3',at:[0,5.75,12.93,18.78,24.39,32.57,39,48.46,60.01,67.22],talk:[5.2,6.63,5.29,5.06,7.63,5.87,8.92,6.55,6.66,5.88],len:73.64};
 const M='−',$=s=>document.querySelector('#'+s),C=x=>Math.max(0,Math.min(1,x)),seg=(u,a,b)=>C((u-a)/(b-a)),ez=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,fm=v=>String(v).replace('-',M);
 /* one entry per spoken line: s = words, d = seconds without a voice, w = heading, st = steps, on(u) = lit step, rule, draw */
 const T3=[[2,1],[6,2],[3,5]];
@@ -475,28 +476,38 @@ function nums(a){$('n').style.display=a?'':'none';if(!a)return;const[x,y,p,s1,s2
  $('n').innerHTML=big(28,135,'(','var(--ink)')+(mv?'':big(K,135,',','var(--ink)'))+big(Z,135,')','var(--ink)')+big(A+(B-A)*p,135-up,x,mv||p===1?'var(--me)':'var(--pre)')+big(B+(A-B)*p,135+up*.9,y,mv||p===1?'var(--me)':'var(--pre)')+sg(A,s1)+sg(B,s2);
  const v=p<.5?[x,y]:[y,x];$('n').setAttribute('aria-label',`(${s1>.5?'negative ':''}${v[0]}, ${s2>.5?'negative ':''}${v[1]})`)}
 let i=0,t=0,playing=false,raf=0,last=0,spoken=false,voiceOn=true,rate=1,done=false,seq=0;
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,SS=window.speechSynthesis,AU=AUDIO.src?new Audio(AUDIO.src):null,hasV=()=>!!AU||!!(SS&&window.SpeechSynthesisUtterance);
-const D=k=>AU?((AUDIO.at[k+1]??(AU.duration||AUDIO.at[k]+P[k].d))-AUDIO.at[k]):P[k].d/rate;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,SS=window.speechSynthesis;let AU=AUDIO.src?new Audio(AUDIO.src):null;
+/* load the whole recording first, so Back and Next can jump on any web server */
+let blob='';if(AU){AU.preload='auto';fetch(AUDIO.src).then(x=>x.ok?x.blob():Promise.reject()).then(b=>{blob=URL.createObjectURL(b.type.startsWith('audio')?b:new Blob([b],{type:'audio/mpeg'}));if(!playing&&AU)AU.src=blob}).catch(()=>{})}
+const hasV=()=>!!AU||!!(SS&&window.SpeechSynthesisUtterance);
+/* D = seconds of animation in a part, T = the whole part with its pause (both at normal speed) */
+const D=k=>AU?AUDIO.talk[k]:P[k].d,T=k=>AU?(AUDIO.at[k+1]??AUDIO.len)-AUDIO.at[k]:P[k].d+(P[k].hold||0);
 let sig='';
 function draw(){const p=P[i],u=reduce&&playing?1:C(t/D(i)),val=x=>typeof x==='function'?x(u):x;grid(p.grid(u));nums(val(p.num));const on=p.on?p.on(u):-1,k=i+'|'+on+'|'+(p.rule?p.rule(u):'')+'|';
  if(k!==sig){sig=k;$('what').textContent=p.w;$('st').innerHTML=(p.st||[]).map((x,j)=>`<li class="${j===on?'on':''}">${x}</li>`).join('');$('rl').textContent=p.rule?p.rule(u):'';$('cap').textContent=p.s;$('pt').textContent=`Part ${i+1} of ${N}`;$('back').disabled=i===0;$('next').disabled=i===N-1}
- const tot=D(i)+(p.hold||0);[...$('bar').children].forEach((e,j)=>e.firstChild.style.width=(j<i?100:j>i?0:100*C(t/tot))+'%');if(p.think&&t>D(i)&&playing)$('rl').textContent='Thinking time: '+Math.max(1,Math.ceil(tot-t));else if(p.think)$('rl').textContent=''}
+ const tot=T(i);[...$('bar').children].forEach((e,j)=>e.firstChild.style.width=(j<i?100:j>i?0:100*C(t/tot))+'%');if(p.think&&t>D(i)&&playing)$('rl').textContent='Thinking time: '+Math.max(1,Math.ceil((tot-t)/rate));else if(p.think)$('rl').textContent=''}
 function hush(){seq++;if(SS&&!AU)SS.cancel();if(AU)AU.pause()}
-function speak(){spoken=false;if(!voiceOn||!hasV()){spoken=true;return}if(AU){AU.playbackRate=rate;if(Math.abs(AU.currentTime-(AUDIO.at[i]+t))>.4)AU.currentTime=AUDIO.at[i]+t;AU.play().catch(()=>{spoken=true});spoken=true;return}
+function noAudio(){if(!AU)return;AU=null;note();if(playing){t=0;speak()}}
+function speak(){spoken=false;if(AU){const a=AU;if(blob&&a.src!==blob)a.src=blob;a.muted=!voiceOn;a.defaultPlaybackRate=rate;a.playbackRate=rate;a.currentTime=AUDIO.at[i]+t;a.play().catch(e=>{if(e.name!=='AbortError')noAudio()});spoken=true;return}if(!voiceOn||!hasV()){spoken=true;return}
  const my=++seq;SS.cancel();const u=new SpeechSynthesisUtterance(P[i].s.replace(/′/g,' prime'));u.lang='en-US';u.rate=.95*rate;const v=SS.getVoices().filter(x=>/^en[-_]US/i.test(x.lang));const best=v.find(x=>/natural|google us|samantha|aria|jenny/i.test(x.name))||v[0];if(best)u.voice=best;u.onend=u.onerror=()=>{if(my===seq)spoken=true};SS.speak(u);
  /* no voice on this device: carry on with captions */setTimeout(()=>{if(my===seq&&!SS.speaking&&!SS.pending)spoken=true},1500)}
 function sync(){$('play').textContent=playing?'Pause':done?'▶ Play again':t||i?'▶ Keep going':'▶ Play'}
-function start(){if(done){done=false;i=0;t=0}else if(!AU&&voiceOn&&t<D(i))t=0;playing=true;last=performance.now();speak();sync();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
+function start(){if(done){done=false;i=0;t=0}else if(!AU&&voiceOn&&t<D(i))t=0;else if(t>=T(i)-.05&&i<N-1){i++;t=0;sig=''}playing=true;last=performance.now();speak();sync();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
 function stop(){playing=false;cancelAnimationFrame(raf);hush();sync();draw()}
-function tick(n){if(!playing)return;t+=Math.min(.1,(n-last)/1000)*(AU?rate:1);last=n;const tot=D(i)+(P[i].hold||0);const lim=20;if(t>=tot&&(spoken||t>tot+lim)){if(i<N-1){i++;t=0;sig='';if(!AU||P[i-1].hold)speak()}else{t=tot;done=true;stop();return}}draw();raf=requestAnimationFrame(tick)}
+function tick(n){if(!playing)return;const dt=Math.min(.1,(n-last)/1000)*rate;last=n;
+ if(AU){/* the picture follows the audio, so they stay together at any speed */const at=AU.currentTime;if(!AU.paused&&!AU.seeking){let k=i;while(k<N-1&&at>=AUDIO.at[k+1])k++;if(k!==i){i=k;sig=''}t=Math.max(0,at-AUDIO.at[i])}if(AU.ended){i=N-1;t=T(i);done=true;stop();return}}
+ else{t+=dt;const tot=T(i);if(t>=tot&&(spoken||t>tot+20)){if(i<N-1){i++;t=0;sig='';speak()}else{t=tot;done=true;stop();return}}}
+ draw();raf=requestAnimationFrame(tick)}
 function jump(k){hush();i=Math.max(0,Math.min(N-1,k));done=false;sig='';if(playing){t=0;last=performance.now();speak()}else{t=D(i)}draw();sync();if(!playing)$('live').textContent=P[i].s}
 $('bar').innerHTML=P.map(()=>'<i><b></b></i>').join('');$('tr').innerHTML=P.map(p=>`<li>${p.s}</li>`).join('');
 $('play').onclick=()=>playing?stop():start();$('back').onclick=()=>jump(i-1);$('next').onclick=()=>jump(i+1);
-$('voice').onclick=()=>{voiceOn=!voiceOn;$('voice').setAttribute('aria-pressed',voiceOn);$('voice').textContent='Voice: '+(voiceOn?'on':'off');if(!voiceOn){hush();spoken=true}else if(playing){t=0;speak()}};
-$('slow').onclick=()=>{rate=rate===1?.8:1;$('slow').setAttribute('aria-pressed',rate!==1);if(playing){t=0;speak()}draw()};
-$('note').textContent=AU?'':hasV()?'The computer voice comes from your device, so it may sound different on other devices. Captions are always on.':'This device has no computer voice. Follow along with the captions.';
+$('voice').onclick=()=>{voiceOn=!voiceOn;$('voice').setAttribute('aria-pressed',voiceOn);$('voice').textContent='Voice: '+(voiceOn?'on':'off');if(AU)AU.muted=!voiceOn;else if(!voiceOn){hush();spoken=true}else if(playing){t=0;speak()}};
+/* speed changes at once with the recording; a device voice changes at the next part */
+$('spd').oninput=()=>{rate=+$('spd').value;const w=rate===1?'normal':rate+'×';$('spv').textContent=w;$('spd').setAttribute('aria-valuetext',rate===1?'normal speed':rate+' times normal speed');if(AU)AU.playbackRate=rate};
+function note(){$('note').textContent=AU?'Computer voice. Captions are always on.':hasV()?'The computer voice comes from your device, so it may sound different on other devices. Captions are always on.':'This device has no computer voice. Follow along with the captions.'}note();
+if(AU)AU.addEventListener('error',noAudio);
 addEventListener('pagehide',hush);document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop()});
-if(SS)SS.getVoices();window.__v={P,D,set:(k,u)=>{i=k;t=u*D(k);sig='';draw()},get i(){return i},get done(){return done}};
+if(SS)SS.getVoices();window.__v={P,D,get AU(){return AU},get t(){return t},get rate(){return rate},set:(k,u)=>{i=k;t=u*D(k);sig='';draw()},get i(){return i},get done(){return done}};
 draw();sync();
 }
 <\/script>
@@ -678,7 +689,7 @@ const LES={
   {h:'New size, same angles',t:'Multiply every side by 3. The 3 becomes 9. The 2 becomes 6. The angles stay the same. Same shape, new size: the triangles are <b>similar</b>, not congruent.',spec:{type:'dil',n:3,d:1},lens:true},
   {h:'k less than 1 shrinks',t:'A scale factor between 0 and 1 makes the shape smaller. With k = 1/2, every number is cut in half: <span class=m>(x, y) → (1/2x, 1/2y)</span>.',pre:[[-6,2],[4,2],[-6,8]],spec:{type:'dil',n:1,d:2},rays:true,lens:true,table:true,more:['Bigger or smaller? Decide first.','If k is more than 1, the image is bigger. If k is between 0 and 1, the image is smaller. Decide first, then see if your answer fits.']},
   {h:'Find the scale factor',t:'Divide: image length ÷ original length. Here 6 ÷ 4 = 3/2. Check with the other side: 3 ÷ 2 = 3/2.',pre:[[-2,-2],[2,-2],[-2,0]],spec:{type:'dil',n:3,d:2},lens:true,more:['How do I simplify a fraction?','Find a number that divides into the top and the bottom. For 30/12, both divide by 6. 30 ÷ 6 = 5 and 12 ÷ 6 = 2, so 30/12 = 5/2.']},
-  {h:'Try it: dilations',t:'Pick a scale factor. Watch the sides and the points change. Which scale factors shrink the triangle?',try:'dil',spec:{type:'dil',n:2,d:1},rays:true,lens:true,table:true}]},
+  {h:'Try it: dilations',t:'Pick a scale factor and watch the triangle. When it stops, compare the sides and the points. Which scale factors shrink the triangle?',R:12,pre:[[-2,-2],[4,-2],[-2,4]],pop:true,try:'dil',spec:{type:'dil',n:2,d:1},rays:true,lens:true,table:true}]},
  id:{title:'Sequences',R:7,pre:[[-4,2],[-2,2],[-4,6]],scenes:[
   {h:'Which move was it?',t:'You know four moves. Each one leaves a clue. Press a button and look at the image. What changed? What stayed the same?',try:'id',spec:{type:'tr',dx:5,dy:-1},arrows:true,arcs:true,dist:true,rays:true,table:true,focus:1},
   {h:'How to name a single move',t:'Look at the shape first. Ask these questions in order. Then test a rule below on one point, and check a second point.',list:['<b>New size?</b> It is a dilation.','<b>Flipped,</b> like in a mirror? It is a reflection.','<b>Turned?</b> It is a rotation.','<b>None of these?</b> It just slid. It is a translation.'],try:'chart',pre:[[2,2],[6,2],[2,4]],arrows:true,arcs:true,dist:true,rays:true,focus:1}]},
@@ -695,7 +706,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-voc]');if(
 
 /* ===== optional videos. 'rules' is our own video (videos/rotations.html); its AUDIO line takes Mr. Wagstaff's recording ===== */
 const KA='https://www.khanacademy.org/math/geometry/hs-geo-transformations/';
-const VID={id:[KA+'hs-geo-transformations-intro/v/identifying-transformations',4],tr:[KA+'hs-geo-translations/v/translating-points',4],find:[KA+'hs-geo-translations/v/formal-translation-tool-example',2],ref:[KA+'hs-geo-reflections/v/reflecting-points',4],refs:[KA+'hs-geo-reflections/v/reflecting-shapes',3],rot:[KA+'hs-geo-rotations/v/rotating-points',2],rules:['videos/rotations.html','1½'],dil:[KA+'hs-geo-dilations/v/dilating-points-example',3],sf:[KA+'hs-geo-dilations/v/dilation-scale-factor',5],map:['https://www.khanacademy.org/math/geometry/xff63fac4:hs-geo-transformation-properties-and-proofs/hs-geo-rigid-transformations-overview/v/mapping-shapes',9]};
+const VID={id:[KA+'hs-geo-transformations-intro/v/identifying-transformations',4],tr:[KA+'hs-geo-translations/v/translating-points',4],find:[KA+'hs-geo-translations/v/formal-translation-tool-example',2],ref:[KA+'hs-geo-reflections/v/reflecting-points',4],refs:[KA+'hs-geo-reflections/v/reflecting-shapes',3],rot:[KA+'hs-geo-rotations/v/rotating-points',2],rules:['videos/rotations.html','1¼'],dil:[KA+'hs-geo-dilations/v/dilating-points-example',3],sf:[KA+'hs-geo-dilations/v/dilation-scale-factor',5],map:['https://www.khanacademy.org/math/geometry/xff63fac4:hs-geo-transformation-properties-and-proofs/hs-geo-rigid-transformations-overview/v/mapping-shapes',9]};
 const vidFor=(key,i,k)=>key==='tr'?(i===3?'find':'tr'):key==='ref'?(k==='c6'?'refs':'ref'):key==='id'?'id':key==='rot'?(i===0?'rot':'rules'):key==='dil'?(i===4?'sf':'dil'):'map';
 const vidHTML=k=>k==='rules'?`<p class="vids"><button type="button" class="vid" data-own="rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>Watch a video (${VID[k][1]} min)<span class="sr">, optional, opens on this page</span></button></p>`:`<p class="vids"><a class="vid" href="${VID[k][0]}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>Watch a video (${VID[k][1]} min)<span class="sr">, optional, opens in a new tab</span></a></p>`;
 
@@ -809,11 +820,11 @@ const lput=(o,at,to,w,hh)=>{const a=at[Math.min(o.ai,at.length-1)],u=o.f?to:o.u,
 let PLAN={sig:'',L:{},hold:''};
 function planLabels(el,frames,sig,hold=''){const V=nums2((el.getAttribute('viewBox')||'0 0 0 0').replace(/ /g,',')),box=x=>{const b=x.getBBox();return[b.x,b.y,b.width,b.height]},hit=(a,b,p=0)=>{const x=Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0])+p,y=Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1])+p;return x>0&&y>0?x*y:0},old=PLAN.L,stay=hold&&hold===PLAN.hold,all=new Map(),F=[];
  frames.forEach((fr,n)=>{el.innerHTML=fr.h;F.push({key:fr.key,arr:fr.key?[...el.querySelectorAll('path[marker-end]')].filter(x=>+x.getAttribute('stroke-width')>=2).flatMap(x=>{const z=x.getAttribute('d').match(/^M(\S+) (\S+)L(\S+) (\S+)$/);if(!z)return[];const[a,b,c,d]=z.slice(1).map(Number);return[...Array(21)].map((_,i)=>[a+(c-a)*i/20-2,b+(d-b)*i/20-2,4,4])}):[],taken:[...el.querySelectorAll('.nm')].map(box),soft:n?F[0].soft:[...el.querySelectorAll('.tk text,.axl text')].map(box),dots:[...el.querySelectorAll('circle')].filter(c=>c.getAttribute('fill')!=='none'&&c.id!=='gh').map(c=>{const q=+c.getAttribute('r');return[c.getAttribute('cx')-q,c.getAttribute('cy')-q,2*q,2*q]})});
-  el.querySelectorAll('[data-at]').forEach(x=>{const b=box(x);if(!b[2])return;const k=lkey(x);let l=all.get(k);if(!l)all.set(k,l={mv:!!x.dataset.k,f:x.dataset.mv==='f',side:x.dataset.side,w:0,hh:0,in:[]});l.w=Math.max(l.w,b[2]);l.hh=Math.max(l.hh,b[3]*.72);l.in.push([n,x.dataset.at.split(';').map(nums2),nums2(x.dataset.to)])})});
+  el.querySelectorAll('[data-at]').forEach(x=>{const b=box(x);if(!b[2])return;const k=lkey(x);let l=all.get(k);if(!l)all.set(k,l={mv:!!x.dataset.k,f:x.dataset.mv==='f',side:x.dataset.side,snug:'snug' in x.dataset,w:0,hh:0,in:[]});l.w=Math.max(l.w,b[2]);l.hh=Math.max(l.hh,b[3]*.72);l.in.push([n,x.dataset.at.split(';').map(nums2),nums2(x.dataset.to)])})});
  const L={},held=([k,l])=>stay&&!l.mv&&old[k],order=[...all].sort((a,b)=>a[1].mv-b[1].mv||!!held(b)-!!held(a));
  if(stay)Object.assign(L,old);
  order.forEach(([k,l])=>{const to=l.in[0][2],na=l.in[0][1].length,opts=[],was=old[k];if(stay&&!l.mv&&was){L[k]={...was,w:l.w,hh:l.hh};l.in.forEach(([n,at,d])=>F[n].taken.push(lput(was,at,d,l.w,l.hh).k));return}
-  for(let ai=0;ai<na;ai++)(l.f?[to]:l.side==='x'?[to,[-to[0],0]]:l.side==='y'?[to,[0,1]]:[to,...RAYS]).forEach(u=>{(l.side?[6]:[8,13,20,28]).forEach(g=>opts.push({u,g,ai,f:l.f}))});
+  for(let ai=0;ai<na;ai++)(l.f?[to]:l.side==='x'?[to,[-to[0],0]]:l.side==='y'?[to,[0,1]]:[to,...RAYS]).forEach(u=>{(l.side?[6]:l.snug?[3,8,13,20,28]:[8,13,20,28]).forEach(g=>opts.push({u,g,ai,f:l.f}))});
   const see=l.in.filter(([n])=>l.mv||F[n].key),use=see.length?see:l.in;let best=null;
   opts.forEach(o=>{let bump=0;use.forEach(([n,at,d])=>{const q=lput(o,at,d,l.w,l.hh).k,fr=F[n];let c=0;fr.taken.forEach(z=>{const h=hit(q,z,2);if(h)c+=400+h*6});fr.dots.forEach(z=>{const h=hit(q,z,1);if(h)c+=(l.mv&&!fr.key?15:60)+h*(l.mv&&!fr.key?.4:3)});if(fr.arr.some(z=>hit(q,z)))c+=26;fr.soft.forEach(z=>{const h=hit(q,z,1);if(h)c+=45+h*1.5});if(q[0]<2||q[1]<2||q[0]+l.w>V[2]-2||q[1]+l.hh>V[3]-2)c+=2000;bump=Math.max(bump,c)});
    let c=bump+(o.f?0:(1-(o.u[0]*to[0]+o.u[1]*to[1]))*14)+(o.g-8)*.8+o.ai*8;if(was&&was.g===o.g&&was.ai===o.ai&&(o.f||(Math.abs(was.u[0]-o.u[0])<.01&&Math.abs(was.u[1]-o.u[1])<.01)))c-=40;if(!best||c<best.c)best={...o,c}});
@@ -828,17 +839,6 @@ function paint(el,build,hold,alts){const now=t;t=0;const a=build();t=1;const b=b
  el.innerHTML=c.h;setLabels(el);return c}
 function tidy(el){const h=el.innerHTML;planLabels(el,[{h,key:1}],'');setLabels(el)}
 
-/* Page 51 (Try it: dilations) only: labels are placed picture by picture, which reads better at 1/3 and 1/2 */
-function tidyEach(el){const V=(el.getAttribute('viewBox')||'0 0 0 0').split(' ').map(Number),box=t=>{const b=t.getBBox();return[b.x,b.y,b.width,b.height]},hit=(a,b,p=0)=>Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0])+p)*Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1])+p);
- const soft=[...el.querySelectorAll('.tk text,.axl text')].map(box),hard=[...el.querySelectorAll('.nm')].map(box),dots=[...el.querySelectorAll('circle')].filter(c=>c.getAttribute('fill')!=='none'&&c.id!=='gh').map(c=>{const q=+c.getAttribute('r');return[c.getAttribute('cx')-q,c.getAttribute('cy')-q,2*q,2*q]});
- const D=[...Array(12)].map((_,i)=>[Math.cos(i*Math.PI/6),Math.sin(i*Math.PI/6)]);
- el.querySelectorAll('[data-at]').forEach(tx=>{const b=box(tx);if(!b[2])return;const w=b[2],hh=b[3]*.72,to=tx.dataset.to.split(',').map(Number),side=tx.dataset.side;let best=null;
-  tx.dataset.at.split(';').forEach((a,ai)=>{const[ax,ay]=a.split(',').map(Number),dirs=side==='x'?[to,[-to[0],0]]:side==='y'?[to,[0,1]]:[to,...D];
-   dirs.forEach(u=>{for(const g of side?[6]:[8,13,20]){const cx=ax+u[0]*(g+w/2),cy=ay+u[1]*(g+hh/2),k=[cx-w/2,cy-hh/2,w,hh];let c=(1-(u[0]*to[0]+u[1]*to[1]))*14+(g-8)*.8+ai*8;
-    hard.forEach(q=>{const o=hit(k,q,2);if(o)c+=400+o*6});dots.forEach(q=>{const o=hit(k,q,1);if(o)c+=60+o*3});soft.forEach(q=>{const o=hit(k,q,1);if(o)c+=45+o*1.5});
-    if(k[0]<2||k[1]<2||k[0]+w>V[2]-2||k[1]+hh>V[3]-2)c+=2000;if(!best||c<best.c)best={c,k,cx,cy}}})});
-  tx.setAttribute('text-anchor','middle');tx.setAttribute('x',best.cx);tx.setAttribute('y',best.cy+hh/2-1);hard.push(best.k);el.appendChild(tx)})}
-
 /* lesson drawing */
 let t=0,playing=false,raf=0,last=0,dur=2000,timer=0,tseq=null;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -851,10 +851,10 @@ const lSpec=sc=>sc.try==='seq'?(tseq.steps.length?{type:'seq',steps:tseq.steps}:
 const lTarget=(les,sc)=>sc.try==='seq'?tseq.tgt:(sc.target?lPre(les,sc).map(q=>fin(sc.spec,q)):null);
 function rigidStep(r){return pick(r,[{type:'ref',v:false,k:0},{type:'ref',v:true,k:0},{type:'rot',deg:90},{type:'rot',deg:-90},{type:'rot',deg:180}])}
 function newPuzzle(){const r=mul(Date.now()&0xffffffff);for(;;){const pre=poly(r,1,5,1,5,3,3),steps=[rigidStep(r),{type:'tr',dx:nz(r,-5,5),dy:nz(r,-5,5)}];if(r()<.4)steps.reverse();const tgt=pre.map(q=>fin({type:'seq',steps},q));if(!fits(tgt,9))continue;if(steps[0].type==='tr'){const v=fin(steps[1],[steps[0].dx,steps[0].dy]);steps.splice(0,2,steps[1],{type:'tr',dx:v[0]+0,dy:v[1]+0})}tseq={pre,tgt,steps:[],ans:steps};return}}
-function drawLesson(){const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);const{sc}=lesScene();let c;if(sc.try==='dil'){c=lessonPic(W,H);svg.innerHTML=c.h;tidyEach(svg);PLAN={sig:'',L:{},hold:''}}else c=paint(svg,()=>lessonPic(W,H),sc.try?`${S.step}/${W}x${H}/${document.fonts?document.fonts.status:''}`:'',TRYS[sc.try]&&(()=>{const was=sc.cur;const o=TRYS[sc.try].map(x=>{sc.cur=x;return lessonPic(W,H).h});sc.cur=was;return o}));moveTxt(c.txt);const tb=$('#tbl');if(tb)tb.classList.toggle('done',t>=1)}
-const TRYS={rot:[90,-90,180,270,-270].map(deg=>({type:'rot',deg})),ref:[true,false].flatMap(v=>[-3,-1,0,1,3].map(k=>({type:'ref',v,k}))),tr:[[4,-3],[-4,3],[3,3],[-3,-3],[0,4],[4,0]].map(([dx,dy])=>({type:'tr',dx,dy}))};
+function drawLesson(){const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);const{sc}=lesScene(),c=paint(svg,()=>lessonPic(W,H),sc.try?`${S.step}/${W}x${H}/${document.fonts?document.fonts.status:''}`:'',TRYS[sc.try]&&(()=>{const was=sc.cur;const o=TRYS[sc.try].map(x=>{sc.cur=x;return lessonPic(W,H).h});sc.cur=was;return o}));moveTxt(c.txt);const tb=$('#tbl');if(tb)tb.classList.toggle('done',t>=1)}
+const TRYS={dil:[[1,3],[1,2],[2,1],[3,1]].map(([n,d])=>({type:'dil',n,d})),rot:[90,-90,180,270,-270].map(deg=>({type:'rot',deg})),ref:[true,false].flatMap(v=>[-3,-1,0,1,3].map(k=>({type:'ref',v,k}))),tr:[[4,-3],[-4,3],[3,3],[-3,-3],[0,4],[4,0]].map(([dx,dy])=>({type:'tr',dx,dy}))};
 function lessonPic(W,H){const{les,sc}=lesScene(),pre=lPre(les,sc),spec=lSpec(sc);
- const G=gridSVG(les.R,W,H),{X,Y,c,dr,R}=G,n=pre.length;
+ const G=gridSVG(sc.R||les.R,W,H),{X,Y,c,dr,R}=G,n=pre.length;
  let h=`<defs><clipPath id="cl"><rect x="${X(-R-.5)}" y="${Y(R+.5)}" width="${c*(2*R+1)}" height="${c*(2*R+1)}"/></clipPath><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--me)"/></marker></defs>`+G.h;
  let ov='';
  if(spec)(spec.type==='seq'?spec.steps:[spec]).filter(x=>x.type==='ref').forEach(l=>ov+=G.mirror(l));
@@ -875,7 +875,7 @@ function lessonPic(W,H){const{les,sc}=lesScene(),pre=lPre(les,sc),spec=lSpec(sc)
    if(sc.focus!=null&&!isSeq){const q=start[sc.focus],cq=cr[sc.focus],a0=Math.atan2(q[1],q[0]),rr=1.6;ov+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(q[0])}" y2="${Y(q[1])}" stroke="var(--pre)" stroke-width="1.6"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(cq[0])}" y2="${Y(cq[1])}" stroke="var(--me)" stroke-width="1.6"/>`;
     if(Math.abs(th)>.05){const b=[rr*Math.cos(a0),rr*Math.sin(a0)],e2=[rr*Math.cos(a0+th),rr*Math.sin(a0+th)],am=a0+th/2;ov+=`<path d="M${X(b[0])} ${Y(b[1])}A${rr*c} ${rr*c} 0 ${Math.abs(th)>Math.PI?1:0} ${th>0?0:1} ${X(e2[0])} ${Y(e2[1])}" fill="none" stroke="var(--ink)" stroke-width="1.6"/><text class="lb" data-k="angle" data-mv="f" data-at="${X(1.7*Math.cos(am))},${Y(1.7*Math.sin(am))}" data-to="${Math.cos(am)},${-Math.sin(am)}" x="${X(2.6*Math.cos(am))}" y="${Y(2.6*Math.sin(am))+5}" text-anchor="middle" style="fill:var(--ink)">${Math.round(Math.abs(th)*180/Math.PI)}°</text>`}}}
   h+=`<g clip-path="url(#cl)">${ov}`+G.shape(pre,'pre',L.slice(0,n))+(t>0?G.shape(cr,'me',t>=1?LP.slice(0,n):null):'');
-  if(sc.lens){const lab=(pts,cls,exact,k)=>{const mx=pts.reduce((a,p)=>a+p[0],0)/pts.length,my=pts.reduce((a,p)=>a+p[1],0)/pts.length;return pts.map((a,i)=>{const b=pts[(i+1)%pts.length],pa=pre[i],pb=pre[(i+1)%pts.length];if(pa[0]!==pb[0]&&pa[1]!==pb[1])return'';const len=Math.hypot(b[0]-a[0],b[1]-a[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2],dx=m[0]-mx,dy=m[1]-my,l=Math.hypot(dx,dy)||1;let to=[dx/l,-dy/l];if(!k&&sp.type==='dil'&&sc.try!=='dil')to=[-to[0],-to[1]];if(k&&sp.type!=='rot'){const U=P0=>{const n=P0.length,v=[0,1].map(z=>(P0[i][z]+P0[(i+1)%n][z])/2-P0.reduce((w,p)=>w+p[z],0)/n),e=Math.hypot(v[0],v[1])||1;return[v[0]/e,-v[1]/e]},u0=U(pre),u1=U(im);to=[0,1].map(z=>u0[z]*(1-te)+u1[z]*te)}return`<text class="lb" ${k?`data-k="side${i}" data-mv="f"`:''} data-at="${(sc.try==='dil'?[.5]:[.5,.32,.68]).map(z=>X(a[0]+(b[0]-a[0])*z)+','+Y(a[1]+(b[1]-a[1])*z)).join(';')}" data-to="${to}" x="${X(m[0])+dx/l*16}" y="${Y(m[1])-dy/l*16+5}" text-anchor="middle" style="fill:var(--${cls})">${exact?fv(len):len.toFixed(1)}</text>`}).join('')};h+=lab(pre,'pre',true)+(t>0?lab(cr,'me',t>=1,1):'')}
+  if(sc.lens){const lab=(pts,cls,exact,k)=>{const mx=pts.reduce((a,p)=>a+p[0],0)/pts.length,my=pts.reduce((a,p)=>a+p[1],0)/pts.length;return pts.map((a,i)=>{const b=pts[(i+1)%pts.length],pa=pre[i],pb=pre[(i+1)%pts.length];if(pa[0]!==pb[0]&&pa[1]!==pb[1])return'';const len=Math.hypot(b[0]-a[0],b[1]-a[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2],dx=m[0]-mx,dy=m[1]-my,l=Math.hypot(dx,dy)||1;let to=[dx/l,-dy/l];if(!k&&sp.type==='dil'&&sc.try!=='dil')to=[-to[0],-to[1]];if(k&&sp.type!=='rot'){const U=P0=>{const n=P0.length,v=[0,1].map(z=>(P0[i][z]+P0[(i+1)%n][z])/2-P0.reduce((w,p)=>w+p[z],0)/n),e=Math.hypot(v[0],v[1])||1;return[v[0]/e,-v[1]/e]},u0=U(pre),u1=U(im);to=[0,1].map(z=>u0[z]*(1-te)+u1[z]*te)}return`<text class="lb" ${k?`data-k="side${i}" data-mv="f"`:''} ${sc.pop?'data-snug=""':''} data-at="${[.5,.32,.68].map(z=>X(a[0]+(b[0]-a[0])*z)+','+Y(a[1]+(b[1]-a[1])*z)).join(';')}" data-to="${to}" x="${X(m[0])+dx/l*16}" y="${Y(m[1])-dy/l*16+5}" text-anchor="middle" style="fill:var(--${cls})">${exact?fv(len):len.toFixed(1)}</text>`}).join('')};h+=lab(pre,'pre',true)+((sc.pop?t>=1:t>0)?lab(cr,'me',t>=1,1):'')}
   if(sc.focus!=null)h+=`<circle cx="${X(cr[sc.focus][0])}" cy="${Y(cr[sc.focus][1])}" r="${dr+6}" fill="none" stroke="var(--me)" stroke-width="2"/>`;
   h+='</g>';if(isSeq&&t>0)topTxt=`Move ${k+1} of ${ns}: ${stepText(sp)}`}
  else h+=`<g clip-path="url(#cl)">${ov}${G.shape(pre,'pre',L.slice(0,n))}</g>`;
@@ -999,7 +999,7 @@ const SOPS=[['tr','Translate'],['rx','Reflect over the x-axis'],['ry','Reflect o
 let lastOp='tr';
 function seqTryHTML(){return`<div class="ctl"><div class="sl">Your moves</div><ol class="steps" style="margin:0">${tseq.steps.length?tseq.steps.map((x,i)=>`<li><span>${esc(stepText(x))}</span><button class="x" data-act="prm" data-i="${i}" aria-label="Remove move ${i+1}">×</button></li>`).join(''):'<li class="empty">No moves yet. Add your first one below.</li>'}</ol><div class="add" style="margin:0"><select id="pop" aria-label="Transformation">${SOPS.map(o=>`<option value="${o[0]}" ${o[0]===lastOp?'selected':''}>${o[1]}</option>`).join('')}</select><span class="pr" id="pptr" ${lastOp==='tr'?'':'hidden'}>x <input id="ppdx" value="0" aria-label="Move x by" autocomplete="off"> y <input id="ppdy" value="0" aria-label="Move y by" autocomplete="off"></span><button class="btn2" data-act="padd" ${tseq.steps.length>=4?'disabled':''}>Add move</button></div><div id="hit" class="hit"></div><p class="small" style="margin:0"><b>Not sure where to start?</b> Is it flipped? Is it turned? Fix that first. Then translate it into place.</p><p class="small" id="phint" style="margin:0">For a translation, positive x moves right and positive y moves up.</p><div class="btns" style="margin-top:0"><button class="btn2" data-act="pnew">New puzzle</button><button class="btn2" data-act="pshow">Show a solution</button></div></div>`}
 function renderHit(){const h=$('#hit');if(!h||!tseq)return;if(!tseq.steps.length){h.textContent='';return}const res=tseq.pre.map(q=>fin({type:'seq',steps:tseq.steps},q)),ok=res.every((q,i)=>kk(q)===kk(tseq.tgt[i]));const m=t<1?'':ok?'It lands exactly on the target. Nice work.':'Not on the target yet. Compare where A′ ended up with where it needs to be.';if(m&&h.textContent!==m)say(m);h.className='hit '+(ok?'ok':'no');h.textContent=m}
-function describeLesson(){const{les,sc}=lesScene(),pre=lPre(les,sc),spec=lSpec(sc),n=pre.length,pts=(p,lab)=>p.map((q,i)=>lab[i]+P(q)).join(', ');let d=`Grid from −${les.R} to ${les.R}. ${n===3?'Triangle':'Quadrilateral'} ${L.slice(0,n).join('')}: ${pts(pre,L)}.`;
+function describeLesson(){const{les,sc}=lesScene(),pre=lPre(les,sc),spec=lSpec(sc),n=pre.length,pts=(p,lab)=>p.map((q,i)=>lab[i]+P(q)).join(', ');let d=`Grid from −${sc.R||les.R} to ${sc.R||les.R}. ${n===3?'Triangle':'Quadrilateral'} ${L.slice(0,n).join('')}: ${pts(pre,L)}.`;
  if(spec)(spec.type==='seq'?spec.steps:[spec]).filter(x=>x.type==='ref').forEach(l=>d+=` Mirror line: ${lineName(l)}.`);
  const tg=lTarget(les,sc);if(tg)d+=` Gray target: ${pts(tg,LP)}.`;if(sc.ghost)d+=` Green outline: ${pts(pre.map(q=>fin(sc.ghost,q)),LP)}.`;
  if(spec)d+=` After ${spec.type==='seq'?'all the moves':'the move'}, the image is ${pts(pre.map(q=>fin(spec,q)),LP)}.`;$('#figdesc').textContent=sayTx(d)}
