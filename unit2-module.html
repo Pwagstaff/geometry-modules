@@ -202,7 +202,7 @@ summary{cursor:pointer;font-weight:700}
 .score{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 svg text{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
 .tk{fill:var(--muted);font-family:'Atkinson Hyperlegible Next',Verdana,sans-serif}
-.lb{font:700 15px 'Atkinson Hyperlegible Next',Verdana,sans-serif}
+.lb{font:700 15px 'Atkinson Hyperlegible Next',Verdana,sans-serif;font-variant-numeric:tabular-nums}
 .al{font-size:17px;fill:var(--me)}
 .sm{font:700 13px 'Atkinson Hyperlegible Next',Verdana,sans-serif}
 .nm{font:600 20px 'Space Grotesk',system-ui,sans-serif}
@@ -687,16 +687,34 @@ function gridSVG(R,W,H){const c=(Math.min(W,H)-16)/(2*R+1.6),cx=W/2,cy=H/2,X=x=>
  const dot=(q,cls,lab,ring)=>Math.abs(q[0])>R||Math.abs(q[1])>R?'':(ring?`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="${dr+6}" fill="none" style="stroke:var(--${cls})" stroke-width="2.5"/>`:`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="${dr+1}" style="fill:var(--${cls})"/>`)+(lab?`<text class="lb" data-at="${X(q[0])},${Y(q[1])}" data-to=".7,-.7" x="${X(q[0])+11}" y="${Y(q[1])-10}" style="fill:var(--${cls})">${lab}</text>`:'');
  return{h,X,Y,c,cx,cy,dr,R,shape,mirror,dot}}
 
-/* keep labels off each other: every movable label knows its anchor (data-at) and best direction (data-to) */
-function tidy(el){const V=(el.getAttribute('viewBox')||'0 0 0 0').split(' ').map(Number),box=t=>{const b=t.getBBox();return[b.x,b.y,b.width,b.height]},hit=(a,b,p=0)=>Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0])+p)*Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1])+p);
- const soft=[...el.querySelectorAll('.tk text,.axl text')].map(box),hard=[...el.querySelectorAll('.nm')].map(box),dots=[...el.querySelectorAll('circle')].filter(c=>c.getAttribute('fill')!=='none'&&c.id!=='gh').map(c=>{const q=+c.getAttribute('r');return[c.getAttribute('cx')-q,c.getAttribute('cy')-q,2*q,2*q]});
- const D=[...Array(12)].map((_,i)=>[Math.cos(i*Math.PI/6),Math.sin(i*Math.PI/6)]);
- el.querySelectorAll('[data-at]').forEach(tx=>{const b=box(tx);if(!b[2])return;const w=b[2],hh=b[3]*.72,to=tx.dataset.to.split(',').map(Number),side=tx.dataset.side;let best=null;
-  tx.dataset.at.split(';').forEach((a,ai)=>{const[ax,ay]=a.split(',').map(Number),dirs=side==='x'?[to,[-to[0],0]]:side==='y'?[to,[0,1]]:[to,...D];
-   dirs.forEach(u=>{for(const g of side?[6]:[8,13,20]){const cx=ax+u[0]*(g+w/2),cy=ay+u[1]*(g+hh/2),k=[cx-w/2,cy-hh/2,w,hh];let c=(1-(u[0]*to[0]+u[1]*to[1]))*14+(g-8)*.8+ai*8;
-    hard.forEach(q=>{const o=hit(k,q,2);if(o)c+=400+o*6});dots.forEach(q=>{const o=hit(k,q,1);if(o)c+=60+o*3});soft.forEach(q=>{const o=hit(k,q,1);if(o)c+=45+o*1.5});
-    if(k[0]<2||k[1]<2||k[0]+w>V[2]-2||k[1]+hh>V[3]-2)c+=2000;if(!best||c<best.c)best={c,k,cx,cy}}})});
-  tx.setAttribute('text-anchor','middle');tx.setAttribute('x',best.cx);tx.setAttribute('y',best.cy+hh/2-1);hard.push(best.k);el.appendChild(tx)})}
+/* Labels: legible, and never bouncing. Each picture is planned once, before it moves:
+   - a label on a point that stays still picks one clear spot (judged at the start and end of every move) and holds it
+   - a label that travels (data-k) keeps one fixed offset from its arrow or side, so it slides smoothly and is clear the whole way
+   data-at = anchor(s), data-to = best direction, data-mv="f" = the direction turns with the figure */
+const RAYS=[...Array(12)].map((_,i)=>[Math.cos(i*Math.PI/6),Math.sin(i*Math.PI/6)]),nums2=x=>x.split(',').map(Number);
+const lkey=x=>x.dataset.k||x.textContent+'@'+x.dataset.at;
+const lput=(o,at,to,w,hh)=>{const a=at[Math.min(o.ai,at.length-1)],u=o.f?to:o.u,cx=a[0]+u[0]*(o.g+w/2),cy=a[1]+u[1]*(o.g+hh/2);return{cx,cy,k:[cx-w/2,cy-hh/2,w,hh]}};
+let PLAN={sig:'',L:{},hold:''};
+function planLabels(el,frames,sig,hold=''){const V=nums2((el.getAttribute('viewBox')||'0 0 0 0').replace(/ /g,',')),box=x=>{const b=x.getBBox();return[b.x,b.y,b.width,b.height]},hit=(a,b,p=0)=>{const x=Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0])+p,y=Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1])+p;return x>0&&y>0?x*y:0},old=PLAN.L,stay=hold&&hold===PLAN.hold,all=new Map(),F=[];
+ frames.forEach((fr,n)=>{el.innerHTML=fr.h;F.push({key:fr.key,arr:fr.key?[...el.querySelectorAll('path[marker-end]')].filter(x=>+x.getAttribute('stroke-width')>=2).flatMap(x=>{const z=x.getAttribute('d').match(/^M(\S+) (\S+)L(\S+) (\S+)$/);if(!z)return[];const[a,b,c,d]=z.slice(1).map(Number);return[...Array(21)].map((_,i)=>[a+(c-a)*i/20-2,b+(d-b)*i/20-2,4,4])}):[],taken:[...el.querySelectorAll('.nm')].map(box),soft:n?F[0].soft:[...el.querySelectorAll('.tk text,.axl text')].map(box),dots:[...el.querySelectorAll('circle')].filter(c=>c.getAttribute('fill')!=='none'&&c.id!=='gh').map(c=>{const q=+c.getAttribute('r');return[c.getAttribute('cx')-q,c.getAttribute('cy')-q,2*q,2*q]})});
+  el.querySelectorAll('[data-at]').forEach(x=>{const b=box(x);if(!b[2])return;const k=lkey(x);let l=all.get(k);if(!l)all.set(k,l={mv:!!x.dataset.k,f:x.dataset.mv==='f',side:x.dataset.side,w:0,hh:0,in:[]});l.w=Math.max(l.w,b[2]);l.hh=Math.max(l.hh,b[3]*.72);l.in.push([n,x.dataset.at.split(';').map(nums2),nums2(x.dataset.to)])})});
+ const L={},held=([k,l])=>stay&&!l.mv&&old[k],order=[...all].sort((a,b)=>a[1].mv-b[1].mv||!!held(b)-!!held(a));
+ if(stay)Object.assign(L,old);
+ order.forEach(([k,l])=>{const to=l.in[0][2],na=l.in[0][1].length,opts=[],was=old[k];if(stay&&!l.mv&&was){L[k]={...was,w:l.w,hh:l.hh};l.in.forEach(([n,at,d])=>F[n].taken.push(lput(was,at,d,l.w,l.hh).k));return}
+  for(let ai=0;ai<na;ai++)(l.f?[to]:l.side==='x'?[to,[-to[0],0]]:l.side==='y'?[to,[0,1]]:[to,...RAYS]).forEach(u=>{(l.side?[6]:[8,13,20,28]).forEach(g=>opts.push({u,g,ai,f:l.f}))});
+  const see=l.in.filter(([n])=>l.mv||F[n].key),use=see.length?see:l.in;let best=null;
+  opts.forEach(o=>{let bump=0;use.forEach(([n,at,d])=>{const q=lput(o,at,d,l.w,l.hh).k,fr=F[n];let c=0;fr.taken.forEach(z=>{const h=hit(q,z,2);if(h)c+=400+h*6});fr.dots.forEach(z=>{const h=hit(q,z,1);if(h)c+=(l.mv&&!fr.key?15:60)+h*(l.mv&&!fr.key?.4:3)});if(fr.arr.some(z=>hit(q,z)))c+=26;fr.soft.forEach(z=>{const h=hit(q,z,1);if(h)c+=45+h*1.5});if(q[0]<2||q[1]<2||q[0]+l.w>V[2]-2||q[1]+l.hh>V[3]-2)c+=2000;bump=Math.max(bump,c)});
+   let c=bump+(o.f?0:(1-(o.u[0]*to[0]+o.u[1]*to[1]))*14)+(o.g-8)*.8+o.ai*8;if(was&&was.g===o.g&&was.ai===o.ai&&(o.f||(Math.abs(was.u[0]-o.u[0])<.01&&Math.abs(was.u[1]-o.u[1])<.01)))c-=40;if(!best||c<best.c)best={...o,c}});
+  best.w=l.w;best.hh=l.hh;L[k]=best;l.in.forEach(([n,at,d])=>F[n].taken.push(lput(best,at,d,l.w,l.hh).k))});
+ PLAN={sig,L,hold}}
+function setLabels(el){el.querySelectorAll('[data-at]').forEach(x=>{const o=PLAN.L[lkey(x)];if(!o)return;const q=lput(o,x.dataset.at.split(';').map(nums2),nums2(x.dataset.to),o.w,o.hh);x.setAttribute('text-anchor','middle');x.setAttribute('x',q.cx);x.setAttribute('y',q.cy+o.hh/2-1);el.appendChild(x)})}
+/* build() returns {h, txt, ns} for the current t; ns = how many moves the picture has.
+   hold = a name for a page where students change the picture: labels keep their spot the whole time they are on it.
+   alts() = pictures for the other choices on that page, so the first spot works for all of them */
+function paint(el,build,hold,alts){const now=t;t=0;const a=build();t=1;const b=build();t=now;const c=build(),sig=el.getAttribute('viewBox')+(document.fonts?document.fonts.status:'')+a.h+b.h;
+ if(sig!==PLAN.sig){const fr=[{h:a.h,key:1}];if(a.h!==b.h){const n=c.ns||1;for(let m=0;m<n;m++)for(let q=0;q<=12;q++){t=(m+Math.max(.004,Math.min(.996,q/12)))/n;fr.push({h:build().h,key:q===0||q===12})}fr.push({h:b.h,key:1});if(alts&&PLAN.hold!==hold){t=1;alts().forEach(h=>fr.push({h,key:1}))}t=now}planLabels(el,fr,sig,hold)}
+ el.innerHTML=c.h;setLabels(el);return c}
+function tidy(el){const h=el.innerHTML;planLabels(el,[{h,key:1}],'');setLabels(el)}
 
 /* lesson drawing */
 let t=0,playing=false,raf=0,last=0,dur=2000,timer=0,tseq=null;
@@ -710,7 +728,9 @@ const lSpec=sc=>sc.try==='seq'?(tseq.steps.length?{type:'seq',steps:tseq.steps}:
 const lTarget=(les,sc)=>sc.try==='seq'?tseq.tgt:(sc.target?lPre(les,sc).map(q=>fin(sc.spec,q)):null);
 function rigidStep(r){return pick(r,[{type:'ref',v:false,k:0},{type:'ref',v:true,k:0},{type:'rot',deg:90},{type:'rot',deg:-90},{type:'rot',deg:180}])}
 function newPuzzle(){const r=mul(Date.now()&0xffffffff);for(;;){const pre=poly(r,1,5,1,5,3,3),steps=[rigidStep(r),{type:'tr',dx:nz(r,-5,5),dy:nz(r,-5,5)}];if(r()<.4)steps.reverse();const tgt=pre.map(q=>fin({type:'seq',steps},q));if(!fits(tgt,9))continue;if(steps[0].type==='tr'){const v=fin(steps[1],[steps[0].dx,steps[0].dy]);steps.splice(0,2,steps[1],{type:'tr',dx:v[0]+0,dy:v[1]+0})}tseq={pre,tgt,steps:[],ans:steps};return}}
-function drawLesson(){const{les,sc}=lesScene(),pre=lPre(les,sc),spec=lSpec(sc),W=fig.clientWidth,H=fig.clientHeight;if(!W)return;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+function drawLesson(){const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);const{sc}=lesScene(),c=paint(svg,()=>lessonPic(W,H),sc.try?`${S.step}/${W}x${H}/${document.fonts?document.fonts.status:''}`:'',TRYS[sc.try]&&(()=>{const was=sc.cur;const o=TRYS[sc.try].map(x=>{sc.cur=x;return lessonPic(W,H).h});sc.cur=was;return o}));moveTxt(c.txt);const tb=$('#tbl');if(tb)tb.classList.toggle('done',t>=1)}
+const TRYS={rot:[90,-90,180,270,-270].map(deg=>({type:'rot',deg})),dil:[[1,3],[1,2],[2,1],[3,1]].map(([n,d])=>({type:'dil',n,d})),ref:[true,false].flatMap(v=>[-3,-1,0,1,3].map(k=>({type:'ref',v,k}))),tr:[[4,-3],[-4,3],[3,3],[-3,-3],[0,4],[4,0]].map(([dx,dy])=>({type:'tr',dx,dy}))};
+function lessonPic(W,H){const{les,sc}=lesScene(),pre=lPre(les,sc),spec=lSpec(sc);
  const G=gridSVG(les.R,W,H),{X,Y,c,dr,R}=G,n=pre.length;
  let h=`<defs><clipPath id="cl"><rect x="${X(-R-.5)}" y="${Y(R+.5)}" width="${c*(2*R+1)}" height="${c*(2*R+1)}"/></clipPath><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--me)"/></marker></defs>`+G.h;
  let ov='';
@@ -720,28 +740,30 @@ function drawLesson(){const{les,sc}=lesScene(),pre=lPre(les,sc),spec=lSpec(sc),W
  let topTxt='';
  if(spec){const isSeq=spec.type==='seq';let sp=spec,start=pre,lt=t,k=0,ns=1;
   if(isSeq){ns=spec.steps.length;k=Math.max(0,Math.min(ns-1,Math.floor(t*ns)));lt=t>=1?1:t*ns-k;for(let i=0;i<k;i++){start=start.map(q=>fin(spec.steps[i],q));ov+=G.shape(start,'me',null,null,{dash:true,nofill:true,nodots:true,w:1.8,op:.6})+after(G,start,i)}sp=spec.steps[k]}
-  const te=ease(lt),im=start.map(q=>fin(sp,q)),cr=start.map(q=>pos(sp,q,te));
+  /* two-part slides slow down at the corner */const te=sp.two&&sp.dx&&sp.dy?(lt<.5?ease(lt*2)/2:.5+ease(lt*2-1)/2):ease(lt),im=start.map(q=>fin(sp,q)),cr=start.map(q=>pos(sp,q,te));
   const arrows=(sc.arrows||isSeq)&&sp.type==='tr',arcs=(sc.arcs||isSeq)&&sp.type==='rot',rays=(sc.rays||isSeq)&&sp.type==='dil';
   if(rays)start.forEach(q=>{const f=Math.max(1,sp.n/sp.d)*1.15;ov+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(q[0]*f)}" y2="${Y(q[1]*f)}" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="4 4"/>`});
   if(arrows)start.forEach((q,i)=>{ov+=`<line x1="${X(q[0])}" y1="${Y(q[1])}" x2="${X(im[i][0])}" y2="${Y(im[i][1])}" stroke="var(--me)" stroke-width="1.2" stroke-dasharray="3 5" opacity=".5"/>`;if(te>.04){const ln=(a,b,w,o)=>a[0]===b[0]&&a[1]===b[1]?'':`<path d="M${X(a[0])} ${Y(a[1])}L${X(b[0])} ${Y(b[1])}" fill="none" stroke="var(--me)" stroke-width="${w}" opacity="${o}" marker-end="url(#ah)"/>`;
    if(!sp.two)ov+=ln(q,cr[i],2.2,1);else{const f=sc.focus===i,u=Math.min(1,te*2),v=Math.max(0,te*2-1),m=[q[0]+sp.dx*u,q[1]],w=f?3.4:1.5,o=f?1:.45;ov+=ln(q,m,w,o)+(v>.03?ln(m,cr[i],w,o):'');
-    if(f){const n1=Math.round(Math.abs(sp.dx)*u),n2=Math.round(Math.abs(sp.dy)*v);if(n1)ov+=`<text class="lb al" data-at="${X((q[0]+m[0])/2)},${Y(q[1])}" data-to="0,-1" x="0" y="0">${sp.dx>0?'right':'left'} ${n1}</text>`;if(n2)ov+=`<text class="lb al" data-at="${X(m[0])},${Y((q[1]+cr[i][1])/2)}" data-to="${sp.dx>0?1:-1},0" x="0" y="0">${sp.dy>0?'up':'down'} ${n2}</text>`}}}});
+    if(f){const n1=Math.round(Math.abs(sp.dx)*u),n2=Math.round(Math.abs(sp.dy)*v);if(n1)ov+=`<text class="lb al" data-k="across" data-at="${X((q[0]+m[0])/2)},${Y(q[1])}" data-to="0,-1" x="0" y="0">${sp.dx>0?'right':'left'} ${n1}</text>`;if(n2)ov+=`<text class="lb al" data-k="updown" data-at="${X(m[0])},${Y((q[1]+cr[i][1])/2)}" data-to="${sp.dx>0?1:-1},0" x="0" y="0">${sp.dy>0?'up':'down'} ${n2}</text>`}}}});
   if(sp.type==='ref'&&(sc.dist||isSeq))start.forEach((q,i)=>{const foot=sp.v?[sp.k,q[1]]:[q[0],sp.k],d=Math.abs(sp.v?q[0]-sp.k:q[1]-sp.k);ov+=`<line x1="${X(q[0])}" y1="${Y(q[1])}" x2="${X(im[i][0])}" y2="${Y(im[i][1])}" stroke="var(--mir)" stroke-width="1.4" stroke-dasharray="4 4" opacity=".7"/>`;
    if(!isSeq&&sc.focus===i){const m1=[(q[0]+foot[0])/2,(q[1]+foot[1])/2],m2=[(im[i][0]+foot[0])/2,(im[i][1]+foot[1])/2],off=sp.v?[0,-10]:[10,0];const to=sp.v?'0,-1':'1,0';ov+=`<text class="sm" data-at="${X(m1[0])},${Y(m1[1])}" data-to="${to}" x="${X(m1[0])+off[0]}" y="${Y(m1[1])+off[1]}" text-anchor="middle" style="fill:var(--mir)">${d}</text>`;if(te>.5)ov+=`<text class="sm" data-at="${X(m2[0])},${Y(m2[1])}" data-to="${to}" x="${X(m2[0])+off[0]}" y="${Y(m2[1])+off[1]}" text-anchor="middle" style="fill:var(--mir)">${d}</text>`}});
   if(arcs&&sp.type==='rot'){const th=sp.deg*te*Math.PI/180;start.forEach((q,i)=>{if(Math.abs(th)<.01)return;const r0=Math.hypot(q[0],q[1]),a0=Math.atan2(q[1],q[0]),p1=[r0*Math.cos(a0+th),r0*Math.sin(a0+th)];ov+=`<path d="M${X(q[0])} ${Y(q[1])}A${r0*c} ${r0*c} 0 ${Math.abs(th)>Math.PI?1:0} ${th>0?0:1} ${X(p1[0])} ${Y(p1[1])}" fill="none" stroke="var(--me)" stroke-width="${i===sc.focus?2.2:1.3}" stroke-dasharray="${i===sc.focus?'none':'4 4'}" opacity="${i===sc.focus?1:.6}"/>`});
    if(sc.focus!=null&&!isSeq){const q=start[sc.focus],cq=cr[sc.focus],a0=Math.atan2(q[1],q[0]),rr=1.6;ov+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(q[0])}" y2="${Y(q[1])}" stroke="var(--pre)" stroke-width="1.6"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(cq[0])}" y2="${Y(cq[1])}" stroke="var(--me)" stroke-width="1.6"/>`;
-    if(Math.abs(th)>.05){const b=[rr*Math.cos(a0),rr*Math.sin(a0)],e2=[rr*Math.cos(a0+th),rr*Math.sin(a0+th)],am=a0+th/2;ov+=`<path d="M${X(b[0])} ${Y(b[1])}A${rr*c} ${rr*c} 0 ${Math.abs(th)>Math.PI?1:0} ${th>0?0:1} ${X(e2[0])} ${Y(e2[1])}" fill="none" stroke="var(--ink)" stroke-width="1.6"/><text class="lb" data-at="${X(1.7*Math.cos(am))},${Y(1.7*Math.sin(am))}" data-to="${Math.cos(am)},${-Math.sin(am)}" x="${X(2.6*Math.cos(am))}" y="${Y(2.6*Math.sin(am))+5}" text-anchor="middle" style="fill:var(--ink)">${Math.round(Math.abs(th)*180/Math.PI)}°</text>`}}}
+    if(Math.abs(th)>.05){const b=[rr*Math.cos(a0),rr*Math.sin(a0)],e2=[rr*Math.cos(a0+th),rr*Math.sin(a0+th)],am=a0+th/2;ov+=`<path d="M${X(b[0])} ${Y(b[1])}A${rr*c} ${rr*c} 0 ${Math.abs(th)>Math.PI?1:0} ${th>0?0:1} ${X(e2[0])} ${Y(e2[1])}" fill="none" stroke="var(--ink)" stroke-width="1.6"/><text class="lb" data-k="angle" data-mv="f" data-at="${X(1.7*Math.cos(am))},${Y(1.7*Math.sin(am))}" data-to="${Math.cos(am)},${-Math.sin(am)}" x="${X(2.6*Math.cos(am))}" y="${Y(2.6*Math.sin(am))+5}" text-anchor="middle" style="fill:var(--ink)">${Math.round(Math.abs(th)*180/Math.PI)}°</text>`}}}
   h+=`<g clip-path="url(#cl)">${ov}`+G.shape(pre,'pre',L.slice(0,n))+(t>0?G.shape(cr,'me',t>=1?LP.slice(0,n):null):'');
-  if(sc.lens){const lab=(pts,cls,exact)=>{const mx=pts.reduce((a,p)=>a+p[0],0)/pts.length,my=pts.reduce((a,p)=>a+p[1],0)/pts.length;return pts.map((a,i)=>{const b=pts[(i+1)%pts.length],pa=pre[i],pb=pre[(i+1)%pts.length];if(pa[0]!==pb[0]&&pa[1]!==pb[1])return'';const len=Math.hypot(b[0]-a[0],b[1]-a[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2],dx=m[0]-mx,dy=m[1]-my,l=Math.hypot(dx,dy)||1;return`<text class="lb" data-at="${X(m[0])},${Y(m[1])}" data-to="${dx/l},${-dy/l}" x="${X(m[0])+dx/l*16}" y="${Y(m[1])-dy/l*16+5}" text-anchor="middle" style="fill:var(--${cls})">${exact?fv(len):len.toFixed(1)}</text>`}).join('')};h+=lab(pre,'pre',true)+(t>0?lab(cr,'me',t>=1):'')}
+  if(sc.lens){const lab=(pts,cls,exact,k)=>{const mx=pts.reduce((a,p)=>a+p[0],0)/pts.length,my=pts.reduce((a,p)=>a+p[1],0)/pts.length;return pts.map((a,i)=>{const b=pts[(i+1)%pts.length],pa=pre[i],pb=pre[(i+1)%pts.length];if(pa[0]!==pb[0]&&pa[1]!==pb[1])return'';const len=Math.hypot(b[0]-a[0],b[1]-a[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2],dx=m[0]-mx,dy=m[1]-my,l=Math.hypot(dx,dy)||1;let to=[dx/l,-dy/l];if(!k&&sp.type==='dil')to=[-to[0],-to[1]];if(k&&sp.type!=='rot'){const U=P0=>{const n=P0.length,v=[0,1].map(z=>(P0[i][z]+P0[(i+1)%n][z])/2-P0.reduce((w,p)=>w+p[z],0)/n),e=Math.hypot(v[0],v[1])||1;return[v[0]/e,-v[1]/e]},u0=U(pre),u1=U(im);to=[0,1].map(z=>u0[z]*(1-te)+u1[z]*te)}return`<text class="lb" ${k?`data-k="side${i}" data-mv="f"`:''} data-at="${[.5,.32,.68].map(z=>X(a[0]+(b[0]-a[0])*z)+','+Y(a[1]+(b[1]-a[1])*z)).join(';')}" data-to="${to}" x="${X(m[0])+dx/l*16}" y="${Y(m[1])-dy/l*16+5}" text-anchor="middle" style="fill:var(--${cls})">${exact?fv(len):len.toFixed(1)}</text>`}).join('')};h+=lab(pre,'pre',true)+(t>0?lab(cr,'me',t>=1,1):'')}
   if(sc.focus!=null)h+=`<circle cx="${X(cr[sc.focus][0])}" cy="${Y(cr[sc.focus][1])}" r="${dr+6}" fill="none" stroke="var(--me)" stroke-width="2"/>`;
   h+='</g>';if(isSeq&&t>0)topTxt=`Move ${k+1} of ${ns}: ${stepText(sp)}`}
  else h+=`<g clip-path="url(#cl)">${ov}${G.shape(pre,'pre',L.slice(0,n))}</g>`;
- svg.innerHTML=h;tidy(svg);moveTxt(topTxt);const tb=$('#tbl');if(tb)tb.classList.toggle('done',t>=1)}
+ return{h,txt:topTxt,ns:spec&&spec.type==='seq'?spec.steps.length:1}}
 
 /* item drawing */
 let view=null;
 function drawItem(){const it=view.item,W=fig.clientWidth,H=fig.clientHeight;if(!W)return;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);geo=null;
  if(it.kind==='frac'){svg.innerHTML=drawTri(it.tri,W,H);moveTxt('');return}
+ const c=paint(svg,()=>itemPic(it,W,H));moveTxt(c.txt);svg.style.cursor=interactive()?'crosshair':'default'}
+function itemPic(it,W,H){
  const G=gridSVG(it.R,W,H),{X,Y,c,dr,R}=G;geo={R,c,cx:G.cx,cy:G.cy};let h=G.h,mvT='';
  (it.lines||[]).forEach(l=>h+=G.mirror(l));
  (it.shapes||[]).forEach(s=>h+=G.shape(s.pts,s.cls,s.L?[...s.L]:null,s.name));
@@ -754,7 +776,7 @@ function drawItem(){const it=view.item,W=fig.clientWidth,H=fig.clientHeight;if(!
  if(it.kind==='seq'&&view.showSeq&&ck&&ck.length){const steps=ck.map(toSpec);if(steps.every(Boolean)){const ns=steps.length,k=Math.max(0,Math.min(ns-1,Math.floor(t*ns))),lt=t>=1?1:t*ns-k;let start=it.pre;for(let i=0;i<k;i++){start=start.map(q=>fin(steps[i],q));h+=G.shape(start,'me',null,null,{dash:true,nodots:true,op:.55,fa:0,w:1.8})+after(G,start,i)}const sp=steps[k],crs=start.map(q=>pos(sp,q,ease(lt)));if(sp.type==='ref'&&t<1)h+=G.mirror(sp);h+=G.shape(crs,'me',t>=1&&it.ordered&&!crs.every((q,i)=>kk(q)===kk(it.ans[i]))?pr(it.L):null,null,{fa:14});if(t>0&&t<1)mvT=`Move ${k+1} of ${ns}: ${stepText(sp)}`}}
  if(view.show){if(it.kind==='plot')h+=G.shape(it.ans,'ok',it.plain?[...it.L]:pr(it.L),null,{dash:true,nofill:true});if(it.kind==='point')h+=G.dot(it.ans,'ok','',true)}
  h+=`<circle id="gh" r="${dr+4}" fill="none" stroke="var(--me)" stroke-width="2" stroke-dasharray="3 3" visibility="hidden"/>`;
- svg.innerHTML=h;tidy(svg);moveTxt(mvT);svg.style.cursor=interactive()?'crosshair':'default'}
+ return{h,txt:mvT,ns:ck&&ck.length||1}}
 function drawTri(tr,W,H){const o=tr.o,c=tr.c,pad=tr.u?64:30,gap=Math.max(tr.u?70:44,W*.1),u=Math.min((W-pad-24-gap)/(o[0]+c[0]),(H-130)/Math.max(o[1],c[1])),tw=(o[0]+c[0])*u+gap,x0=pad+(W-pad-24-tw)/2-20,base=H/2+Math.max(o[1],c[1])*u/2+10;
  const one=(x,a,b,cap)=>{const p=[[x,base],[x+a*u,base],[x,base-b*u]],q=Math.min(12,a*u/3,b*u/3);return`<path d="M${p[0]}L${p[1]}L${p[2]}Z" style="stroke:var(--ink);fill:color-mix(in srgb,var(--pre) 10%,transparent)" stroke-width="2.2" stroke-linejoin="round"/><path d="M${x+q} ${base}V${base-q}H${x}" fill="none" style="stroke:var(--ink)" stroke-width="1.5"/><text class="lb" x="${x+a*u/2}" y="${base+24}" text-anchor="middle" style="fill:var(--ink)">${a}${tr.u||''}</text><text class="lb" x="${x-10}" y="${base-b*u/2+5}" text-anchor="end" style="fill:var(--ink)">${b}${tr.u||''}</text><text class="lb" x="${x}" y="${base-b*u-16}" style="fill:var(--muted)">${cap}</text>`};
  return `<rect width="${W}" height="${H}" fill="var(--paper)"/>`+one(x0+20,o[0],o[1],(tr.caps||['Original'])[0])+one(x0+20+o[0]*u+gap,c[0],c[1],(tr.caps||[0,'Scaled copy'])[1])}
