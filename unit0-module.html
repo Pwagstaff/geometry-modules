@@ -455,6 +455,16 @@ mark.hl:has(.fr){display:inline-block;padding:4px 6px;vertical-align:middle;line
 #cf label{display:block;font-weight:700;margin-bottom:6px}
 #cf input{font:inherit;font-size:20px;letter-spacing:.08em;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:min(100%,12em)}
 .chist{list-style:none;margin:0 0 6px;padding:6px 10px;border-radius:10px;background:var(--panel);font-size:15px;display:grid;gap:3px}.chist[hidden]{display:none}.chist li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;overflow-wrap:anywhere}.chist b{margin-left:auto}#calc{max-height:calc(100dvh - 84px);overflow-y:auto}@media(max-height:760px){.chist{font-size:14px;line-height:1.25;gap:1px;padding:4px 10px;margin-bottom:4px}.ckeys button{min-height:38px}#calc .cin{padding:6px 10px}#calc .cout{margin:2px;min-height:30px}}
+.cwg{display:grid;gap:16px 28px;margin-top:16px}.cwc:empty{display:none}
+@media(min-width:760px){.cwg{grid-template-columns:minmax(0,1fr) 330px;grid-template-rows:auto 1fr;grid-template-areas:"s c" "t c"}.cws{grid-area:s}.cwc{grid-area:c}.cwt{grid-area:t}}
+.cws{list-style:none;margin:0!important;padding:0!important;display:grid;gap:6px;align-content:start}.cws li{display:flex;gap:12px;align-items:flex-start;margin:0!important;padding:8px 12px;border:1.5px solid transparent;border-radius:12px;color:var(--muted)}.cws li.dn{color:var(--ink)}.cws li.on{border-color:var(--pre);background:var(--panel);color:var(--ink)}.cws p{margin:2px 0 0}.cws .fnum{margin-top:-1px}.cws .on .fnum{background:var(--pre);color:var(--onc)}.cws .dn .fnum{background:color-mix(in srgb,var(--ok) 14%,var(--bg));color:var(--ok)}
+.calc.dock{position:static;width:100%;max-height:none!important;overflow:visible!important;box-shadow:none;border:1.5px solid var(--edge)}.dock .cmv{display:none}.dock .chd{cursor:default}
+.cguide{margin:0 0 8px;padding:7px 12px;border-radius:10px;background:color-mix(in srgb,var(--mir) 10%,var(--bg));border:1.5px solid var(--mir);font-size:16px}.cguide[hidden]{display:none}
+.ckeys button.aim{outline:4px solid var(--mir);outline-offset:1px;background:color-mix(in srgb,var(--mir) 18%,var(--bg));color:var(--ink)}.calcb.aim{outline:4px solid var(--mir);outline-offset:3px}
+.cwt{border:1.5px solid var(--field);border-radius:12px;padding:12px 16px;align-self:start}.cwt h3{margin:0 0 8px}.cwt dl,.cwa dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}.cwt dt,.cwa dt{color:var(--muted);font-size:15px}.cwt dt{max-width:6em}.cwt dd,.cwa dd{margin:0;overflow-wrap:anywhere}.cwt ul{list-style:none;margin:0;padding:0;font-weight:700;font-size:19px}.cwt li{margin:0}.cwt .note{margin:4px 0 0}.cwt dd>.note:first-child{margin:0}.cwok{margin:6px 0 0;font-weight:700;color:var(--ok)}
+.cw2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:12px 0}.cwa{border:1.5px solid var(--edge);border-radius:12px;padding:12px 16px}.cwa p{margin:0 0 8px}.cwa .cwp{margin:12px 0 0;font-size:22px;font-weight:700}.cwp.ok{color:var(--ok)}
+@media(min-width:1080px){.cwg{width:min(1180px,calc(100vw - 156px));grid-template-columns:minmax(0,1fr) 330px minmax(0,1.05fr);grid-template-rows:auto;grid-template-areas:"s c t"}}.cwg,.calc.dock{scroll-margin-top:12px}
+.calc.dock .cguide{margin:0 0 10px}.calc.dock .chist{margin:0 0 8px}
 </style>
 <header class="top band"><div class="wrap"><div class="hd"><div><h1>Unit 0: Getting ready</h1><p class="sub" id="sub">Start here</p></div></div>
 <div class="bar" aria-hidden="true"><i id="pgb" style="width:0"></i></div><div class="secrow"><div class="secs" id="secs"></div><div class="pgt" id="pgt"></div></div></div></header>
@@ -696,14 +706,14 @@ SKILLS.forEach(k=>{if(VIS[k.id]){k.fig=()=>stepperHTML(VIS[k.id]);k.mount=()=>mo
 const SK=Object.fromEntries(SKILLS.map((s,i)=>[s.id,{...s,ix:i}]));
 
 /* ===== steps ===== */
-const STEPS=[{type:'welcome'},{type:'about'},{type:'expect'},{type:'quick'}];
+const STEPS=[{type:'welcome'},{type:'about'},{type:'expect'},{type:'calcwork'},{type:'quick'}];
 SECS.forEach(sec=>{STEPS.push({type:'intro',sec:sec.id});SKILLS.filter(k=>k.sec===sec.id).forEach(k=>{STEPS.push({type:'pre',sec:sec.id,sk:k.id,id:'pre-'+k.id},{type:'learn',sec:sec.id,sk:k.id,id:'learn-'+k.id},{type:'prac',sec:sec.id,sk:k.id,id:'prac-'+k.id})});STEPS.push({type:'done',sec:sec.id})});
 STEPS.push({type:'finish'});
 
 /* ===== state ===== */
 const SKEY='u0mod-v2'+(PREVIEW?'-preview':'');
-const fresh=()=>({name:'',email:'',seed:0,start:0,step:0,attempt:'',res:{},quick:{},sent:{},send:{},code:'',ready:false,emailed:false,calc:{}});
-let S=fresh();try{const v=JSON.parse(localStorage.getItem(SKEY)||'null');if(v&&v.res)S=Object.assign(fresh(),v)}catch(e){}
+const fresh=()=>({name:'',email:'',seed:0,start:0,step:0,attempt:'',res:{},quick:{},sent:{},send:{},code:'',ready:false,emailed:false,calc:{},cwv:1});
+let S=fresh();try{const v=JSON.parse(localStorage.getItem(SKEY)||'null');if(v&&v.res){S=Object.assign(fresh(),v);if(!v.cwv&&S.step>=3)S.step++}}catch(e){}
 const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}};
 if(PREVIEW&&!S.seed){S.name='Teacher preview';S.email='preview@example.org';S.seed=crypto.getRandomValues(new Uint32Array(1))[0];S.start=Date.now();S.attempt='PREVIEW'}
 const cur=()=>STEPS[S.step];
@@ -742,7 +752,7 @@ function header(){const s=cur(),vis=STEPS.filter(x=>!skipped(x)),i=vis.indexOf(s
  $('#calcb').hidden=!S.seed||s.type==='welcome';if($('#calcb').hidden)$('#calc').hidden=true}
 function nav(nextOk,label){return`<div class="nav">${S.step>1?'<button class="btn2" data-act="back">Back</button>':''}<span class="sp"></span><button class="btn" id="nextb" data-act="next"${nextOk?'':' disabled'}>${label||'Next'}</button></div>`}
 function page(h){$('#page').innerHTML=h;header();focusH();window.scrollTo(0,0)}
-function render(){const s=cur();({welcome:rWelcome,about:rAbout,expect:rExpect,quick:rQuick,intro:rIntro,pre:rPre,learn:rLearn,prac:rPrac,done:rDone,finish:rFinish})[s.type](s)}
+function render(){const s=cur();({welcome:rWelcome,about:rAbout,expect:rExpect,calcwork:rCalcW,quick:rQuick,intro:rIntro,pre:rPre,learn:rLearn,prac:rPrac,done:rDone,finish:rFinish})[s.type](s)}
 function rWelcome(){page(`<h2 tabindex="-1">Start here</h2><p class="lead">Unit 0 gets you ready for the geometry proficiency modules. It explains how they work, then checks the math skills you'll need. Skip what you already know, and practice the rest.</p>
  <ul class="plan"><li><b>About 10 min</b><span>How proficiency works and what your teacher expects</span></li><li><b>11 skills</b><span>Two quick questions each. Get both right and you skip that skill. About 20 minutes if you know these skills, longer if you practice. That's OK.</span></li><li><b>Not graded</b><span>Unit 0 helps you get ready for the unit modules.</span></li></ul>
  <form id="wf"><label for="wn">Your first and last name</label><input id="wn" autocomplete="name" value="${esc(S.name)}" required><label for="we">Your school email</label><input id="we" type="email" autocomplete="email" value="${esc(S.email)}" required><p class="note" id="wmsg"></p><div class="btns"><button class="btn" type="submit">${S.seed?'Continue':'Start'}</button></div></form>`);
@@ -836,7 +846,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('#p
 if(PREVIEW)$('#sub').textContent='Start here · Teacher preview';
 
 /* ===== teacher preview: jump to any page ===== */
-if(PREVIEW){const lab=s=>({welcome:'Welcome',about:'How proficiency modules work',expect:'What your teacher looks for',quick:'Quick check',intro:'Part intro',done:'Part done',finish:'Finish'})[s.type]||((s.type==='pre'?'Pretest: ':s.type==='learn'?'Lesson: ':'Practice: ')+SK[s.sk].title);
+if(PREVIEW){const lab=s=>({welcome:'Welcome',about:'How proficiency modules work',expect:'What your teacher looks for',calcwork:'Show your work with the calculator',quick:'Quick check',intro:'Part intro',done:'Part done',finish:'Finish'})[s.type]||((s.type==='pre'?'Pretest: ':s.type==='learn'?'Lesson: ':'Practice: ')+SK[s.sk].title);
  const bar=document.createElement('div');bar.className='pvbar';bar.innerHTML=`<label for="pvsel"><b>Teacher preview</b> · Jump to any page. Nothing here is sent.</label><select id="pvsel">${STEPS.map((s,i)=>`<option value="${i}">${i+1}. ${esc((s.sec?secT(s.sec)+' · ':'')+lab(s))}</option>`).join('')}</select>`;
  document.querySelector('main .wrap').prepend(bar);bar.querySelector('select').addEventListener('change',e=>go(+e.target.value));
  const r0=render;render=function(){r0();$('#pvsel').value=String(S.step)}}
@@ -907,6 +917,34 @@ $('#cin').addEventListener('input',calcLive);
  document.addEventListener('click',e=>{if(e.target.closest('[data-act]'))setTimeout(show)});const r4=render;render=function(){r4.apply(this,arguments);show()}}
 {let lastK;const r3=render;render=function(){r3.apply(this,arguments);const k=calcKeyOf();if(k!==lastK){lastK=k;const i=$('#cin');if(i&&i.value){i.value='';calcLast=null;const o=$('#cout');o.textContent='';o.classList.remove('pv')}}}}
 
+
+/* ===== "Show your work with the calculator": a practice page. Nothing here is sent or scored ===== */
+/* S.cw is how far they got: 0 work it out, 1 Clear once, 2 Clear again, 3 done */
+const CWK=['1','2','×','8','.','5','eq'],CWP='A garden bed is 12 feet long and 8.5 feet wide. How many square feet does it cover?';
+const cwOn=()=>cur().type==='calcwork',cwKey='calcwork';
+function rCalcW(){S.cw=S.cw||0;page(`<h2 tabindex="-1">Show your work with the calculator</h2><p class="lead">Follow the steps to see what your teacher sees. This page is practice. It isn't sent or scored.</p>
+ <div class="cwg"><ol class="cws" id="cws"></ol><div class="cwc" id="cwc"></div><section class="cwt" aria-labelledby="cwth"><h3 id="cwth">What your teacher sees</h3><dl><dt>Problem</dt><dd>${CWP}</dd><dt>Calculator work</dt><dd id="cwl"></dd></dl></section></div><div id="cwe"></div>`+nav(S.cw>2));
+ cwDock();cwTick()}
+function cwDock(){const c=$('#calc');c.classList.add('dock');$('#cwc').append(c);if(!$('#cguide')){const g=document.createElement('p');g.id='cguide';g.className='cguide';g.setAttribute('aria-live','polite');c.querySelector('.chd').after(g)}}
+function cwUndock(){const c=$('#calc');if(!c.classList.contains('dock'))return;c.classList.remove('dock');c.hidden=true;$('#calcb').setAttribute('aria-expanded','false');$('#calcb').classList.remove('aim');$('#calcb').before(c);const g=$('#cguide');if(g)g.remove();document.querySelectorAll('#ckeys .aim').forEach(b=>b.classList.remove('aim'))}
+function cwTick(){if(!cwOn()||!$('#cws'))return;const open=!$('#calc').hidden,v=$('#cin').value.replace(/[\s]/g,'').replace(/[*x]/gi,'×'),T=(S.tape&&S.tape[cwKey])||[],L=(S.calc&&S.calc[cwKey])||[],was=S.cw;
+ if(S.cw===0&&T.some(x=>/ = 102$/.test(x)))S.cw=1;if(S.cw===1&&!v&&T.length)S.cw=2;if((S.cw===1||S.cw===2)&&!v&&!T.length)S.cw=3;if(S.cw!==was)save();
+ const at=S.cw>2?4:!open?0:S.cw+1,st=[['Open the calculator','Press the <b>Calculator</b> button at the bottom of the screen.'],['Work it out: <span class="m">12 × 8.5</span>','Press the keys that light up. End with <b>=</b>.'],['Press Clear','This clears the entry. The list keeps your last three answers.'],['Press Clear again','This empties your list, so you can start fresh.']],dn=i=>S.cw>2||(i===0?open||S.cw>0:i<=S.cw);
+ const h=st.map(([t,d],i)=>`<li class="${i===at?'on':dn(i)?'dn':''}"${i===at?' aria-current="step"':''}><span class="fnum" aria-hidden="true">${dn(i)&&i!==at?'✓':i+1}</span><div><b>${t}</b>${dn(i)&&i!==at?'<span class="sr"> (done)</span>':''}${i===at?`<p>${d}</p>`:''}</div></li>`).join('');if($('#cws').dataset.h!==h){$('#cws').innerHTML=h;$('#cws').dataset.h=h}
+ /* what the teacher sees comes from the same record the unit modules send */
+ const w=L.length?`<ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${S.cw>2?'<p class="cwok">✓ You cleared your list, but your work is still here.</p>':'<p class="note">Your work is saved as you go. If you stop typing for a moment, it saves even before you press =.</p>'}`:'<p class="note">Nothing yet. Your work will show up here.</p>';if($('#cwl').dataset.h!==w){$('#cwl').innerHTML=w;$('#cwl').dataset.h=w}
+ /* light up the next key */
+ let k=null,msg='';if(S.cw===0){const p=['','1','12','12×','12×8','12×8.','12×8.5'].indexOf(v);k=p<0?'back':CWK[p];msg=p<0?'That isn’t the next key. Press <b>Backspace</b>.':`Next key: <b>${k==='eq'?'=':k}</b>`}else if(S.cw<3){k='clear';msg=S.cw===1?'Press <b>Clear</b>.':'Press <b>Clear</b> again.'}else msg='Your list is empty. Now look at <b>What your teacher sees</b>.';
+ document.querySelectorAll('#ckeys [data-ck]').forEach(b=>b.classList.toggle('aim',b.dataset.ck===k));$('#calcb').classList.toggle('aim',!open&&S.cw<3);const g=$('#cguide');g.hidden=!msg;if(g.innerHTML!==msg)g.innerHTML=msg;
+ $('#nextb').disabled=S.cw<3;
+ if(S.cw>2&&!$('#cwe').innerHTML){$('#cwe').innerHTML=`<h3>Same right answer, different scores</h3><p>In a unit module, two students get this problem right. Here is what their teacher sees for each one.</p><div class="cw2"><div class="cwa"><p><b>Student 1</b></p><dl><dt>Answer</dt><dd>102</dd><dt>Calculator work</dt><dd>12×8.5 = 102</dd></dl><p class="cwp ok">1 point</p></div><div class="cwa"><p><b>Student 2</b></p><dl><dt>Answer</dt><dd>102</dd><dt>Calculator work</dt><dd>None</dd></dl><p class="cwp half">½ point</p></div></div><p>Student 2 may have used a phone or solved it in their head. Their teacher can't tell how they got the answer.</p><div class="callout"><b>Two ways to show work.</b> Use the on-screen calculator, or type your setup in the box on the problem, like <span class="m">12 × 8.5</span>. Either one counts.</div><div class="btns"><button type="button" class="btn2" id="cwr">Try the steps again</button></div>`;
+  if(was<3)say('Your list is clear, but your work is still in the box your teacher sees. More is below: same right answer, different scores.');
+  $('#cwr').addEventListener('click',()=>{S.cw=0;if(S.calc)delete S.calc[cwKey];if(S.tape)delete S.tape[cwKey];$('#cin').value='';calcLast=null;calcOpen(false);save();render()})}}
+{const p0=page;page=function(){if($('#calc').classList.contains('dock')){cwUndock()}p0.apply(this,arguments)};
+ const o0=calcOpen;calcOpen=function(on){o0.apply(this,arguments);cwTick();if(on&&cwOn())$(innerWidth<760?'#calc':'.cwg').scrollIntoView({block:'start'})};const c0=calcRec;calcRec=function(){c0.apply(this,arguments);cwTick()};
+ $('#calc').addEventListener('click',()=>setTimeout(cwTick));$('#calc').addEventListener('keyup',cwTick);$('#cin').addEventListener('input',cwTick);
+ $('#calc').addEventListener('pointerdown',e=>{if($('#calc').classList.contains('dock')&&e.target.closest('.chd')&&!e.target.closest('button'))e.stopPropagation()},true);
+ const k2=calcKey;calcKey=function(){k2.apply(this,arguments);cwTick()}}
 
 render();
 }
