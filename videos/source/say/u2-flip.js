@@ -1,0 +1,10 @@
+export default{title:"Flip over the x-axis or y-axis",beats:[
+{see:"A blue triangle lies to the right of the y-axis on a 3D grid.",say:"A reflection is a flip. Think about turning a page in a book. The page lifts, goes over the fold, and lands on the other side."},
+{see:"The y-axis lights up in pink. The triangle lifts like a page, turns over the y-axis, and lands on the left in orange.",say:"^b1 Let’s flip this triangle over the y-axis. ^b2 The y-axis goes up and down. It’s the fold.|^b3 Watch. ^b4 It landed on the left."},
+{see:"A at (4, 1) and A′ at (−4, 1). Pink lines show 4 squares on each side of the fold. On the board, 4 becomes −4 and 1 stays.",say:"^c1 Look at {A}. It was at 4, 1. ^c2 It was 4 to the right of the fold, so now it’s 4 to the left.|^c3 It’s just as high as before. So only the x number changed. ^c4 Negative 4, 1."},
+{see:"Now the x-axis lights up in pink. The triangle turns over it and lands below. A′ is at (4, −1).",say:"^d1 Now flip the original over the x-axis. ^d2 This fold goes side to side.|^d3 This time it lands below. ^d4 {A} prime is at 4, negative 1. Only the y number changed."},
+{see:"The board compares the two flips. Over the y-axis, x changes. Over the x-axis, y changes.",say:"^e0 This part can mix you up. ^e1 Flip over the y-axis, and the x number changes. ^e2 Flip over the x-axis, and the y number changes.|^e3 The letter in the name of the fold is the one that stays the same."},
+{see:"Point B is at (−3, 2), left of the y-axis. It flips to (3, 2).",say:"^f1 What if the number is already negative? {B} is at negative 3, 2. Flip it over the y-axis.|^f2 It starts on the left, so it lands on the right. ^f3 Negative 3 turns into positive 3."},
+{see:"Point P is at (−2, −4). The x-axis is the fold.",say:"^g1 Your turn. {P} is at negative 2, negative 4. Flip it over the x-axis. Where does it land?<6>"},
+{see:"P swings up over the x-axis and lands at (−2, 4).",say:"^h1 The fold is the x-axis, so x stays negative 2. ^h2 y changes from negative 4 to 4. ^h3 {P} prime is at negative 2, 4."},
+{see:"Recap on the board.",say:"^i1 Over the y-axis, change the sign of x. ^i2 Over the x-axis, change the sign of y."}]};

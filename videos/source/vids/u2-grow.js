@@ -1,0 +1,18 @@
+import*as E from'../u2.js';const{C,q,qn,win,mix,grid,view,nums,S,lb,walk,pair,swap,bd,L,yt,think,badge,recap,X,Y,tile,tint,page,vls,vl,tx,ball,stick,ring,pl,dotp,arrow,rod,rot,frac,fm,cross,pinP}=E;const PI=Math.PI;
+const P=[[-1,-1],[2,-1],[-1,2]];let o,m,g,st,b1,b2,pin,s0;
+export default{id:'u2-grow',sfx:[['b2','whoosh'],['c2','tap'],['c3','tap'],['c4','tap'],['c5','ding'],['f3','no'],['h3','ding']],
+init(){grid(6,.655);o=tile(P);m=tile(P.map(p=>[p[0]*3,p[1]*3]),C.oT,{depth:.14});g=tile(P,'#b9c6d2',{depth:.2});st=P.map(()=>stick('#ffd166',.055));s0=stick('#ffd166',.055);b1=ball(C.bT,.18);b2=ball(C.oT,.18);pin=ball(C.yT,.17)},
+pre(){view(q('b1',1,-.6));const u=E.U,z=1-q('g1',.5),k=1+q('c3',.6)+q('c4',.6);o.set({op:z,y:.16*q('c5',.2)});st.forEach((s,i)=>{const p=q('b2',1.2),e=P[i].map(v=>v*u*k*p);s.set([0,0],e,.34,.34,p*z)});pin.set([0,0],.3,1,q('b1',.4));m.set({op:q('c5',.6)*z*.92});
+ const f=win('f1','g1',.4),x=q('f2',1.3);g.set({x:3*u*x,z:3*u*x,y:.5,op:f*q('f1',.4,1)});const y=q('g1',.4)*(1-q('i1',.18)),r=1+q('h1',1.2);s0.set([0,0],[-3*u*r,2*u*r],.3,.3,y);b1.set([-3*u,2*u],.3,1,y);b2.set([-3*u*r,2*u*r],.3,1,y*q('h1',.2))},
+draw(){nums(1);const z=1-q('g1',.4),f=win('f1','g1',.4);vls(o,'ABC',{al:z*(1-q('c5',.18)),off:34,sz:40});vls(o,'ABC',{al:z*q('c5',.4),off:36,sz:38,1:{off:52}});const c=q('c5',.4)*z;['A′','B′','C′'].forEach((s,i)=>vl(m,i,s,{al:c,off:i===1?56:42,col:C.O2,g:S(0,0)}));
+ const cnt=win('c1','d1',.3);[1,2,3].forEach(n=>P.forEach((p,i)=>{const e=S(p[0]*n,p[1]*n,.34);dotp(e,11,'#fff',cnt*q('c'+(n+1),.3));if(i===1)tx(n,e[0]+4,e[1]+44,{sz:42,col:'#ffd166',halo:12,al:cnt*q('c'+(n+1),.3)})}));lb('origin',0,0,{dx:0,dy:-44,al:win('b1','c1'),col:'#ffd166',sz:36});
+ const d=win('d1','e1');ring(S(2,-1,.3),28,C.HP,7,d);ring(S(6,-3,.2),28,C.HP,7,d);
+ const e=win('e1','f1');pl([S(-1,-1,.36),S(2,-1,.36)],{col:C.HP,w:12,al:e*q('e2',.3)});lb('3',.5,-1,{dy:36,al:e*q('e2',.3),col:X,sz:48});pl([S(-3,-3,.2),S(6,-3,.2)],{col:C.HP,w:12,al:e*q('e3',.3)});lb('9',1.5,-3,{dy:42,al:e*q('e3',.3),col:X,sz:52});
+ if(f>0)lb('just slid',3.6,3.6,{dy:0,al:f*q('f2',.4,1),sz:42});
+ const y=q('g1',.4)*(1-q('i1',.18));lb('P (−3, 2)',-3,2,{dy:-30,dx:96,al:y,sz:38});lb('P′ (−6, 4)',-6,4,{dy:-46,dx:60,al:y*q('h3',.4),col:C.O2,sz:38});
+ const b=bd(q('c1',.7,-.4),'i1');if(b>0){const h=b*z;L('Scale factor 3',240,h*(1-q('f1',.18)),{sz:70,col:C.blue});L('3 times as far',370,h*win('c1','d1'),{sz:58});L('from the center',445,h*win('c1','d1'),{sz:58});[1,2,3].forEach(n=>tx(n,1305+n*85-0,620,{sz:n===3?100:80,al:h*win('c'+(n+1),'d1',.3),col:C.org}));
+  const d1=h*d;pair(2,-1,1475,390,{sz:96,pre:'B ',al:d1});tx('2 × 3 = 6',1475,520,{sz:68,col:C.pink,al:d1*q('d2',.4)});tx('−1 × 3 = −3',1475,620,{sz:68,col:C.grn,al:d1*q('d2',.4,.8)});pair(6,-3,1475,790,{sz:104,pre:'B′ ',pc:C.org,al:d1*q('d3',.4)});
+  const e1=h*e;L('3 × 3 = 9',420,e1*q('e3',.4),{sz:80,col:C.pink});L('Every side: 3 times as long',540,e1*q('e3',.4,.6),{sz:48});L('Same angles',680,e1*q('e4',.4),{sz:58});L('Similar',780,e1*q('e4',.4,3),{sz:76,col:C.blue});
+  const f1=b*f;L('Adding 3?',280,f1,{sz:72});pair('−1 + 3','−1 + 3',1475,410,{sz:60,al:f1});badge(1475,520,48,0,q('f2',.5,1),f1);L('It only slides.',660,f1*q('f2',.4,1),{sz:58});L('Multiply.',800,f1*q('f3',.4),{sz:92,col:C.grn});
+  const t=b*q('g1',.4);yt(t);pair(-3,2,1475,320,{sz:92,pre:'P ',al:t});L('Scale factor 2',425,t,{sz:60,col:C.blue});think('P6',6.3);tx('−3 × 2 = −6',1475,550,{sz:64,col:C.pink,al:t*q('h1',.4)});tx('2 × 2 = 4',1475,645,{sz:64,col:C.grn,al:t*q('h2',.4)});pair(-6,4,1475,800,{sz:100,pre:'P′ ',pc:C.org,al:t*q('h3',.4)})}
+ recap([['i1','More than 1 makes it bigger.'],['i2','Multiply both numbers.']])}};

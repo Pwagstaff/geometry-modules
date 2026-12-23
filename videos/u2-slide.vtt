@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.763
+This rule moves a shape. x plus 5, y minus 3.
+
+00:00:03.763 --> 00:00:08.229
+It looks like algebra, but it’s really just directions.
+
+00:00:08.279 --> 00:00:12.530
+The blue triangle is the original, also called the pre-image.
+
+00:00:12.530 --> 00:00:15.848
+Pick one corner. A is at negative 3, 2.
+
+00:00:15.898 --> 00:00:19.858
+The first part is about x. Plus 5 means go right 5.
+
+00:00:19.858 --> 00:00:23.710
+Start at negative 3 and add 5. You land on 2.
+
+00:00:23.760 --> 00:00:27.719
+The second part is about y. Minus 3 means go down 3.
+
+00:00:27.719 --> 00:00:31.846
+Start at 2 and take away 3. You land on negative 1.
+
+00:00:31.896 --> 00:00:35.620
+So the new point is at 2, negative 1. We call it A prime.
+
+00:00:35.620 --> 00:00:40.533
+The orange triangle is the image. That’s the shape after the move.
+
+00:00:40.583 --> 00:00:43.949
+B and C do the same thing. Right 5, down 3.
+
+00:00:43.949 --> 00:00:45.872
+Every corner moves the same way,
+
+00:00:45.872 --> 00:00:49.357
+so the shape never turns and never changes size.
+
+00:00:49.407 --> 00:00:51.319
+The sign tells you the direction.
+
+00:00:51.319 --> 00:00:57.182
+For x, plus is right, and minus is left. For y, plus is up, and minus is down.
+
+00:00:57.232 --> 00:00:59.774
+Your turn. P is at 1, negative 2.
+
+00:00:59.774 --> 00:01:04.303
+The rule is x minus 4, y plus 3. Where does P land?
+
+00:01:10.353 --> 00:01:14.879
+1 minus 4 is negative 3. Negative 2 plus 3 is 1.
+
+00:01:14.879 --> 00:01:18.401
+So P prime is at negative 3, 1.
+
+00:01:18.451 --> 00:01:21.262
+First number, left or right. Second number,
+
+00:01:21.262 --> 00:01:24.138
+up or down. Every corner moves the same way.

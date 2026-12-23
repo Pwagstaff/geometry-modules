@@ -1,0 +1,11 @@
+export default{title:"Which move was it?",beats:[
+{see:"A blue block shaped like the letter F.",say:"Four moves can change this F. Each one leaves a clue. ^a1 The blue F is the original, or pre-image. Ask these questions in order."},
+{see:"A smaller orange F appears. The board says: New size? Dilation.",say:"^b1 First, is it a new size? ^b2 This one is smaller. ^b3 So it’s a dilation. No other move changes the size."},
+{see:"An orange F lifts, turns over like a page and lands backwards. The board says: Flipped? Reflection.",say:"^c1 Next, is it flipped? ^c2 Watch it turn over. ^c3 Now the F is backwards. ^c4 That’s a reflection."},
+{see:"An orange F spins flat on the table and lands on its side. The board says: Turned? Rotation.",say:"^d1 Is it turned? ^d2 This F is on its side, but it isn’t backwards. ^d3 It’s a rotation."},
+{see:"An orange F slides across the table. The board says: None of these? Translation.",say:"^e1 None of those? ^e2 Then it just slid. ^e3 It’s a translation."},
+{see:"Two upside-down orange Fs. Each one is spun a half turn. The first one reads as an F. The second one is backwards.",say:"^f1 These two are tricky. Both are upside down. ^f2 Spin them both back around.|^f3 This one is a normal F, so it was only turned. ^f4 This one is backwards. It was flipped."},
+{see:"A blue triangle ABC and an orange triangle A′B′C′. A fingertip traces A, B, C around each one. The arrows go opposite ways.",say:"^g1 A triangle isn’t a letter, so use its corners. ^g2 Go from {A} to {B} to {C}. On the blue one, that’s counterclockwise. ^g3 On the orange one, it’s clockwise.|^g4 It goes the other way around, so it was flipped."},
+{see:"A new pair of triangles. Arrows show the order of the corners on each one.",say:"^h1 Your turn. Look at the size, and look at which way the corners go around. Was it a slide, a flip, a turn, or a new size?<7>"},
+{see:"The orange triangle spins into the blue one’s direction. The answer: a turn.",say:"^i1 It’s the same size. ^i2 The corners go the same way around, so it’s not a flip. ^i3 But it points a new way. It was turned."},
+{see:"The four questions on the board.",say:"^j1 New size? ^j2 Flipped? ^j3 Turned? ^j4 If not, it just slid."}]};
