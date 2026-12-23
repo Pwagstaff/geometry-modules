@@ -1,0 +1,3 @@
+<!DOCTYPE html><html><body style="margin:0;background:#fff"><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script><script type="module">
+import {run} from './engine.js';const id=new URLSearchParams(location.search).get('v');const m=await import('./vids/'+id+'.js');await run(m.default).catch(e=>{console.log('ERR '+e.stack);window.ready=2});
+</script></body></html>

@@ -1,0 +1,19 @@
+import{C,q,win,mix,Tile,table,rise,hi,par,vl,len,lenPos,tx,frac,nSpot,dSpot,fly,board,think,badge,ring,pl,eq,PI,card,arrow,quad,tb}from'../engine.js';
+const k=.39,hh=3.42*k,T0=[.35,.55],P=[[T0[0]-2.07*k,T0[1]+hh],[T0[0]+4.93*k,T0[1]+hh],T0],R=[[T0[0]+4.14*k,T0[1]-2*hh],[T0[0]-9.86*k,T0[1]-2*hh],T0];let a,b;
+export default{id:'bow',sfx:[['t1','whoosh'],['t2','whoosh'],['t3','tap'],['m1','tap'],['m2','tap'],['m3','tap'],['m4','pop'],['f1','whoosh'],['f2','whoosh'],['v3','ding'],['z1','ding'],['q0','whoosh']],
+init(){table();a=new Tile(P,C.bT,{pivot:T0});b=new Tile(R,C.oT,{pivot:T0})},
+pre(){const m=q('t1',1.8,.3);rise(mix(.2,4.15,m),mix(.4,.6,m),mix(15,17,m));const h=q('q0',2.2),s=q('t1',1.3)*(1-h),t=q('t2',1.7)*(1-q('q0',1.7));const l=Math.max(Math.sin(PI*Math.min(1,s))*.0,0);const y=(q('t1',.7)-q('t2',.8,1.2))*1.5+Math.sin(PI*h)*1.6;a.set({x:mix(0,-3.95,s),z:mix(0,-1.75,s)});b.set({x:mix(0,.2,s),z:mix(0,-1.75,s),rot:PI*t,y})},
+draw(){const h=q('q0',2.2),t=q('t2',1.7)*(1-q('q0',1.7)),s=q('t1',1.3)*(1-h),x14=q('v3',.4);
+ par(a,0,1,{k:.3});par(b,1,0,{k:.3});
+ const pt=win('s1','y0',.4),pq=Math.max(win('s2','y0',.4)),pr=win('h1','t1',.4);hi(a,0,1,C.HY,1,pr);hi(b,0,1,C.HY,1,pr);hi(a,0,2,C.HP,1,Math.max(pt,q('q1',.5)));hi(b,0,2,C.HP,1,Math.max(pt,q('q1',.5)));hi(a,0,1,C.HG,1,Math.max(pq,q('q1',.5)));hi(b,0,1,C.HG,1,Math.max(pq,q('q1',.5)));
+ hi(a,1,2,C.HB,1,Math.max(win('y1','q0',.4),q('q1',.5)));hi(b,1,2,C.HB,1,Math.max(win('z1','q0',.4),q('q1',.5)));
+ vl(a,0,'P',{off:58});vl(a,1,'Q',{off:58});vl(b,0,'R',{off:58});vl(b,1,'S',{off:58});if(s<.5)tx('T',a.v(2)[0]+58,a.v(2)[1]+14,{sz:46,halo:12,col:'#fff',al:1-s*2});else{vl(a,2,'T',{al:s*2-1,off:60});vl(b,2,'T',{al:s*2-1,off:60})}
+ [['m1',0],['m2',1],['m3',2]].forEach(([c,i])=>{const w=win(c,'s1',.4);if(w>0){const col=[C.HP,C.HY,C.HG][i];ring(a.v(i),mix(14,30,q(c,.4)),col,9,w);ring(b.v(i),mix(14,30,q(c,.4)),col,9,w)}});
+ const n1=q('s1',.4),n2=q('s2',.4),qf=1-q('q0',.4);if(qf>0){len(a,0,2,'4',{al:n1*qf});len(b,0,2,'8',{al:n1*qf});len(a,0,1,'7',{al:n2*qf});len(b,0,1,x14>.5?'14':'x',{al:n2*qf,col:x14>.5?C.G2:C.P2,sz:52})}
+ if(win('t2','m1',.3)>0){const c=b.at(T0[0],T0[1]-1.7);const w=win('t2','m1',.3);tx('half turn: 180°',1330,300,{sz:58,col:C.yT,halo:12,al:w})}
+ const bd=q('m4',.7);if(bd>0){const yt=q('y0',.4),q0=q('q0',.5);
+  board(bd,yt>.5?(q0>.5?'Remember':'Your turn'):null,{tc:yt>.5&&q0<.5?C.pink:C.blue});const o=bd*(1-yt);tx('△PQT ~ △RST',1475,220,{sz:66,al:o});const s0=1-q('f0',.4);tx('_PT_ goes with _RT_',1475,400,{sz:60,col:C.pink,al:o*s0*q('s1',.4)});tx('_PQ_ goes with _RS_',1475,510,{sz:60,col:C.grn,al:o*s0*q('s2',.4)});tx('The parallel sides',1475,650,{sz:50,al:o*s0*q('s3',.5)});tx('match each other.',1475,712,{sz:50,al:o*s0*q('s3',.5)});
+  const y=400,sz=92,X1=1310,X2=1590,f=o*q('f0',.3);if(f>0){frac('','',X1,y,{sz,w:140,bar:q('f1',.5),al:f});fly('4',lenPos(a,0,2,'4'),nSpot(X1,y,sz),q('f1',.9),{s1:sz,al:f});fly('8',lenPos(b,0,2,'8'),dSpot(X1,y,sz),q('f1',.9,.5),{s1:sz,al:f});tx('=',1450,y+26,{sz,al:f*q('f2',.4)});frac('','',X2,y,{sz,w:140,bar:q('f2',.5),al:f*q('f2',.1)});fly('7',lenPos(a,0,1,'7'),nSpot(X2,y,sz),q('f2',.9),{s1:sz,al:f,col:C.grn});fly('x',lenPos(b,0,1,'x'),dSpot(X2,y,sz),q('f2',.9,.5),{s1:sz,al:f,col:C.grn});eq('4x','56',630,{al:f*q('v1',.5,1.4),x:1450});tx('Divide both sides by 4.',1475,700,{sz:38,wt:400,col:C.mut,al:f*q('v2',.5)});eq('x','14',820,{al:f*q('v3',.5),sz:96,col:C.grn,x:1450})}
+  const y1=bd*yt*(1-q0);if(y1>0){tx('Which side',1475,330,{sz:64,al:y1});tx('matches _QT_ ?',1475,415,{sz:64,al:y1});think('P6',4.3);tx('_ST_',1475,640,{sz:150,al:y1*q('z1',.5),col:C.grn});badge(1660,590,50,1,q('z1',.6,.4),y1)}
+  if(q0>0){const z=bd*q0;tx('Matching sides are',1475,330,{sz:58,al:z*q('q1',.5)});tx('across from each other.',1475,402,{sz:58,al:z*q('q1',.5)});tx('Don’t guess.',1475,590,{sz:58,al:z*q('q2',.5,-1),col:C.pink});tx('Give it a half turn.',1475,665,{sz:58,al:z*q('q2',.5),col:C.pink})}}
+}};

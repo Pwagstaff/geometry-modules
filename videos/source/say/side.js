@@ -1,0 +1,12 @@
+export default{title:'Find a missing side',beats:[
+{see:'A small blue triangle ABC with AB = 4 and BC = 6. A larger orange triangle DEF with DE = 10 and EF = x.',say:"These triangles are similar. Same shape, different size.|^h1 One side is missing. We can find it with two fractions."},
+{see:'The statement reads triangle ABC is similar to triangle DEF. AB and DE light up in pink. BC and EF light up in green.',say:"First, match the sides. ^m0 Use the letters.|^m1 {AB} goes with {DE}. ^m2 {BC} goes with {EF}."},
+{see:'The numbers 4 and 10 lift off the triangles and land on the board as 4 over 10.',say:"^a0 Now find a pair where you know both numbers.|^a1 {AB} is 4, and {DE} is 10. ^a2 Write 4 over 10. That’s the small triangle over the big triangle."},
+{see:'The 6 and the x lift off and land as 6 over x, after an equal sign.',say:"^b0 Then use the pair with x. ^b1 6 and x. Small over big again. ^b2 6 over x.|^b3 The small triangle is on top both times. Don’t switch, or your answer will be wrong."},
+{see:'Crossing arrows appear on the fractions. 4 times x lands on the next line, then equals 10 times 6. It becomes 4x = 60.',say:"^c0 Now cross multiply. ^c1 4 times x ^c2 equals 10 times 6. ^c3 So 4x equals 60."},
+{see:'Both sides are divided by 4. The 4s on the left cancel. x = 15 lands and flies up to the triangle.',say:"^d0 4x means 4 times x. To undo times 4, ^d1 divide both sides by 4.|^d2 The 4s cancel. ^d3 60 divided by 4 is 15. ^d4 So x is 15."},
+{see:'The board compares: 6 on the small triangle, 15 on the big one, with a check mark.',say:"^e0 Does that make sense? The big triangle should have the longer side. ^e1 15 is longer than 6. Yes."},
+{see:'The number 17.142857 appears large. The tenths digit, 1, is boxed. The next digit, 4, is underlined. The answer becomes 17.1.',say:"^r0 Sometimes your calculator shows a long decimal, like this. 17.142857.|To round to the nearest tenth, ^r1 keep one digit after the decimal point. ^r2 Then look at the next digit. It’s a 4.|4 or less, leave it alone. ^r3 So it’s 17.1.|If that digit is ^r4 5 or more, round up."},
+{see:'A new proportion: 2 over 7 equals 6 over x.',say:"^y0 Your turn. ^y1 2 over 7 equals 6 over x. Find x.<6>"},
+{see:'2x = 42, then x = 21.',say:"^z1 Cross multiply. 2x equals 42. ^z2 Divide both sides by 2. ^z3 x is 21."},
+{see:'Three steps: Match the sides. Same triangle on top. Cross multiply, then divide.',say:"^q1 Match the sides. ^q2 Keep the same triangle on top. ^q3 Then cross multiply, and divide."}]};

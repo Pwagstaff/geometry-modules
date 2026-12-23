@@ -1,0 +1,10 @@
+export default{title:'Bow ties',beats:[
+{see:'Two triangles touch at one point, T, like a bow tie. The blue one is on top with corners P and Q. The orange one is below with corners R and S. Sides PQ and RS have matching arrows, so they are parallel.',say:"This picture is called a bow tie. Two triangles that meet at one point.|^h1 Sides {PQ} and {RS} are parallel. That’s what makes these triangles similar.|But the bottom one is upside down. ^h2 So it’s easy to match the wrong sides."},
+{see:'The orange triangle lifts, slides to the side, and makes a half turn, 180 degrees. Now both triangles point the same way.',say:"Here’s the trick. ^t1 Pull the bottom triangle out. ^t2 Then give it a half turn. That’s 180 degrees.|^t3 Now they both face the same way."},
+{see:'Matching corners pulse: P and R on the left, Q and S on the right, T and T at the bottom. The statement appears: triangle PQT is similar to triangle RST.',say:"^m1 {P} matches {R}. ^m2 {Q} matches {S}. ^m3 And {T} matches {T}.|^m4 So triangle {PQT} is similar to triangle {RST}."},
+{see:'Sides PT and RT light up in pink, labeled 4 and 8. Sides PQ and RS light up in green, labeled 7 and x.',say:"^s1 {PT} goes with {RT}. ^s2 And {PQ} goes with {RS}.|Those are the two parallel sides. ^s3 In a bow tie, the parallel sides always match each other."},
+{see:'The numbers fly to the board: 4 over 8 equals 7 over x.',say:"^f0 Set it up, with the top triangle first. ^f1 4 over 8 ^f2 equals 7 over x."},
+{see:'The board shows 4x = 56, then x = 14.',say:"^v1 Cross multiply. 8 times 7 is 56. So 4x equals 56. ^v2 Divide both sides by 4. ^v3 x is 14."},
+{see:'Both triangles face the same way. Side QT on the blue triangle lights up.',say:"^y0 Your turn. ^y1 Which side matches {QT}?<4>"},
+{see:'Side ST on the orange triangle lights up.',say:"^z1 {ST}. They’re both on the right side, after the half turn."},
+{see:'The orange triangle turns back and slides home. The matching sides stay lit, so you can see that they are across from each other.',say:"^q0 Now put it back. ^q1 In a bow tie, matching sides end up on opposite sides.|So don’t guess. ^q2 Give it a half turn, and look."}]};

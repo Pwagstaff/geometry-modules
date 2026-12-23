@@ -1,0 +1,9 @@
+export default{title:'Nested triangles',voice:'am_michael',speed:.97,beats:[
+{see:'A blank sheet of graph paper. A blue marker draws a tall triangle with a line across it. The letters A, B, C, D and E are written in.',say:"Grab a piece of paper, and work along with me.|^a1 Draw a tall triangle. ^a2 Then put a line across it, like this.|^a3 Label it {A}, {B}, {C}, and {D}, {E}."},
+{see:'The marker writes 6 beside the top piece, 4 beside the bottom piece, 3 on the short line and x on the bottom.',say:"^b1 This part is 6. ^b2 This part is 4. ^b3 The little line is 3. ^b4 And the bottom is x. That’s what we want."},
+{see:'To the right, the marker draws a small triangle labeled 6 and 3.',say:"When I see one triangle inside another, I always do the same thing. I redraw it as two.|^c1 Here’s the small one. ^c2 6 on the side, and 3 on the bottom."},
+{see:'The marker draws a big triangle labeled x on the bottom. Orange highlighter runs down the whole side of the first drawing. 6 plus 4 equals 10 is written on the big one.',say:"^d1 Now the big one. ^d2 x on the bottom. What goes on the side?|If you wrote 4, cross it out. ^d3 This side goes all the way down. ^d4 6 plus 4. That’s 10."},
+{see:'The marker writes 6 over 10 equals 3 over x.',say:"Now I write two fractions. Small over big, both times.|^e1 6 over 10 ^e2 equals 3 over x."},
+{see:'The marker writes 6x = 30, then x = 5, and draws a box around it.',say:"Cross multiply. ^f1 6x equals 30. ^f2 Divide by 6. ^f3 x is 5. Box your answer."},
+{see:'A new page. A triangle with side pieces 8 and 4, a short line of 6, and x on the bottom.',say:"^y0 Your turn. Redraw this one, and find x.<7>"},
+{see:'The marker writes 8 plus 4 = 12, then 8 over 12 equals 6 over x, then x = 9.',say:"^z1 The big side is 8 plus 4. That’s 12. ^z2 So, 8 over 12 equals 6 over x. ^z3 8x equals 72. ^z4 x is 9.|How’d you do? If you got stuck, go back and redraw it. ^z5 The redraw is the whole trick."}]};

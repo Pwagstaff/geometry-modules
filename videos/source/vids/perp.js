@@ -1,0 +1,25 @@
+import{C,q,qn,win,mix,mixv,Tile,table,rise,cam,rod,arc3,ball,compass,tb,tx,board,B,think,badge,cross,pl,ring,dotp,PI,DEG,card,ease,at,time,meas}from'../engine.js';
+const th=7*DEG,O=[0,-.35],L=(u,v)=>[O[0]+u*Math.cos(th)-v*Math.sin(th),O[1]+u*Math.sin(th)+v*Math.cos(th)],S=L(-2.6,0),Tt=L(2.6,0),r=3.55,hh=Math.sqrt(r*r-2.6*2.6),X1=L(0,hh),X2=L(0,-hh),W=62*DEG;
+let seg,A1,A2,ln,cp,s1,s2,b1,b2,bl,bS,bT;const pol=(p,R,a)=>[p[0]+R*Math.cos(a),p[1]+R*Math.sin(a)];
+const rb=3.9,rs=2.75,ox=(rb*rb-rs*rs)/(2*5.2),oy=Math.sqrt(rb*rb-(2.6+ox)**2);
+export default{id:'perp',light:1,sfx:[['a0','tap'],['b1','draw'],['c1','whoosh'],['c2','draw'],['d1','pop'],['d2','pop'],['d3','draw'],['e2','ding'],['f1','no'],['z1','pop']],
+init(){table('#f7f1e3','#e9dfc8');seg=rod(C.ink,.09);bS=ball(C.ink,.13);bT=ball(C.ink,.13);A1=arc3(S,r,th-W,th+W,'#3a5bd0',.07);A2=arc3(Tt,r,th+PI+W,th+PI-W,'#3a5bd0',.07);ln=rod('#2049e0',.09);cp=compass();s1=arc3(S,1.75,th-W,th+W,'#c4380e',.07);s2=arc3(Tt,1.75,th+PI+W,th+PI-W,'#c4380e',.07);b1=arc3(S,rb,th-W*.8,th+W*.8,'#c4380e',.07);b2=arc3(Tt,rs,th+PI+W,th+PI-W,'#c4380e',.07);bl=rod('#2049e0',.09)},
+pre(){const m=q('a0',1.2);const t=.62,h=17.2,p=ease((time()-.1)/3);const X=mix(.2,4.15,m);cam([mix(X-7,X,p),mix(5,h*Math.cos(t),p),mix(10.5,.55+h*Math.sin(t),p)],[X,0,mix(-.2,.55,p)]);
+ seg.set(S,Tt);bS.set(S,.05);bT.set(Tt,.05);
+ const big=1-q('f0',.4),y=q('y0',.4)*(1-q('q1',.4)),end=q('q1',.4),al=Math.max(big,end);A1.set(q('b1',2),al);A2.set(q('c2',1.9),al);ln.set(X2,mixv(X2,X1,1),0);{const u=q('d3',1.1);const a=L(0,-3.4),b=L(0,3.35);ln.set(a,mixv(a,b,u),al*(u>0?1:0))}
+ s1.set(q('f1',.9),win('f0','y0',.4));s2.set(q('f1',.9,1),win('f0','y0',.4));b1.set(1,y);b2.set(1,y);{const a=L(ox,-3.3),b=L(ox,3.3);bl.set(a,b,y)}
+ /* compass */const on=q('a0',.4)*(1-q('d1',.5,-.6)),op=q('a1',1.3),R=mix(1.2,r,op),mv=q('c1',1.3);const sw1=q('b1',2),sw2=q('c2',1.9);const pre1=q('b0',.8,.3);let ang=mix(th,th-W,pre1);if(sw1>0)ang=mix(th-W,th+W,sw1);let N=S,lift=mix(3,0,q('a0',.7));if(mv>0){N=mixv(S,Tt,mv);lift=Math.sin(PI*mv)*1.6;ang=mix(th+W,th+PI+W,mv)}if(sw2>0)ang=mix(th+PI+W,th+PI-W,sw2);cp.set(N,pol(N,R,ang),lift,on,4.7)},
+draw(){const I={col:C.ink,halo:12,hc:'#f7f1e3',sz:50};const ps=tb(...S),pt=tb(...Tt);tx('S',ps[0]-46,ps[1]+22,I);tx('T',pt[0]+44,pt[1]+14,I);
+ const big=1-q('f0',.4),end=q('q1',.4),al=Math.max(big,end);
+ /* halfway mark */const hm=win('a1','b1',.4);if(hm>0){const a=tb(...L(0,-.35)),b=tb(...L(0,.35));pl([a,b],{col:C.pink,w:7,dash:[12,12],al:hm});const p=tb(...L(0,-.75));tx('halfway',p[0],p[1]+10,{...I,sz:40,col:C.pink,al:hm})}
+ [['d1',X1],['d2',X2]].forEach(([k,p])=>{const w=q(k,.4,k==='d1'?.9:.6)*al;const z=tb(...p);dotp(z,15,C.pink,w);ring(z,mix(18,40,q(k,.6,.6)),C.pink,7,w*(1-q('d3',.4,1)))});
+ const e2=q('e2',.5)*al;if(e2>0){const tk=u=>{const a=tb(...L(u,-.28)),b=tb(...L(u,.28));pl([a,b],{w:8,al:e2,col:C.grn})};tk(-1.3);tk(1.3)}const e3=q('e3',.5)*al;if(e3>0){const s=.42;pl([tb(...L(s,0)),tb(...L(s,s)),tb(...L(0,s))],{w:7,al:e3,col:C.org});const p=tb(...L(.95,.62));tx('90°',p[0]+10,p[1]+12,{...I,sz:44,col:C.org,al:e3})}
+ const f=win('f1','y0',.4);if(f>0){const m=tb(...L(0,2.0));tx('They never meet.',m[0],m[1],{...I,sz:46,col:C.org,al:q('f1',.4,2)*f})}
+ const b=q('a0',.6)*(1-q('f0',.4));const st=[['a0','1. Needle on S.','Open past halfway.'],['b0','2. Draw a big arc,','above and below.'],['c0','3. Needle on T.','Same width. Same arc.'],['d3','4. Draw a line','through both crossings.']];
+ const steps=(al,all)=>st.forEach(([k,h,t],i)=>{const u=all?1:q(k,.5),y=230+i*172,nx=['b0','c0','d3','e1'][i];const lit=all?0:u*(1-q(nx,.4));card(1112,y-62,726,148,al*lit,{fill:'#fff4d6',R:16});tx(h,1146,y,{a:'left',sz:50,al:al*u,col:C.blue});tx(t,1146,y+58,{a:'left',sz:44,wt:400,al:al*u})});
+ if(b>0){board(b);steps(b,0)}
+ const g=win('f0','y0',.4);if(g>0){board(g,'Why past halfway?');tx('Too small:',1475,400,{sz:64,al:g*q('f1',.4)});tx('no crossings,',1475,500,{sz:54,wt:400,al:g*q('f1',.4,2)});tx('nothing to connect.',1475,566,{sz:54,wt:400,al:g*q('f1',.4,2)})}
+ const y=win('y0','q1',.4);if(y>0){const mm=tb(...L(0,0));dotp(mm,13,C.grn,y);const lb=tb(...L(-.62,-.62));tx('middle',lb[0]-10,lb[1]+10,{...I,sz:38,col:C.grn,al:y});board(y,'Your turn',{tc:C.pink});const m=1-q('z1',.4);tx('This line misses the middle.',1475,330,{sz:48,al:y*m});tx('What went wrong?',1475,410,{sz:58,al:y*q('y1',.4)*m});think('P7',5.3);
+  const z=q('z1',.5)*y;if(z>0){const wd=(c0,R,a,c1)=>{const p=tb(...c0),e=tb(...pol(c0,R,a));pl([p,e],{col:c1,w:8,dash:[16,12],al:z})};wd(S,rb,th+38*DEG,C.pink);wd(Tt,rs,th+PI-48*DEG,C.pur);tx('Two different widths.',1475,360,{sz:58,al:z});tx('Keep the compass width',1475,520,{sz:50,al:q('z2',.5)*y,wt:400});tx('the same for both arcs.',1475,584,{sz:50,al:q('z2',.5)*y,wt:400})}}
+ if(end>0){const w=1-q('q2',.4);board(end);if(w>0)steps(end*w,1);const z=q('q2',.5);tx('Think about it:',1475,350,{sz:54,f:'h',col:C.pink,al:z});tx('Why does the width',1475,480,{sz:58,al:z});tx('have to stay',1475,552,{sz:58,al:z});tx('the same?',1475,624,{sz:58,al:z})}
+}};

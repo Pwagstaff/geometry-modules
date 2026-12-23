@@ -1,0 +1,10 @@
+export default{title:'Nested triangles',beats:[
+{see:'One tall triangle with a line across it. Corners A at the top, B and C at the bottom. The line goes from D to E. The small top part is orange and the rest is blue.',say:"There are two triangles here. ^h1 Do you see both of them?|One is hiding inside the other. ^h2 Here’s the small one. ^h3 And here’s the big one."},
+{see:'Labels: AD = 6, DB = 4, DE = 3 and BC = x. The small triangle lifts off the big one and slides to the right, so there are two separate triangles.',say:"{DE} is parallel to {BC}. That’s why the two triangles are similar.|It’s hard to work with them stacked up like this. ^l1 So lift out the small one, and ^l2 set it beside the big one. In your notes, redraw them."},
+{see:'On the big triangle, the side from A to B lights up along its whole length. A 4 appears with an X. Then 6 plus 4 becomes 10.',say:"^c0 Now be careful. This is the mistake almost everyone makes.|^c1 The small triangle’s side is 6. What’s the matching side on the big triangle? ^c2 It’s not 4. 4 is only the bottom piece.|^c3 The big side goes all the way from {A} to {B}. ^c4 6 plus 4 is 10."},
+{see:'The numbers fly to the board: 6 over 10 equals 3 over x.',say:"^s0 Now set it up. Small over big. ^s1 6 over 10. ^s2 Then the bottom sides. ^s3 3 over x."},
+{see:'The board shows 6x = 30, then x = 5.',say:"^v1 Cross multiply. 6x equals 30. ^v2 Divide both sides by 6. ^v3 x is 5."},
+{see:'New numbers. AD = 3, DB = 6, BC = 6, and x is now on the small triangle, on DE.',say:"^n0 What if x is on the small triangle? ^n1 Do the same steps.|The big side is ^n2 3 plus 6. That’s 9. ^n3 So 3 over 9 equals ^n4 x over 6.|This time x is on top. That’s okay. ^n5 Cross multiply. 9x equals 18. ^n6 So x is 2."},
+{see:'A big triangle’s side is split into two pieces labeled 7 and 2.',say:"^y0 Your turn. This side is split into 7 and 2. ^y1 How long is the big triangle’s whole side?<4>"},
+{see:'7 plus 2 equals 9.',say:"^z1 Add both pieces. 7 plus 2 is 9."},
+{see:'Three reminders: Redraw. Add the pieces. Small over big, both times.',say:"^q1 Redraw them. ^q2 Add the pieces. ^q3 And keep small over big, both times."}]};

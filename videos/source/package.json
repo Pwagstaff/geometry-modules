@@ -1,0 +1,19 @@
+{
+  "name": "v3",
+  "version": "1.0.0",
+  "description": "",
+  "type":"module","main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/kalam": "^5.3.1",
+    "@fontsource/patrick-hand": "^5.3.1",
+    "@fontsource/special-elite": "^5.3.1",
+    "three": "^0.170.0"
+  }
+}

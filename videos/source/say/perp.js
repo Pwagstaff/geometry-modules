@@ -1,0 +1,11 @@
+export default{title:'Perpendicular bisector',beats:[
+{see:'A segment from S to T on a sheet of paper.',say:"Can you find the exact middle of this segment, without a ruler?|^h1 All you need is a compass, and a straightedge to draw lines."},
+{see:'A 3D compass stands on the paper. Its needle is on S. It opens until the pencil is past the middle of the segment.',say:"^a0 Step one. Put the needle on {S}. ^a1 Open the compass until the pencil is more than halfway to {T}.|^a2 You don’t have to be exact. Just go past the middle."},
+{see:'The compass swings and draws a long arc that passes above and below the segment.',say:"^b0 Step two. ^b1 Draw a big arc that goes above and below the segment."},
+{see:'The compass lifts, moves to T without closing or opening, and draws a second arc. The arcs cross at two points.',say:"^c0 Step three. ^c1 Move the needle to {T}. Do not change the width. This is the most important part.|^c2 Draw another arc, the same size."},
+{see:'The two crossing points light up in pink. A straight line is drawn through them.',say:"^d1 See where the arcs cross? ^d2 Once on top, and once on the bottom.|^d3 Step four. Draw a line through both points."},
+{see:'A small square appears where the line crosses the segment. Both halves light up with matching tick marks.',say:"^e1 That’s the perpendicular bisector.|^e2 Bisector means it cuts the segment in half. ^e3 Perpendicular means it makes a 90 degree angle."},
+{see:'The same segment with two small arcs that do not reach each other.',say:"^f0 Why more than halfway? ^f1 Look what happens if the compass is too small. The arcs never meet. So you’d have no points to connect."},
+{see:'Another try. The arc from S is large and the arc from T is much smaller. The line through the crossings misses the middle.',say:"^y0 Your turn. This student’s line misses the middle. ^y1 What went wrong?<5>"},
+{see:'The two different widths light up.',say:"^z1 The two arcs are different sizes. ^z2 The student changed the width of the compass."},
+{see:'The finished construction, with the four steps listed.',say:"^q1 More than halfway. Same width both times. Then connect the crossings.|^q2 As you practice, think about this. Why does it matter that the width stays the same?"}]};

@@ -1,0 +1,10 @@
+export default{title:'How long is the beam?',voice:'af_bella',speed:.95,beats:[
+{see:'A snowy forest in 3D. The view glides toward a wooden A-frame cabin. Its front wall is one tall triangle.',say:"This is an A-frame cabin. ^a1 Look at the front. It’s one big triangle.|The builder wants to add an upstairs floor. ^a2 She needs a beam, right here.|^a3 How long should she cut it? If she guesses wrong, she wastes a lot of wood."},
+{see:'A glowing beam goes across the front wall, parallel to the ground. The small triangle above it turns orange. The big triangle turns blue.',say:"The beam is parallel to the ground. ^b1 So there’s a small triangle on top, ^b2 inside the big one. They’re similar.|Same shape, different size. These are called nested triangles."},
+{see:'Labels: from the peak down to the beam is 9 feet. From the beam down to the ground is 6 feet. The ground is 20 feet wide. The beam is x.',say:"She measures along the roof. ^c1 9 feet from the top to the beam. ^c2 6 more feet to the ground. ^c3 The cabin is 20 feet wide.|^c4 And the beam is x."},
+{see:'The two triangles lift off the cabin and float side by side. The big side shows 9 plus 6, then 15.',say:"^d1 Pull the two triangles off the cabin, ^d2 and set them side by side.|Now, how long is the side of the big triangle? It’s not 6. ^d3 It’s the whole roof. ^d4 9 plus 6 is 15."},
+{see:'The board shows 9 over 15 equals x over 20.',say:"Small over big. ^e1 9 over 15. ^e2 Small over big again. ^e3 x over 20."},
+{see:'The board shows 15x = 180, then x = 12 feet.',say:"^f1 Cross multiply. 15x equals 180. ^f2 Divide both sides by 15. ^f3 x is 12."},
+{see:'The triangles settle back onto the cabin. A real 12-foot beam slides into place, and the upstairs window lights up.',say:"^g1 So she cuts a 12-foot beam. ^g2 And it fits."},
+{see:'A new triangle on the board, with side pieces of 10 and 5.',say:"^y0 Your turn. On another cabin, the roof is 10 feet from the top to the beam, and 5 more feet to the ground.|^y1 How long is the big triangle’s side?<4>"},
+{see:'10 plus 5 equals 15 feet.',say:"^z1 10 plus 5. 15 feet. ^z2 Always use the whole side."}]};
