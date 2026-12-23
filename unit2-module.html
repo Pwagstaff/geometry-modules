@@ -1296,6 +1296,12 @@ function calcLive(){const inp=$('#cin'),o=$('#cout'),t=inp.value.trim();clearTim
  try{const v=calcEval(t,calcAns);if(!Number.isFinite(v))throw 0;calcLast=v;o.textContent='= '+fmtC(v);if(/[+×*÷\/^²√π−]|.-/.test(t))calcTm=setTimeout(()=>calcRec(t,v,true),1500)}catch(e){calcLast=null;o.textContent=''}}
 $('#cin').addEventListener('input',calcLive);
 {const ck=calcKey;calcKey=function(k){ck(k);if(k==='eq')$('#cout').classList.remove('pv');else calcLive()}}
+/* after =, a new number starts a new line. An operation keeps going from the answer. Clicking in the box edits the old entry. Same code in every unit */
+{let done=false;const run0=calcRun,key0=calcKey,inp=$('#cin'),next=k=>{if(!done||inp.selectionStart!==inp.value.length)return;if(/^[÷×−+^²*\/-]/.test(k))inp.value='Ans';else inp.value='';inp.setSelectionRange(inp.value.length,inp.value.length)};
+ calcRun=function(){run0();done=calcLast!=null;if(done)inp.setSelectionRange(inp.value.length,inp.value.length)};
+ calcKey=function(k){if(k==='eq'){key0(k);return}if(k!=='back'&&k!=='clear')next(k);done=false;key0(k)};
+ inp.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.key==='Enter')return;if(e.key.length===1&&e.key!==' ')next(e.key);if(e.key!=='Shift')done=false});
+ inp.addEventListener('pointerdown',()=>done=false)}
 {let lastK;const r3=render;render=function(){r3.apply(this,arguments);const k=calcKeyOf();if(k!==lastK){lastK=k;const i=$('#cin');if(i&&i.value){i.value='';calcLast=null;const o=$('#cout');o.textContent='';o.classList.remove('pv')}}}}
 
 /* ===== transformation rules ===== */
@@ -1369,6 +1375,23 @@ if(location.hash==='#preview'){CONFIG.endpoint='';
  bar.querySelector('#pvrs').addEventListener('click',()=>{const x=cur(),id=x.id;if(x.type==='check'){delete S.items[id];if(S.calc)delete S.calc[id];mkItem(id)}else if(x.type==='explain'){delete S.ex[id];if(REC[id]){URL.revokeObjectURL(REC[id].url);delete REC[id]}}if(x.sec)delete S.sent[x.sec];save();render();draw();say('Reset.')});
  bar.querySelector('select').addEventListener('change',e=>go(+e.target.value));
  const r0=render;render=function(){r0.apply(this,arguments);const sel=document.getElementById('pvsel');if(sel)sel.value=String(S.step);const rb=document.getElementById('pvrs');if(rb){const x=cur();rb.hidden=!['check','explain'].includes(x.type);rb.textContent=x.type==='explain'?'Reset this explanation':'Reset this problem'}};
+ /* New version: steps through every type of this problem, with new numbers and letters each time. Same code in every unit */
+ {const mk0=mkItem,SCAN=400,types={};S.pv=S.pv||{};
+  mkItem=function(id){const s=S.seed;S.seed=s+((S.pv[id]||{}).k||0)*1000003;try{mk0(id)}finally{S.seed=s}};
+  const sig=it=>it.type?String(it.type):plain([it.akey,it.html,it.desc].join(' | ')).replace(/\b[A-Z](?:[A-Z]{0,3})\b(?![)-])[′']*/g,'L').replace(/\b(Marcus|Lena|Tomás|Amara|Jules|Nadia|Owen|Sana)\b/g,'L').replace(/\b(90|180|270)°/g,(m,n)=>({90:'quarter',180:'half',270:'three-quarter'})[n]).replace(/[−-]?\d+(\.\d+)?/g,'0').replace(/([xy]) [−+] 0/g,'$1 + 0').replace(/\b(left|right|up|down)\b/g,'way').replace(/\bL{2,}\b/g,'L').replace(/(L ?\(0, 0\),? ?|\(0, 0\) ?)+/g,'P ').replace(/−(?=[(L0xyk])/g,'').replace(/\s+/g,' ');
+  /* k -> type, for the first SCAN versions. The list keeps the order in which the types turn up */
+  const scan=id=>{const key=id+':'+S.seed;if(types[key])return types[key];const s=S.seed,old=S.items[id],now=ITEMS[id],T={of:[],list:[]};delete S.items[id];for(let k=0;k<SCAN;k++){S.seed=s+k*1000003;mk0(id);const g=sig(ITEMS[id]);T.of.push(g);if(!T.list.includes(g))T.list.push(g)}S.seed=s;if(old)S.items[id]=old;ITEMS[id]=now;return types[key]=T};
+  const isErr=id=>!!(EXP[id].err||EXP[id].own),target=x=>x.type==='check'?x.id:x.type==='explain'?(isErr(x.id)?x.id:EXP[x.id].ref):null;
+  const setErr=id=>{const k=((S.pv[id]||{}).k||0);if(!k||ERRC['_k'+id]===k&&ERRC._seed===S.seed)return;const E=EXP[id];E.err?errFor(id):ownFor(id);const r=mul(S.seed+E.ix*7919+k*1000003);const er=Object.keys(EXP).filter(e=>EXP[e].err);ERRC[id]=E.err?E.err(r,classmates()[er.indexOf(id)%CLASSMATES.length]):E.own(r);ERRC['_k'+id]=k};
+  const wipe=x=>{if(x.type==='explain'){delete S.ex[x.id];if(REC[x.id]){URL.revokeObjectURL(REC[x.id].url);delete REC[x.id]}}if(x.sec)delete S.sent[x.sec]};
+  const next=()=>{const x=cur(),id=target(x);if(!id)return;wipe(x);const P=S.pv[id]=S.pv[id]||{k:0,n:1};P.n++;
+   if(x.type==='explain'&&isErr(x.id))P.k++;
+   else if(isW(id)){const v=((S.items[id]||{}).v||0)+1;S.items[id]={v};mkItem(id);S.items[id]={ans:blank(ITEMS[id].kind,ITEMS[id]),tries:0,res:[],pts:0,att:[],ms:0,final:false,v}}
+   else{const T=scan(id),want=T.list[(T.list.indexOf(T.of[P.k%SCAN])+1)%T.list.length];let k=P.k;do k=(k+1)%SCAN;while(T.of[k]!==want);P.k=k;delete S.items[id];if(S.calc)delete S.calc[id];mkItem(id)}
+   if(typeof view!=='undefined')view={};save();render();if(typeof draw==='function')draw();say('New version. '+tag())};
+  const tag=()=>{const x=cur(),id=target(x);if(!id)return'';const P=S.pv[id]||{k:0,n:1};if(isW(id)||x.type==='explain'&&isErr(x.id))return'Version '+P.n;const T=scan(id),n=T.list.length;return n<2?'Version '+P.n:`Type ${T.list.indexOf(T.of[P.k%SCAN])+1} of ${n}`};
+  const b=document.createElement('button');b.type='button';b.className='pvrs';b.id='pvnv';b.textContent='New version';b.hidden=true;b.addEventListener('click',next);const t=document.createElement('span');t.id='pvty';t.style.cssText='font-size:15px;min-width:6.5em';bar.append(b,t);
+  const r1=render;render=function(){const x=cur();if(x.type==='explain'&&isErr(x.id))setErr(x.id);r1.apply(this,arguments);const y=target(cur());b.hidden=!y;t.textContent=y?tag():''};if(window.__qa)window.__qa.pvTypes=id=>scan(id).list;else window.__pv=id=>scan(id).list}
 }
 
 /* ===== read aloud ===== */

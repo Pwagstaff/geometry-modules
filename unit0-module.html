@@ -891,6 +891,12 @@ function calcLive(){const inp=$('#cin'),o=$('#cout'),t=inp.value.trim();clearTim
  try{const v=calcEval(t,calcAns);if(!Number.isFinite(v))throw 0;calcLast=v;o.textContent='= '+fmtC(v);if(/[+×*÷\/^²√π−]|.-/.test(t))calcTm=setTimeout(()=>calcRec(t,v,true),1500)}catch(e){calcLast=null;o.textContent=''}}
 $('#cin').addEventListener('input',calcLive);
 {const ck=calcKey;calcKey=function(k){ck(k);if(k==='eq')$('#cout').classList.remove('pv');else calcLive()}}
+/* after =, a new number starts a new line. An operation keeps going from the answer. Clicking in the box edits the old entry. Same code in every unit */
+{let done=false;const run0=calcRun,key0=calcKey,inp=$('#cin'),next=k=>{if(!done||inp.selectionStart!==inp.value.length)return;if(/^[÷×−+^²*\/-]/.test(k))inp.value='Ans';else inp.value='';inp.setSelectionRange(inp.value.length,inp.value.length)};
+ calcRun=function(){run0();done=calcLast!=null;if(done)inp.setSelectionRange(inp.value.length,inp.value.length)};
+ calcKey=function(k){if(k==='eq'){key0(k);return}if(k!=='back'&&k!=='clear')next(k);done=false;key0(k)};
+ inp.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.key==='Enter')return;if(e.key.length===1&&e.key!==' ')next(e.key);if(e.key!=='Shift')done=false});
+ inp.addEventListener('pointerdown',()=>done=false)}
 {let lastK;const r3=render;render=function(){r3.apply(this,arguments);const k=calcKeyOf();if(k!==lastK){lastK=k;const i=$('#cin');if(i&&i.value){i.value='';calcLast=null;const o=$('#cout');o.textContent='';o.classList.remove('pv')}}}}
 
 
