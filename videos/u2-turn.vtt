@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.370
+Which way do you turn? Clockwise is the way clock hands move.
+
+00:00:04.370 --> 00:00:07.072
+Counterclockwise is the other way.
+
+00:00:07.122 --> 00:00:09.805
+Now picture a pin in the middle of the grid,
+
+00:00:09.805 --> 00:00:13.216
+at the origin. An arm connects the pin to corner A.
+
+00:00:13.216 --> 00:00:16.296
+90 degrees is a quarter turn. The pin stays put,
+
+00:00:16.296 --> 00:00:18.949
+and everything swings around it.
+
+00:00:18.999 --> 00:00:22.371
+Let’s see what happens to the numbers. B is at 4, 1.
+
+00:00:22.371 --> 00:00:27.056
+That’s right 4, and up 1. Here’s that path, made of two sticks.
+
+00:00:27.106 --> 00:00:29.381
+Turn the sticks counterclockwise.
+
+00:00:29.381 --> 00:00:32.991
+Right 4 turns into up 4. Up 1 turns into left 1.
+
+00:00:32.991 --> 00:00:35.806
+So B prime is at negative 1, 4.
+
+00:00:35.856 --> 00:00:38.951
+There’s the pattern. First, the numbers swap.
+
+00:00:38.951 --> 00:00:42.784
+4, 1 becomes 1, 4. Then the new x changes sign.
+
+00:00:42.834 --> 00:00:46.172
+Now go clockwise. Right 4 turns into down 4,
+
+00:00:46.172 --> 00:00:50.872
+and up 1 turns into right 1. So it lands at 1, negative 4.
+
+00:00:50.872 --> 00:00:54.813
+It’s still a swap. But this time, the new y changes sign.
+
+00:00:54.863 --> 00:01:00.062
+What if there’s already a negative? Q is at negative 3, 2. Turn it clockwise.
+
+00:01:00.062 --> 00:01:03.544
+Swap. 2, negative 3. The new y is negative 3.
+
+00:01:03.544 --> 00:01:07.937
+Change its sign, and it’s 3. So it lands at 2, 3.
+
+00:01:07.987 --> 00:01:09.553
+Your turn. P is at 2, 4.
+
+00:01:09.553 --> 00:01:13.809
+Turn it 90 degrees counterclockwise. Where does it land?
+
+00:01:20.859 --> 00:01:25.754
+Swap. 4, 2. Change the sign of the new x. Negative 4, 2.
+
+00:01:25.804 --> 00:01:28.798
+For 90 degrees, swap. Then change one sign.
+
+00:01:28.798 --> 00:01:32.280
+Counterclockwise, the new x. Clockwise, the new y.

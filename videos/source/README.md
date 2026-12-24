@@ -2,6 +2,14 @@
 
 Unit 3's videos were made with these files. Any unit can reuse them. Copy this folder to `/home/claude/v3` (the scripts use that path), or change the path in `lib.py`, `prep.sh`, `stills.py` and `asr.py`.
 
+## Unit 2 videos
+All Unit 2 names start with `u2-`. They use the same steps as Unit 3, plus:
+- `u2.js`: the grid, points and boards for Unit 2. `page()` flips a tile like a book page. `swap()` trades two numbers. `walk()` draws "right 5, down 3." `view()` sets the camera so the grid looks straight.
+- `u2-scripts.py`: all 13 scripts in one file. Run `python3 u2-scripts.py` to write the `say/u2-*.js` files.
+- `./st.sh <id> 5 20 40` draws still frames and joins them in one picture, `/tmp/<id>.jpg`.
+- `python3 mkdata.py u2-grid u2-slide …` (list all 13) writes `unit2-videos.js`.
+- In every Unit 2 video, x numbers are pink, y numbers are green, the original is blue and the image is orange.
+
 ## Set up
 - `npm install` (three.js 0.170), Python packages: `playwright kokoro-onnx misaki phonemizer espeakng-loader soundfile sherpa-onnx`, and `ffmpeg`.
 - Voice files, from the kokoro-onnx releases on GitHub: `kokoro-v1.0.onnx` and `voices-v1.0.bin`.

@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.017
+How do you get from the blue triangle to the orange target?
+
+00:00:04.017 --> 00:00:06.586
+Ask four questions, one at a time.
+
+00:00:06.636 --> 00:00:09.427
+One. Is it a new size? This side is 2 long.
+
+00:00:09.427 --> 00:00:12.624
+So is its match. No, it’s the same size.
+
+00:00:12.674 --> 00:00:16.863
+Two. Is it flipped? On the blue one, the corners go counterclockwise.
+
+00:00:16.863 --> 00:00:20.620
+On the target, they go clockwise. Yes, it’s flipped.
+
+00:00:20.670 --> 00:00:23.828
+A to B points right here, but left on the target.
+
+00:00:23.828 --> 00:00:27.135
+So flip it left to right, over the y-axis.
+
+00:00:27.185 --> 00:00:31.428
+Three. Is it turned? Now they both point the same way. No turn.
+
+00:00:31.478 --> 00:00:35.308
+Four. Slide it into place. Start from where A is now.
+
+00:00:35.308 --> 00:00:37.932
+1 left, and 5 down. It fits.
+
+00:00:37.982 --> 00:00:41.088
+That’s the sequence. Reflect over the y-axis,
+
+00:00:41.088 --> 00:00:43.966
+then translate 1 left and 5 down.
+
+00:00:44.016 --> 00:00:48.643
+Your turn. These are the same size, and the corners go the same way around.
+
+00:00:48.643 --> 00:00:50.863
+But look at A to B. It points right,
+
+00:00:50.863 --> 00:00:54.794
+and on the target it points up. What’s the first move?
+
+00:01:01.844 --> 00:01:05.632
+It’s a turn. 90 degrees counterclockwise takes right to up.
+
+00:01:05.632 --> 00:01:07.837
+Then slide it into place.
+
+00:01:07.887 --> 00:01:09.699
+Size, flip, turn, then slide.

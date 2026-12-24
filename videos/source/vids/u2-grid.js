@@ -1,0 +1,16 @@
+import*as E from'../u2.js';const{C,q,win,mix,ball,grid,view,nums,S,lb,walk,pair,board,L,yt,think,badge,recap,X,Y,fade,arrow,tx,pinP,rod,ring}=E;let w,f1,f2;
+export default{id:'u2-grid',sfx:[['c3','tap'],['c4','tap'],['c5','tap'],['d3','tap'],['d4','tap'],['d5','ding'],['g2','pop'],['g3','pop'],['i3','ding']],
+init(){grid();w=ball(C.yT,.2);f1=ball(C.yT,.2);f2=ball(C.yT,.2)},
+pre(){view(q('b1',1,-1.2));const r=1-q('e1',.5),x=(q('c3',.35)+q('c4',.35)+q('c5',.35))*r-4*q('f2',.9)*(1-q('g1',.18))-2*q('i1',.7),y=(q('d3',.35)+q('d4',.35))*r+q('f3',.5)*(1-q('g1',.18))-3*q('i2',.8);w.p=[x,y];const op=1-Math.max(win('g1','i1',.4),0);w.set([x*E.U,y*E.U],.2+Math.abs(Math.sin(Math.PI*(x+y)))*.35,1,op);f1.set([E.U,4*E.U],.2,E.back(q('g2',.5)),win('g2','h1'));f2.set([4*E.U,E.U],.2,E.back(q('g3',.5)),win('g3','h1'))},
+draw(){nums(q('b1',.6,-1.2));const s=q('b1',.8,-.8);lb('origin (0, 0)',0,0,{dx:150,dy:-62,al:win('b1','c1',.4)});if(win('b1','c1')>0)ring(S(0,0),44,C.HP,8,win('b1','c1',.4));
+ const c1=q('c1',.4)*(1-q('e1',.18)),px=(q('c3',.35)+q('c4',.35)+q('c5',.35))/3,py=(q('d3',.35)+q('d4',.35))/2;walk([0,0],3,2,px,py,c1);lb('(3, 2)',3,2,{dy:-56,al:win('d5','e1'),sz:50});
+ const e=win('e1','f1');[[[4.6,0],'e1','+ x',X,46,-40],[[-4.6,0],'e2','− x',X,-46,-40],[[0,4.6],'e1','+ y',Y,64,30],[[0,-4.6],'e3','− y',Y,64,-30]].forEach(([p,c,t,col,dx,dy])=>{const k=q(c,.5)*(1-q('f1',.18));arrow(S(0,0),S(...p),{col,w:13,h:36,al:k,p:q(c,.6)});lb(t,p[0]*.62,p[1]*.62,{dx:p[0]?0:64,dy:p[0]?-46:0,col,al:k,sz:52})});
+ walk([0,0],-4,1,q('f2',.9),q('f3',.5),win('f2','g1'),{rx:-60});lb('(−4, 1)',-4,1,{dy:-56,al:win('f3','g1',.4)*q('f3',.5,.4),sz:50});
+ walk([0,0],1,4,q('g2',.4),q('g2',.7,.4),win('g2','h1'),{lab:0});walk([0,0],4,1,q('g3',.7),q('g3',.4,.6),win('g3','h1'),{lab:0});lb('(1, 4)',1,4,{dx:90,al:win('g2','h1'),sz:50});lb('(4, 1)',4,1,{dy:-56,al:win('g3','h1'),sz:50});
+ walk([0,0],-2,-3,q('i1',.7),q('i2',.8),q('i1',.3)*(1-q('j1',.18)),{rx:-82});lb('(−2, −3)',-2,-3,{dy:58,al:win('i3','j1'),sz:50});
+ if(s>0){E.bd(s,'j1');const a=s*(1-q('e1',.18));pair(3,2,1475,400,{sz:170,al:a,aa:mix(1,.35,win('d1','d5',.3)),ab:mix(1,.35,win('b1','d1',.3))});L('First number: x',560,a*q('c1',.4),{col:C.pink});L('left or right',625,a*q('c1',.4),{wt:400,sz:44});L('Second number: y',740,a*q('d1',.4),{col:C.grn});L('up or down',805,a*q('d1',.4),{wt:400,sz:44});
+  L('Negative x: go left',400,e*q('e2',.4),{col:C.pink,sz:58});L('Negative y: go down',520,e*q('e3',.4),{col:C.grn,sz:58});
+  const f=win('f1','g1');pair(-4,1,1475,400,{sz:170,al:f});L('left 4',580,f*q('f2',.4),{col:C.pink,sz:60});L('up 1',680,f*q('f3',.4),{col:C.grn,sz:60});
+  const g=win('g1','h1');pair(1,4,1475,320,{sz:120,al:g});L('right 1, up 4',400,g*q('g2',.4),{sz:46,wt:400});pair(4,1,1475,560,{sz:120,al:g});L('right 4, up 1',640,g*q('g3',.4),{sz:46,wt:400});L('x always goes first.',800,g*q('g4',.4),{sz:56,col:C.pink});
+  const h=q('h1',.4)*(1-q('j1',.18));yt(h);pair(-2,-3,1475,430,{sz:170,al:h});think('P7',5.3);L('left 2',620,h*q('i1',.4),{col:C.pink,sz:60});L('down 3',720,h*q('i2',.4),{col:C.grn,sz:60});badge(1475,820,46,1,q('i3',.5),h)}
+ recap([['j1','1. Start in the middle.'],['j2','2. Go left or right.'],['j3','3. Go up or down.']])}};
