@@ -472,7 +472,7 @@ mark.hl:has(.fr){display:inline-block;padding:4px 6px;vertical-align:middle;line
 .cpre{min-height:44px;padding:4px 10px;text-align:right;font-weight:700;font-size:19px;overflow-wrap:anywhere}.cpre[hidden]{display:none}.cpre .frc,.chist .frc{font-size:.92em}
 @media(max-height:760px){.cfrow .cfr{min-height:38px}.fk svg{height:26px}body.trig .ckeys{gap:4px}body.trig .ckeys button,body.trig .ckeys button.tr{min-height:33px}body.trig .chist li:nth-last-child(n+3){display:none}.cpre{min-height:36px;padding:0 10px}}
 .mck .mfk{grid-column:span 2}.mck .mfd{grid-column:span 3;font-size:11px}
-.pvrs{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid currentColor;background:var(--bg);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.pvrs:focus-visible{outline:3px solid var(--me);outline-offset:2px}.pvrs:disabled{opacity:.55;cursor:default}
+.pvrs{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid currentColor;background:var(--bg);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.pvrs:focus-visible{outline:3px solid var(--me);outline-offset:2px}
 </style>
 <header class="top band"><div class="wrap"><div class="hd"><div><h1>Unit 0: Getting ready</h1><p class="sub" id="sub">Start here</p></div></div>
 <div class="bar" aria-hidden="true"><i id="pgb" style="width:0"></i></div><div class="secrow"><div class="secs" id="secs"></div><div class="pgt" id="pgt"></div></div></div></header>
@@ -866,7 +866,7 @@ if(PREVIEW){const lab=s=>({welcome:'Welcome',about:'How proficiency modules work
  const kind=()=>{const t=cur().type;return t==='pre'||t==='prac'?t:t==='quick'?'quick':''},redo=m=>{save();render();say(m)};S.pvn=S.pvn||{};
  $('#pvrs').addEventListener('click',()=>{const s=cur(),k=kind();if(k==='quick')S.quick={};else if(k==='pre')delete S.res[s.sk];else if(k==='prac')Object.assign(R(s.sk),{prac:[],right:0,n:0,rk:{},shown:false,moved:false});if(S.sent&&s.sec)delete S.sent[s.sec];redo('Reset.')});
  $('#pvnv').addEventListener('click',()=>{const s=cur(),k=kind();if(k==='pre'){delete S.res[s.sk];S.pv=S.pv||{};S.pv[s.sk]=pvK(s.sk)+1}else if(k==='prac'){const r=R(s.sk);r.n++;r.shown=false}else return;S.pvn[s.id]=(S.pvn[s.id]||1)+1;redo('New version.')});
- const r0=render;render=function(){r0();$('#pvsel').value=String(S.step);const k=kind();$('#pvrs').disabled=!k;$('#pvrs').textContent=k==='quick'?'Reset this quick check':'Reset this problem';$('#pvnv').disabled=!k||k==='quick';$('#pvty').textContent=k&&k!=='quick'?'Version '+(S.pvn[cur().id]||1):k?'':'These buttons work on pretest and practice pages.'}}
+ const r0=render;render=function(){r0();$('#pvsel').value=String(S.step);const k=kind();$('#pvrs').hidden=!k;$('#pvrs').textContent=k==='quick'?'Reset this quick check':'Reset this problem';$('#pvnv').hidden=!k||k==='quick';$('#pvty').textContent=k&&k!=='quick'?'Version '+(S.pvn[cur().id]||1):''}}
 if(location.hash==='#qa-test')window.__u0={get S(){return S},item,SK,cur,STEPS,ansText,render,save};
 
 if(CONFIG.endpoint&&!PREVIEW){const a=document.createElement('a');a.className='allm';a.href='./';a.textContent='← All modules';document.querySelector('header .wrap').prepend(a)}

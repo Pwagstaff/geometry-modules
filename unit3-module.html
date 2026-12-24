@@ -111,7 +111,7 @@ input:disabled,select:disabled{opacity:.85;background:var(--panel)}
 .mv{color:var(--me);font-weight:700;font-size:16px;min-height:0}.mv:not(:empty){margin:0 0 6px}.seqpg .mv{min-height:24px;margin:0 0 6px}
 .rchart{display:grid;gap:6px;margin-top:12px}.rchart button{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:4px 12px;align-items:center;text-align:left;min-height:44px;padding:6px 14px;border-radius:10px;border:1.5px solid var(--field);background:var(--bg);color:var(--ink);cursor:pointer;font-size:16px}.rchart button b{font-weight:700}.rchart button[aria-pressed=true]{border-color:var(--me);background:color-mix(in srgb,var(--me) 10%,var(--bg));box-shadow:inset 0 0 0 1px var(--me)}.rchart button:focus-visible{outline:3px solid var(--me);outline-offset:2px}.rchart .frc{font-size:.9em}@media(max-width:420px){.rchart button{grid-template-columns:minmax(0,1fr)}}
 .yourans{margin:12px 0 0;padding:12px 16px;border-radius:10px;background:var(--panel);border-left:4px solid var(--me)}.yourans ol{margin:6px 0 0;padding-left:24px}.yourans p{margin:4px 0 0}
-.pvrs{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--mir);background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer}.pvrs:focus-visible{outline:3px solid var(--me);outline-offset:2px}.pvrs:disabled{opacity:.55;cursor:default}
+.pvrs{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--mir);background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer}.pvrs:focus-visible{outline:3px solid var(--me);outline-offset:2px}
 .opt{position:relative;display:flex;gap:12px;align-items:center;padding:10px 14px;border:1.5px solid var(--field);border-radius:10px;cursor:pointer;min-height:52px}
 .opt input{left:0;top:0;width:1px;height:1px;min-height:0;position:absolute;opacity:0;pointer-events:none}
 .ol{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--field);font-weight:700}
@@ -1617,7 +1617,7 @@ if(location.hash==='#preview'){CONFIG.endpoint='';
  document.querySelector('main .wrap').prepend(bar);
  bar.querySelector('#pvrs').addEventListener('click',()=>{const x=cur(),id=x.id;if(x.type==='check'){delete S.items[id];if(S.calc)delete S.calc[id];mkItem(id)}else if(x.type==='explain'){delete S.ex[id];if(REC[id]){URL.revokeObjectURL(REC[id].url);delete REC[id]}}if(x.sec)delete S.sent[x.sec];save();render();say('Reset.')});
  bar.querySelector('select').addEventListener('change',e=>go(+e.target.value));
- const r0=render;render=function(){r0.apply(this,arguments);const sel=document.getElementById('pvsel');if(sel)sel.value=String(S.step);const rb=document.getElementById('pvrs');if(rb){const x=cur();rb.hidden=false;rb.disabled=!['check','explain'].includes(x.type);rb.textContent=x.type==='explain'?'Reset this explanation':'Reset this problem'}};
+ const r0=render;render=function(){r0.apply(this,arguments);const sel=document.getElementById('pvsel');if(sel)sel.value=String(S.step);const rb=document.getElementById('pvrs');if(rb){const x=cur();rb.hidden=!['check','explain'].includes(x.type);rb.textContent=x.type==='explain'?'Reset this explanation':'Reset this problem'}};
  /* New version: steps through every type of this problem, with new numbers and letters each time. Same code in every unit */
  {const mk0=mkItem,SCAN=400,types={};S.pv=S.pv||{};
   mkItem=function(id){const s=S.seed;S.seed=s+((S.pv[id]||{}).k||0)*1000003;try{mk0(id)}finally{S.seed=s}};
@@ -1634,7 +1634,7 @@ if(location.hash==='#preview'){CONFIG.endpoint='';
    if(typeof view!=='undefined')view={};save();render();if(typeof draw==='function')draw();say('New version. '+tag())};
   const tag=()=>{const x=cur(),id=target(x);if(!id)return'';const P=S.pv[id]||{k:0,n:1};if(isW(id)||x.type==='explain'&&isErr(x.id))return'Version '+P.n;const T=scan(id),n=T.list.length;return n<2?'Version '+P.n:`Type ${T.list.indexOf(T.of[P.k%SCAN])+1} of ${n}`};
   const b=document.createElement('button');b.type='button';b.className='pvrs';b.id='pvnv';b.textContent='New version';b.hidden=true;b.addEventListener('click',next);const t=document.createElement('span');t.id='pvty';t.style.cssText='font-size:15px;min-width:6.5em';bar.append(b,t);
-  const r1=render;render=function(){const x=cur();if(x.type==='explain'&&isErr(x.id))setErr(x.id);r1.apply(this,arguments);const y=target(cur());b.hidden=false;b.disabled=!y;t.textContent=y?tag():'These buttons work on practice, problem and explanation pages.'};if(window.__qa)window.__qa.pvTypes=id=>scan(id).list;else window.__pv=id=>scan(id).list}
+  const r1=render;render=function(){const x=cur();if(x.type==='explain'&&isErr(x.id))setErr(x.id);r1.apply(this,arguments);const y=target(cur());b.hidden=!y;t.textContent=y?tag():''};if(window.__qa)window.__qa.pvTypes=id=>scan(id).list;else window.__pv=id=>scan(id).list}
 }
 
 /* ===== read aloud ===== */
