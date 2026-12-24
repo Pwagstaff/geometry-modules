@@ -45,19 +45,19 @@ V['flip']=('Flip over the x-axis or y-axis',[
 ("Recap on the board.","^i1 Over the y-axis, change the sign of x. ^i2 Over the x-axis, change the sign of y.")])
 V['mirror']=('Flip over a line like x = 3',[
 ("An empty 3D grid. The board says x = 3.","^a1 Where is the line x equals 3? A lot of people draw it the wrong way. Let’s build it."),
-("Pink pegs drop onto the grid at (3, −2), (3, 0), (3, 2) and (3, 4). They line up, and a glass wall rises through them.","^b1 Every point on this line has an x of 3. ^b2 3, negative 2. ^b3 3, 0. ^b4 3, 2. ^b5 3, 4.|^b6 They stack up and down. So x equals 3 goes up and down."),
-("A blue triangle ABC. A is at (1, 2). Two steps are counted from A to the glass wall.","^c1 Here’s {A}, at 1, 2. How far is it from the line? ^c2 1, 2. It’s 2 away."),
-("Two more steps are counted past the wall. A′ lands at (5, 2).","^d1 Now go 2 past the line, on the other side. ^d2 1, 2. ^d3 {A} prime is at 5, 2.|We went straight across, so y didn’t change."),
-("B is at (4, −1), on the other side of the wall. B′ lands at (2, −1). C is on the line and stays at (3, 4). Then the whole triangle flips.","^e1 {B} starts on the other side. It’s 1 past the line, so it lands 1 before it, ^e2 at 2, negative 1.|^e3 {C} is right on the line, so it stays put. ^e4 There’s the whole flip."),
-("The wall comes down. Pegs drop at (−4, −1), (0, −1) and (4, −1). A new wall goes side to side.","^f1 Now try y equals negative 1. ^f2 Every point on this line has a y of negative 1. ^f3 They sit side by side. So this line goes side to side."),
-("Point D is at (−3, 2), 3 squares above the wall. D′ lands 3 squares below, at (−3, −4).","^g1 {D} is 3 above the line, so ^g2 it lands 3 below. Negative 3, negative 4. ^g3 This time only the y number changed."),
+("Pink pegs drop onto the grid at (3, −2), (3, 0), (3, 2) and (3, 4). They line up, and a thin pink line is drawn through them. It has an arrow at each end.","^b1 Every point on this line has an x of 3. ^b2 3, negative 2. ^b3 3, 0. ^b4 3, 2. ^b5 3, 4.|^b6 They stack up and down. So x equals 3 goes up and down."),
+("A blue triangle ABC. A is at (1, 2). Two steps are counted from A to the line.","^c1 Here’s {A}, at 1, 2. How far is it from the line? ^c2 1, 2. It’s 2 away."),
+("Two more steps are counted past the line. A′ lands at (5, 2).","^d1 Now go 2 past the line, on the other side. ^d2 1, 2. ^d3 {A} prime is at 5, 2.|We went straight across, so y didn’t change."),
+("B is at (4, −1), on the other side of the line. B′ lands at (2, −1). C is on the line and stays at (3, 4). Then the whole triangle flips.","^e1 {B} starts on the other side. It’s 1 past the line, so it lands 1 before it, ^e2 at 2, negative 1.|^e3 {C} is right on the line, so it stays put. ^e4 There’s the whole flip."),
+("The line goes away. Pegs drop at (−4, −1), (0, −1) and (4, −1). A thin pink line goes side to side through them.","^f1 Now try y equals negative 1. ^f2 Every point on this line has a y of negative 1. ^f3 They sit side by side. So this line goes side to side."),
+("Point D is at (−3, 2), 3 squares above the line. D′ lands 3 squares below, at (−3, −4).","^g1 {D} is 3 above the line, so ^g2 it lands 3 below. Negative 3, negative 4. ^g3 This time only the y number changed."),
 ("The board says: Don’t just change the sign. Count.","^h1 Don’t just change the sign. That only works for the x-axis and the y-axis. ^h2 For any other line, count."),
 ("Point P is at (5, 3). The line x = 2 stands on the grid.","^i1 Your turn. Flip {P} over the line x equals 2. {P} is at 5, 3.<7>"),
 ("P goes 3 to the line and 3 past it. P′ is at (−1, 3).","^j1 It’s 3 away from the line. ^j2 Go 3 past it. ^j3 {P} prime is at negative 1, 3."),
 ("Recap on the board.","^k1 Find the line. ^k2 Count to it. ^k3 Go the same number past it.")])
 V['turn']=('Turn 90° around the origin',[
 ("A 3D clock. Its hand sweeps clockwise, then back the other way.","Which way do you turn? ^a1 Clockwise is the way clock hands move. ^a2 Counterclockwise is the other way."),
-("A blue triangle sits on an arm. A pin holds the arm at the origin. The arm swings a quarter turn counterclockwise and the triangle lands in orange.","^b1 Now picture a pin in the middle of the grid, at the origin. ^b2 The triangle is on an arm.|^b3 90 degrees is a quarter turn. ^b4 The pin stays put, and everything swings around it."),
+("A pin sits at the origin. A straight arm goes from the pin to corner A of a blue triangle and stays joined there. The arm swings a quarter turn counterclockwise, pulling the triangle with it. The triangle lands in orange.","^b1 Now picture a pin in the middle of the grid, at the origin. ^b2 An arm connects the pin to corner {A}.|^b3 90 degrees is a quarter turn. ^b4 The pin stays put, and everything swings around it."),
 ("The triangle fades. Two sticks show the path to B: 4 to the right and 1 up. B is at (4, 1).","^c1 Let’s see what happens to the numbers. {B} is at 4, 1. ^c2 That’s right 4, ^c3 and up 1. Here’s that path, made of two sticks."),
 ("The two sticks turn a quarter turn counterclockwise. The long stick now points up. The short one points left. B′ is at (−1, 4).","^d1 Turn the sticks counterclockwise. ^d2 Right 4 turns into up 4. ^d3 Up 1 turns into left 1.|^d4 So {B} prime is at negative 1, 4."),
 ("On the board, 4 and 1 trade places. Then a minus sign lands in front of the new x.","^e1 There’s the pattern. ^e2 First, the numbers swap. 4, 1 becomes 1, 4. ^e3 Then the new x changes sign."),
@@ -67,7 +67,7 @@ V['turn']=('Turn 90° around the origin',[
 ("Swap to (4, 2), then the new x becomes −4. P′ lands at (−4, 2).","^i1 Swap. 4, 2. ^i2 Change the sign of the new x. ^i3 Negative 4, 2."),
 ("Recap on the board.","^j1 For 90 degrees, swap. Then change one sign. ^j2 Counterclockwise, the new x. ^j3 Clockwise, the new y.")])
 V['half']=('Turn 180° or 270°',[
-("A blue triangle on an arm, pinned at the origin. The board counts quarter turns: 90°, 180°, 270°.","^a1 One quarter turn is 90 degrees. ^a2 Two of them make 180. ^a3 Three make 270."),
+("A straight arm joins a pin at the origin to corner A of a blue triangle. The board counts quarter turns: 90°, 180°, 270°.","^a1 One quarter turn is 90 degrees. ^a2 Two of them make 180. ^a3 Three make 270."),
 ("The arm clicks through two quarter turns. The triangle lands across from where it started.","^b1 Let’s do 180. ^b2 One. ^b3 Two. ^b4 It’s a half turn, so it ends up straight across the middle."),
 ("B goes from (4, 1) to (−4, −1). A minus sign lands in front of each number.","^c1 {B} was at 4, 1. ^c2 Now it’s at negative 4, negative 1. ^c3 Both signs changed. Nothing swapped."),
 ("Two arms leave the start, one each way. They meet in the same place.","^d1 What if you turn the other way? ^d2 You land in the same place. So for 180, the direction doesn’t matter."),

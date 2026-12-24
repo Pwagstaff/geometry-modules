@@ -1,5 +1,5 @@
 export default{title:"Turn 180° or 270°",beats:[
-{see:"A blue triangle on an arm, pinned at the origin. The board counts quarter turns: 90°, 180°, 270°.",say:"^a1 One quarter turn is 90 degrees. ^a2 Two of them make 180. ^a3 Three make 270."},
+{see:"A straight arm joins a pin at the origin to corner A of a blue triangle. The board counts quarter turns: 90°, 180°, 270°.",say:"^a1 One quarter turn is 90 degrees. ^a2 Two of them make 180. ^a3 Three make 270."},
 {see:"The arm clicks through two quarter turns. The triangle lands across from where it started.",say:"^b1 Let’s do 180. ^b2 One. ^b3 Two. ^b4 It’s a half turn, so it ends up straight across the middle."},
 {see:"B goes from (4, 1) to (−4, −1). A minus sign lands in front of each number.",say:"^c1 {B} was at 4, 1. ^c2 Now it’s at negative 4, negative 1. ^c3 Both signs changed. Nothing swapped."},
 {see:"Two arms leave the start, one each way. They meet in the same place.",say:"^d1 What if you turn the other way? ^d2 You land in the same place. So for 180, the direction doesn’t matter."},
