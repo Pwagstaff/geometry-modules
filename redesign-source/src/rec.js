@@ -1,0 +1,8 @@
+/* explanations */
+let mr=null,recTimer=0,recStart=0,micErr=false;
+async function startRec(id){try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||'';const chunks=[];mr=new MediaRecorder(stream,mime?{mimeType:mime}:{});
+ mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ mr.onstop=()=>{stream.getTracks().forEach(tr=>tr.stop());const blob=new Blob(chunks,{type:(mr&&mr.mimeType)||'audio/webm'});if(REC[id])URL.revokeObjectURL(REC[id].url);REC[id]={blob,url:URL.createObjectURL(blob),mime:blob.type,secs:Math.round((Date.now()-recStart)/1000)};const es=estate(id);es.audio=true;es.audioSecs=REC[id].secs;save();mr=null;clearInterval(recTimer);const c=cur();if(c.type==='explain'&&c.id===id){renderExplain();say('Recording saved. You can play it back.');refocus('#playrec')}sync()};
+ recStart=Date.now();mr.start();recTimer=setInterval(()=>{const sec=Math.floor((Date.now()-recStart)/1000),el=$('#rectime');if(el)el.textContent=`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;if(sec>=180&&mr)mr.stop()},500);renderExplain();say('Recording. Press stop when you are done.');refocus('#stoprec')}
+ catch(e){mr=null;micErr=true;renderExplain();say('The microphone is not available. Please type your answer.');refocus('#extext')}}
+function stopRec(){if(mr&&mr.state!=='inactive')mr.stop()}

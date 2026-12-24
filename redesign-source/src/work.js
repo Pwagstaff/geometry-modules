@@ -1,0 +1,3 @@
+function hasWork(id){const st=istate(id);return!!((S.calc&&S.calc[id]&&S.calc[id].length)||(st.work&&/\d\s*[-+−×x*÷\/=·]\s*[\dx(]/i.test(st.work)))}
+function workVals(id){const st=istate(id),v=[];(S.calc&&S.calc[id]||[]).forEach(e=>{const r=+String(e).split(' = ').pop();if(Number.isFinite(r))v.push(r)});if(st.work&&st.work.trim()){try{v.push(calcEval(st.work,0))}catch(e){}}return v}
+function workMatch(id,val,dp){if(!hasWork(id))return'none';if(val==null||!Number.isFinite(val))return'recorded';return workVals(id).some(x=>Math.abs(x-val)<=Math.max(.6*10**-(dp??1),Math.abs(val)*.003))?'matches':'doesn’t match'}

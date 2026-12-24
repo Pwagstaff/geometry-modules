@@ -659,7 +659,11 @@ function around(h,html){const t=document.createElement('div');t.innerHTML=html;c
 function repanel(){const h=$(host);if(!h||!tool)return;if(slide&&h.contains(slide)&&around(h,tool.panel()))return;const f=document.activeElement&&document.activeElement.id;h.innerHTML=tool.panel?tool.panel():'';if(host==='#tp')bars();const e=f&&document.getElementById(f);if(e&&e!==document.activeElement&&!e.disabled)e.focus();else if(f==='fn'||f==='fb'){const o=$('#fn');(o&&!o.disabled?o:$('#fb')||{focus(){}}).focus()}}
 function gateNext(){const b=$('#nextb');if(b&&tool&&tool.gate!==undefined&&location.hash!=='#preview')b.disabled=!tool.gate}
 function bars(){const t=$('#tb');if(t)t.innerHTML=tool&&tool.bar?tool.bar():'';const b=$('#bh');if(b){const x=tool&&tool.help?tool.help():'';b.hidden=!x;b.innerHTML=x}if(tool&&tool.below)$('#key').innerHTML=tool.below()}
-function run(ms,f,end){cancelAnimationFrame(raf);if(still){f(1);end&&end();return}const t0=performance.now(),go=n=>{const u=Math.min(1,(n-t0)/ms);f(u);if(u<1)raf=requestAnimationFrame(go);else end&&end()};f(0);raf=requestAnimationFrame(go)}
+/* lesson steps stay the way a student left them until the page is reloaded. If they leave during an animation, it jumps to its end first */
+let KEPT={},RUN=null;
+const keepOf=k=>{if(KEPT._seed!==S.seed)KEPT={_seed:S.seed};return KEPT[k]};
+const keepNow=()=>{if(!tool||!Object.values(KEPT).some(x=>x===tool)||!RUN)return;const{f,end}=RUN;RUN=null;cancelAnimationFrame(raf);try{f(1);end&&end()}catch(e){}};
+function run(ms,f,end){cancelAnimationFrame(raf);RUN=null;if(still){f(1);end&&end();return}const t0=performance.now(),go=n=>{const u=Math.min(1,(n-t0)/ms);f(u);if(u<1)raf=requestAnimationFrame(go);else{RUN=null;end&&end()}};f(0);RUN={f,end};raf=requestAnimationFrame(go)}
 const fbox=(ok,b,x='')=>`<div class="fb ${ok?'ok':'try'}" ><b>${b}</b>${x?` ${x}`:''}</div>`;
 const opts=(id,o,sel,right)=>`<div class="opts${o.every(x=>plain(String(x)).length<=16)?' sh':''}">${o.map((x,i)=>`<button type="button" class="opt ob ${sel===i?(i===right?'right':'wrong'):''}" id="${id}${i}" data-o="${i}" aria-pressed="${sel===i}"><span class="ol" aria-hidden="true">${'ABCD'[i]}</span><span>${ax(x)}</span></button>`).join('')}</div>`;
 /* letter boxes: type letters or tap points on the diagram */
@@ -1597,8 +1601,8 @@ const goalPct=sec=>{const a=STEPS.filter(s=>s.sec===sec&&!isW(s.id)),sk=a.filter
 
 /* ===== moving around ===== */
 function leaveStep(){const s=cur(),ms=Date.now()-enterAt;if(s.type==='check')istate(s.id).ms+=ms;if(s.type==='explain')estate(s.id).ms+=ms;enterAt=Date.now()}
-function go(i,back){if(mr)stopRec();leaveStep();view={};S.view='step';S.step=i;S.ret=back||0;const g=STEPS[i];if(g.sec)S.at=g.sec;if(g.sec&&!back)S.last={...S.last,[g.sec]:g.uid};render();refocus(null)}
-function goView(v,x){if(mr)stopRec();leaveStep();view={};S.view=v;S.at=x||S.at;render();refocus(null)}
+function go(i,back){if(mr)stopRec();if(S.view==='step')keepNow();leaveStep();view={};S.view='step';S.step=i;S.ret=back||0;const g=STEPS[i];if(g.sec)S.at=g.sec;if(g.sec&&!back)S.last={...S.last,[g.sec]:g.uid};render();refocus(null)}
+function goView(v,x){if(mr)stopRec();if(S.view==='step')keepNow();leaveStep();view={};S.view=v;S.at=x||S.at;render();refocus(null)}
 function nextStep(){const s=cur(),i=S.step;if(!s.sec){goView('home','A');return}
  for(let j=i+1;j<STEPS.length&&STEPS[j].sec===s.sec;j++){const t=STEPS[j];if(skipIt(t)||t.type==='check'&&got(t.id)||isW(t.id)&&got(skOf(t.sk).q)||S.path[s.sec]==='try'&&t.type!=='check'&&t.type!=='explain'&&isDone(t))continue;if(t.type==='explain'&&isDone(t))break;go(j);return}
  endGoal(s.sec)}
@@ -1611,7 +1615,7 @@ const prevStep=()=>{const s=cur();for(let j=S.step-1;j>=0&&STEPS[j].sec===s.sec;
 /* ===== drawing the page ===== */
 let NAVY=0;
 const kick=(s,t,cls='')=>`<p class="kick ${cls}">${s?`<span class="kg">${s}</span>`:''}${t}</p>`;
-function render(){const s=cur();cancelAnimationFrame(raf);tool=null;aux=null;host='#tp';PG={miss:0};
+function render(){const s=cur();cancelAnimationFrame(raf);RUN=null;tool=null;aux=null;host='#tp';PG={miss:0};
  const st=S.view==='step';document.body.dataset.view=S.view;document.body.dataset.type=st?s.type:'';document.body.classList.toggle('wk',st&&isW(s.id));$('#stage').hidden=!st;$('#page').hidden=st;$('#key').innerHTML='';$('#mi').innerHTML='';$('#tb').innerHTML='';$('#bh').hidden=true;svg.setAttribute('viewBox','0 0 640 480');svg.style.cursor='';svg.style.touchAction='';$('#stage').classList.remove('pf','bd','pe');aidOpen(false,true);$('#fm').hidden=true;$('#fmb').setAttribute('aria-expanded','false');clearTimeout(calcTm);document.title=(S.view==='step'?nameOf(s)+', ':'')+`Unit ${UNIT.n}`;$('#hlp').classList.remove('pulse');fbAt='';
  if(st){$('#page').innerHTML='';({lesson:renderLesson,check:renderCheck,explain:renderExplain})[s.type]()}else{$('#pq').innerHTML='';$('#pc').innerHTML='<div id="tp"></div>';svg.innerHTML='';({welcome:renderWelcome,home:renderHome,finish:renderFinish,gdone:renderGdone})[S.view]()}
  const c=st&&(s.type==='lesson'?CALC.has(s.key):s.type==='check'&&['num','sim'].includes(itemsFor()[s.id].kind));$('#calcb').hidden=!c;if(!c||innerWidth<820){$('#calc').hidden=true;$('#calcb').setAttribute('aria-expanded','false')}$('#fmb').hidden=!st;if(!st)$('#fm').hidden=true;
@@ -1623,7 +1627,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-u3v]');if(
 const where=s=>{const g=STEPS.filter(x=>x.sec===s.sec&&!skipIt(x));return g.length-g.indexOf(s)-1};
 function renderLesson(){const s=cur(),L=LES[s.key];$('#stage').classList.toggle('pf',!!L.pf);
  $('#pq').innerHTML=`${kick(s.sec?skOf(s.sk).n:'Warm-up','')}<h2 tabindex="-1">${L.h}</h2>${L.t?`<p class="lead">${voc(ax(L.t))}</p>`:''}`;
- $('#pc').innerHTML='<div id="tp"></div>';tool=L.mk();mount();$('#stage').classList.toggle('bd',!!(tool.bar&&tool.bar()));fitView();$('#figdesc').textContent=sayTx(L.d||'The steps beside the picture describe it.')}
+ $('#pc').innerHTML='<div id="tp"></div>';tool=keepOf(s.uid)||(KEPT[s.uid]=L.mk());mount();$('#stage').classList.toggle('bd',!!(tool.bar&&tool.bar()));fitView();$('#figdesc').textContent=sayTx(L.d||'The steps beside the picture describe it.')}
 /* the main idea appears once the student has found it */
 const lessonOK=()=>{const s=cur();if(!tool)return false;const f=DONE[s.key];try{return f?!!f():tool.watch?!!(tool.last&&tool.right):true}catch(e){return false}};
 
@@ -1967,7 +1971,7 @@ if(PREV){if(!S.seed){S.name='Teacher Preview';S.email='preview@example.org';S.se
  bar.innerHTML=`<label for="pvsel">Teacher preview</label><select id="pvsel"><option value="v:welcome">Welcome</option><option value="v:home">Goals</option>${[{id:'',title:'Warm-up'},...SECS].map(g=>`<optgroup label="${g.title}">${STEPS.map((s,i)=>s.sec===g.id?`<option value="${i}">${esc((s.type==='check'?isW(s.id)?'Practice: ':'Problem: ':s.type==='explain'?'Explain: ':'')+(isW(s.id)?skOf(s.sk).n:nameOf(s)))}</option>`:'').join('')}</optgroup>`).join('')}<option value="v:gdone">End of a goal</option><option value="v:finish">Finish</option></select><button type="button" id="pvr">Reset</button><button type="button" id="pvn">New version</button><button type="button" id="pva">Fill in the answer</button><span id="pvt">Nothing here is sent.</span>`;
  bar.querySelector('select').addEventListener('change',e=>{const v=e.target.value;v[0]==='v'?goView(v.slice(2)):go(+v)});
  const wipe=()=>{const s=cur();if(s.type==='check'){const vn=(S.items[s.id]||{}).vn;delete S.items[s.id];if(S.calc)delete S.calc[s.id];mkItem(s.id);delete S.done[s.uid];return vn||0}if(s.type==='explain'){delete S.ex[s.id];delete REC[s.id]}delete S.done[s.uid];return 0};
- $('#pvr').addEventListener('click',()=>{wipe();view={};save();render()});
+ $('#pvr').addEventListener('click',()=>{delete KEPT[cur().uid];wipe();view={};save();render()});
  $('#pvn').addEventListener('click',()=>{const s=cur();if(s.type==='check'&&isW(s.id))newPrac(s.id,(S.items[s.id]||{}).pick);else if(s.type==='check'){const vn=wipe()+1;S.items[s.id]={vn};mkItem(s.id);S.items[s.id]=newSt(ITEMS[s.id],{vn})}else if(s.type==='explain'){const E=EXP[s.id];wipe();const r=mul((Math.random()*1e9)|0);if(E.ref){S.items[E.ref]={vn:((S.items[E.ref]||{}).vn||0)+1};mkItem(E.ref)}else{errOrOwn(s.id);ERRC[s.id]=E.err?E.err(r,ERRC[s.id].item?classmates().find(c=>c.n===ERRC[s.id].who):classmates()[0]):E.own(r)}}view={};save();render()});
  $('#pva').addEventListener('click',()=>{const s=cur();if(s.type!=='check'||istate(s.id).final)return;const st=istate(s.id),it=view.item;st.ans=it.kind==='board'?{objs:it.ans,comp:null,log:[]}:JSON.parse(JSON.stringify(it.ans));if(it.work)st.work=/\d/.test(st.work||'')?st.work:'6/4';view.pm&&(st.lk=[]);save();redo()});
  const f0=SHELL.frame;SHELL.frame=function(){f0.apply(this,arguments);$('#pvsel').value=S.view==='step'?String(S.step):'v:'+S.view;const t=cur().type;$('#pvn').hidden=!['check','explain'].includes(t);$('#pvr').hidden=S.view!=='step'||$('#pvn').hidden&&!$('#tp button,#tp input,#tp select');$('#pvr').textContent=$('#pvn').hidden?'Refresh page':'Reset';$('#pva').hidden=t!=='check'}}

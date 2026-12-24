@@ -1,0 +1,4 @@
+function withAux(f){const k=tool;tool=aux;host='#tf';try{return f()}finally{tool=k;host='#tp'}}
+function syncChk(){sync()}
+function setAns(v){const st=istate(view.id);st.ans=v;st.nearMsg='';save();syncChk()}
+function readInputs(){const it=view.item,v=i=>($('#'+i)||{}).value||'';switch(it.kind){case'cong':return{yn:v('i1'),why:v('i2'),pt:cl(v('i3'))};case'len':{const c=document.querySelector('[name=ilen]:checked');return{m:c?c.value:'',v:v('i1'),mt:cl(v('i2'))}}case'crit':return{rel:v('i1'),can:it.menu?it.ans.can:v('i2')};case'need':return{p:v('i1')};case'ratio':return{n:cl(v('i1')),d:cl(v('i2'))};case'num':return v('i1');case'sim':return{n:v('i3'),yn:v('i1'),by:v('i1')==='yes'?v('i2'):''}}}
