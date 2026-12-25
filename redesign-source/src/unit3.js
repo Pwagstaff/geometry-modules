@@ -93,3 +93,9 @@ const TODO={s5:'Five quick taps',a2:'Name three parts',a3:'Try all four moves',a
 const tpT=()=>$('#tp')?$('#tp').textContent:'';
 const DONE={s5:()=>/You can read a diagram/.test(tpT()),a2:()=>tool.gate===true,a3:()=>tool.right,a4:()=>PG.pair&&PG.pair.size===2,a5:()=>/The order of the letters told you/.test(tpT())&&PG.wp>=1,b2:()=>/only three/.test(tpT()),l1:()=>tool.all,l2:()=>tool.all,b8:()=>PG.fin>1,b9:()=>PG.fin>1,nd:()=>PG.need>0,c4:()=>/Your proof is complete/.test(tpT()),dm:()=>/You found it/.test(tpT()),d2:()=>PG.sl>=3,d7:()=>!!$('#tp .qz .fb.ok'),rw:()=>tool.right,e5:()=>ANGSUM.done,e6:()=>PG.brk&&PG.brk.size===3,e7:()=>PG.fin>1,f2:()=>/You did it/.test(tpT()),f3:()=>/You did it/.test(tpT()),f5:()=>/You did it/.test(tpT())};
 const CALC=new Set(['d3','d4','dm','rw','e7','d5','d6','e5']);
+
+/* how to pass: this many goals, and the ones marked must have to be among them */
+const PASSN=5;SECS.find(s=>s.id==='F').must=1;
+/* the theorem table. The first lesson shows only the four they have met */
+{const T=r=>`<table class="thm"><thead><tr><th>Marks you have</th><th>Reason</th></tr></thead><tbody>${r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table>`,A=[['3 sides','SSS'],['2 sides and the angle between them','SAS'],['2 angles and the side between them','ASA'],['2 angles and a side not between them','AAS']],B=[['Right triangles: hypotenuse and a leg','HL'],['2 sides and an angle not between them','SSA: not enough'],['3 angles','AAA: not enough']],D=r=>`<details class="more thd"><summary>See all the choices in one table</summary>${T(r)}</details>`;
+ LES.b8.end=D(A);LES.b9.end=D([...A,...B])}

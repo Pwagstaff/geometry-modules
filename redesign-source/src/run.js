@@ -26,6 +26,8 @@ const solveM=sec=>{const m=qOf(sec).length,n=solvedN(sec);return n===m?2:n>=Math
 const starQ=sec=>SKILLS.find(k=>k.sec===sec&&k.star).q;
 const exIn=sec=>!!S.done['X'+exOf(sec)];
 const goalOK=s=>exIn(s)&&solveM(s)>0,allIn=()=>SIDS.every(goalOK),inN=()=>SIDS.filter(goalOK).length;
+/* enough goals handed in to pass, with every required goal among them */
+const mustLeft=()=>SECS.filter(s=>s.must&&!goalOK(s.id)),passIn=()=>inN()>=PASSN&&!mustLeft().length;
 const begun=sec=>!!(S.last&&S.last[sec])||exIn(sec)||solvedN(sec)>0;
 const isDone=s=>s.type==='check'&&!isW(s.id)?got(s.id):!!S.done[s.uid];
 const skipIt=s=>s.sec&&S.path[s.sec]==='try'&&!S.learn[s.sk]&&(s.type==='lesson'||isW(s.id));
@@ -35,7 +37,7 @@ const goalPct=sec=>{const a=STEPS.filter(s=>s.sec===sec&&!isW(s.id)),sk=a.filter
 
 /* ===== moving around ===== */
 function leaveStep(){const s=cur(),ms=Date.now()-enterAt;if(s.type==='check')istate(s.id).ms+=ms;if(s.type==='explain')estate(s.id).ms+=ms;enterAt=Date.now()}
-function go(i,back){if(mr)stopRec();if(S.view==='step')keepNow();leaveStep();view={};S.view='step';S.step=i;S.ret=back||0;const g=STEPS[i];if(g.sec)S.at=g.sec;if(g.sec&&!back)S.last={...S.last,[g.sec]:g.uid};render();refocus(null)}
+function go(i,back){if(mr)stopRec();if(S.view==='step')keepNow();leaveStep();view={};S.step=i;S.ret=back||0;const g=STEPS[i];S.view=g.type==='explain'&&!S.how&&!exIn(g.sec)?'howto':'step';if(g.sec)S.at=g.sec;if(g.sec&&!back)S.last={...S.last,[g.sec]:g.uid};render();refocus(null)}
 function goView(v,x){if(mr)stopRec();if(S.view==='step')keepNow();leaveStep();view={};S.view=v;S.at=x||S.at;render();refocus(null)}
 function nextStep(){const s=cur(),i=S.step;if(!s.sec){goView('home','A');return}
  for(let j=i+1;j<STEPS.length&&STEPS[j].sec===s.sec;j++){const t=STEPS[j];if(skipIt(t)||t.type==='check'&&got(t.id)||isW(t.id)&&got(skOf(t.sk).q)||S.path[s.sec]==='try'&&t.type!=='check'&&t.type!=='explain'&&isDone(t))continue;if(t.type==='explain'&&isDone(t))break;go(j);return}
@@ -51,7 +53,7 @@ let NAVY=0;
 const kick=(s,t,cls='')=>`<p class="kick ${cls}">${s?`<span class="kg">${s}</span>`:''}${t}</p>`;
 function render(){const s=cur();cancelAnimationFrame(raf);RUN=null;tool=null;aux=null;host='#tp';PG={miss:0};
  const st=S.view==='step';document.body.dataset.view=S.view;document.body.dataset.type=st?s.type:'';document.body.classList.toggle('wk',st&&isW(s.id));$('#stage').hidden=!st;$('#page').hidden=st;$('#key').innerHTML='';$('#mi').innerHTML='';$('#tb').innerHTML='';$('#bh').hidden=true;svg.setAttribute('viewBox','0 0 640 480');svg.style.cursor='';svg.style.touchAction='';$('#stage').classList.remove('pf','bd','pe');aidOpen(false,true);$('#fm').hidden=true;$('#fmb').setAttribute('aria-expanded','false');clearTimeout(calcTm);document.title=(S.view==='step'?nameOf(s)+', ':'')+`Unit ${UNIT.n}`;$('#hlp').classList.remove('pulse');fbAt='';
- if(st){$('#page').innerHTML='';({lesson:renderLesson,check:renderCheck,explain:renderExplain})[s.type]()}else{$('#pq').innerHTML='';$('#pc').innerHTML='<div id="tp"></div>';svg.innerHTML='';({welcome:renderWelcome,home:renderHome,finish:renderFinish,gdone:renderGdone})[S.view]()}
+ if(st){$('#page').innerHTML='';({lesson:renderLesson,check:renderCheck,explain:renderExplain})[s.type]()}else{$('#pq').innerHTML='';$('#pc').innerHTML='<div id="tp"></div>';svg.innerHTML='';({welcome:renderWelcome,home:renderHome,finish:renderFinish,gdone:renderGdone,howto:renderHowto})[S.view]()}
  const c=st&&(s.type==='lesson'?CALC.has(s.key):s.type==='check'&&['num','sim'].includes(itemsFor()[s.id].kind));$('#calcb').hidden=!c;if(!c||innerWidth<820){$('#calc').hidden=true;$('#calcb').setAttribute('aria-expanded','false')}$('#fmb').hidden=!st;if(!st)$('#fm').hidden=true;
  $('#main').scrollTop=0;$('#side').scrollTop=0;SHELL.frame();$('#hlp').hidden=!st||!aidHas();const m=$('#main');m.classList.remove('fresh');void m.offsetWidth;m.classList.add('fresh');sync();save()}
 function mount(){host='#tp';repanel();paint();svg.style.touchAction=tool.down?'none':'';svg.style.cursor=''}
@@ -61,7 +63,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-u3v]');if(
 const where=s=>{const g=STEPS.filter(x=>x.sec===s.sec&&!skipIt(x));return g.length-g.indexOf(s)-1};
 function renderLesson(){const s=cur(),L=LES[s.key];$('#stage').classList.toggle('pf',!!L.pf);
  $('#pq').innerHTML=`${kick(s.sec?skOf(s.sk).n:'Warm-up','')}<h2 tabindex="-1">${L.h}</h2>${L.t?`<p class="lead">${voc(ax(L.t))}</p>`:''}`;
- $('#pc').innerHTML='<div id="tp"></div>';tool=keepOf(s.uid)||(KEPT[s.uid]=L.mk());mount();$('#stage').classList.toggle('bd',!!(tool.bar&&tool.bar()));fitView();$('#figdesc').textContent=sayTx(L.d||'The steps beside the picture describe it.')}
+ $('#pc').innerHTML='<div id="tp"></div>'+(L.end||'');tool=keepOf(s.uid)||(KEPT[s.uid]=L.mk());mount();$('#stage').classList.toggle('bd',!!(tool.bar&&tool.bar()));fitView();$('#figdesc').textContent=sayTx(L.d||'The steps beside the picture describe it.')}
 /* the main idea appears once the student has found it */
 const lessonOK=()=>{const s=cur();if(!tool)return false;const f=DONE[s.key];try{return f?!!f():tool.watch?!!(tool.last&&tool.right):true}catch(e){return false}};
 
@@ -171,7 +173,7 @@ new MutationObserver(()=>{clearTimeout(NAVY);NAVY=setTimeout(sync,0)}).observe($
 
 /* ===== help: one button. It only shows when this page has something to offer ===== */
 const aidList=()=>{const s=cur();if(s.type==='lesson'){const h=(AID[s.key]||[]).flatMap(k=>HELP[k]||[]);return{h,v:vidB(s.key,'vidw'),s}}
- if(s.type==='explain')return{h:[['See what a strong answer looks like',()=>`${RUGS}<p>Two rugs. Which one covers more floor?</p><ul class="exs"><li><b>Not yet:</b> “EFGH.”</li><li><b>Partly there:</b> “EFGH, because it has more area.”</li><li><b>Strong:</b> “${STRONG}”</li></ul><p>The strong one says what they did, uses the letters and numbers, and tells how they know.</p>`]],v:'',s};
+ if(s.type==='explain')return{h:[['See what a strong answer looks like',()=>`${RUGS}<p>Two rugs. Which one covers more floor?</p><ul class="exs"><li><b>Not yet:</b> “EFGH.”</li><li><b>Partly there:</b> “EFGH, because it has more area.”</li><li><b>Strong:</b> “${STRONG}”</li></ul><p>The strong one says what they did, uses the letters and numbers, and tells how they know.</p><p>${OWNWORDS}</p>`]],v:'',s};
  return{h:[],v:'',s,l:skOf(s.sk).les}};
 const aidHas=()=>{const a=aidList();return!!(a.h.length||a.v||a.l)};
 function aidOpen(on,quiet){const A=$('#aid'),b=$('#hlp');A.hidden=!on;b.setAttribute('aria-expanded',String(!!on));if(!on){const n=A.dataset.notes&&$('#mnb');A.innerHTML='';delete A.dataset.notes;const m=$('#mnb');if(m)m.setAttribute('aria-expanded','false');if(!quiet)(n||b).focus();return}b.classList.remove('pulse');shutPanels();
